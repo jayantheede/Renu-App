@@ -39,12 +39,20 @@ export const HomeScreen = () => {
   const [programs, setPrograms] = useState<any[]>([]);
   const [dashboardData, setDashboardData] = useState<any>(null);
 
-  // Compute greeting and entity name (e.g. "RD", "Dhir Capital LLC")
-  const rawName = user?.name && user.name !== 'Sierra Orchards LLC' && user.name !== 'Maria Lopez' ? user.name : 'RD';
-  const firstName = rawName === 'RD' ? 'RD' : (rawName.trim().split(' ')[0] || 'RD');
+  // Compute greeting and entity name (e.g. "RD", "Dhir Capital LLC" vs "Davis", "Davis 102")
+  const isDavisAccount = Boolean(
+    user?.email?.toLowerCase().includes('emeraldclub') ||
+    user?.name?.toLowerCase().includes('davis') ||
+    (user as any)?.companyName?.toLowerCase().includes('davis')
+  );
+
+  const rawName = user?.name && user.name !== 'Sierra Orchards LLC' && user.name !== 'Maria Lopez'
+    ? user.name
+    : (isDavisAccount ? 'Davis' : 'RD');
+  const firstName = rawName === 'RD' ? 'RD' : (rawName.trim().split(' ')[0] || (isDavisAccount ? 'Davis' : 'RD'));
   const customerEntityName = (user as any)?.companyName && (user as any)?.companyName !== 'Sierra Orchards LLC'
     ? (user as any).companyName
-    : 'Dhir Capital LLC';
+    : (isDavisAccount ? 'Davis 102' : 'Dhir Capital LLC');
 
   const handleSignOut = () => {
     if (Platform.OS === 'web') {
@@ -129,6 +137,10 @@ export const HomeScreen = () => {
   const activeProgram = (programs && programs.length > 0)
     ? (ranches.length > 0 ? programs.find((p: any) => p.ranchId === ranches[0].id) || programs[0] : programs[0])
     : null;
+
+  const rawCrop = activeProgram?.crop || (ranches.length > 0 && ranches[0]?.blocks?.[0]?.crop) || (isDavisAccount ? 'pistachio' : 'almond');
+  const cropLower = rawCrop.toLowerCase().includes('pistachio') ? 'pistachio' : 'almond';
+  const cropTitle = cropLower.charAt(0).toUpperCase() + cropLower.slice(1);
 
   const stageNutrientData = STAGE_META.map((stage) => {
     let targetN = stage.targetN;
@@ -242,7 +254,7 @@ export const HomeScreen = () => {
                 {/* Single Frosted Stage Chip with Orange Dot (No Weather Chip) */}
                 <View style={styles.stageChip}>
                   <View style={styles.orangeDot} />
-                  <Text style={styles.stageChipText}>Post-harvest, almond</Text>
+                  <Text style={styles.stageChipText}>{`Post-harvest, ${cropLower}`}</Text>
                 </View>
               </View>
               </View>
@@ -255,7 +267,7 @@ export const HomeScreen = () => {
           {/* ================= 2. SEASON CARD (Overlapping Header) ================= */}
           <View style={styles.seasonCard}>
             <View style={styles.seasonTitleRow}>
-              <Text style={styles.seasonTitle}>Season 2026, almond</Text>
+              <Text style={styles.seasonTitle}>{`Season 2026, ${cropLower}`}</Text>
               <Text style={styles.seasonDate}>{formattedDate}</Text>
             </View>
 
@@ -289,7 +301,7 @@ export const HomeScreen = () => {
 
             {/* Status Line */}
             <Text style={styles.seasonStatusText}>
-              Post-harvest stage, almond. Deliveries and invoices below.
+              {`Post-harvest stage, ${cropLower}. Deliveries and invoices below.`}
             </Text>
           </View>
 
@@ -385,7 +397,7 @@ export const HomeScreen = () => {
                     <Text style={styles.rowMainTitle}>
                       {nextDelivery.status === 'Out for delivery' ? 'Arriving today: ' : 'Next delivery, ' + (nextDelivery.date || 'Sep 14') + ': '}
                       <Text style={{ fontWeight: '800' }}>
-                        {(nextDelivery.gallons || 3770).toLocaleString()} gal {nextDelivery.productName || nextDelivery.product || 'Almond Post-Harvest'}
+                        {(nextDelivery.gallons || 3770).toLocaleString()} gal {nextDelivery.productName || nextDelivery.product || `${cropTitle} Post-Harvest`}
                       </Text>
                     </Text>
                     <Text style={styles.rowSubTitle}>

@@ -982,16 +982,22 @@ const RanchesScreenContent = ({ route }: any) => {
                           <Text style={styles.progProgressLabel}>Season Delivery Progress</Text>
                           <Text style={styles.progProgressPct}>{pct}%</Text>
                         </View>
-                        <ProgressBar
-                          progress={progressValue}
-                          color={BRAND_COLORS.primaryTeal}
-                          style={styles.progProgressBar}
-                        />
+                        <View style={styles.progProgressBarTrack}>
+                          <View
+                            style={[
+                              styles.progProgressBarFill,
+                              { width: `${Math.round(progressValue * 100)}%` },
+                            ]}
+                          />
+                        </View>
                         <View style={styles.progStatsRow}>
                           <Text style={styles.progStatsText}>
                             {delivered.toLocaleString()} / {planned.toLocaleString()} Gallons Delivered
                           </Text>
-                          <Text style={styles.progBufferText}>Tap to view stage lines & details</Text>
+                          <View style={styles.progBufferBadge}>
+                            <Text style={styles.progBufferText}>Tap to view stage lines & details</Text>
+                            <MaterialCommunityIcons name="chevron-right" size={13} color="#0F766E" />
+                          </View>
                         </View>
                       </View>
                     </TouchableOpacity>
@@ -1625,11 +1631,14 @@ const RanchesScreenContent = ({ route }: any) => {
                           <Text style={styles.progProgressLabel}>Season Delivery Progress</Text>
                           <Text style={styles.progProgressPct}>{pct}%</Text>
                         </View>
-                        <ProgressBar
-                          progress={progVal}
-                          color={BRAND_COLORS.primaryTeal}
-                          style={styles.progProgressBar}
-                        />
+                        <View style={styles.progProgressBarTrack}>
+                          <View
+                            style={[
+                              styles.progProgressBarFill,
+                              { width: `${Math.round(progVal * 100)}%` },
+                            ]}
+                          />
+                        </View>
                         <View style={[styles.progStatsRow, { marginTop: 6 }]}>
                           <Text style={styles.progStatsText}>
                             {delivered.toLocaleString()} / {planned.toLocaleString()} gal delivered
@@ -3070,9 +3079,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
     borderRadius: 14,
     padding: 14,
-    marginBottom: 16,
+    marginBottom: 20,
     borderWidth: 1,
     borderColor: '#E2E8F0',
+    overflow: 'hidden',
   },
   progHeaderRow: {
     flexDirection: 'row',
@@ -3110,7 +3120,8 @@ const styles = StyleSheet.create({
   progBarMetaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    alignItems: 'center',
+    marginBottom: 6,
   },
   progProgressLabel: {
     fontSize: 12,
@@ -3122,21 +3133,41 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: BRAND_COLORS.primaryTeal,
   },
-  progProgressBar: {
-    height: 6,
-    borderRadius: 3,
+  progProgressBarTrack: {
+    height: 8,
+    borderRadius: 4,
     backgroundColor: '#E2E8F0',
+    overflow: 'hidden',
+    width: '100%',
+    marginBottom: 8,
+  },
+  progProgressBarFill: {
+    height: '100%',
+    backgroundColor: BRAND_COLORS.primaryTeal,
+    borderRadius: 4,
   },
   progStatsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: 8,
     justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 4,
   },
   progStatsText: {
     fontSize: 11,
     color: '#64748B',
+  },
+  progBufferBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: '#F0FDFA',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#CCFBF1',
   },
   progBufferText: {
     fontSize: 11,
@@ -3149,6 +3180,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 8,
+    marginTop: 14,
     marginBottom: 10,
   },
   blocksSectionTitle: {

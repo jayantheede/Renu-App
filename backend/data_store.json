@@ -105,7 +105,7 @@
       "industry": "Agriculture",
       "numberOfEmployees": "15",
       "billingAddress": {
-        "street": "1041 V\u00eda Di Salerno",
+        "street": "1041 Vía Di Salerno",
         "city": "Pleasanton",
         "state": "CA",
         "postalCode": "94566",
@@ -571,7 +571,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-29T17:50:29.149Z",
+          "lastReadingTime": "2026-11-29T18:37:54.073Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -587,7 +587,7 @@
               "alertThresholdPercent": 30,
               "reorderThresholdPercent": 30,
               "updateIntervalMinutes": 60,
-              "lastPingTime": "2026-11-29T17:27:16.819Z"
+              "lastPingTime": "2026-11-29T19:05:49.929Z"
             }
           ],
           "serial": "OTO-CUSTOM-88",
@@ -595,31 +595,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-27T05:23:19.443Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-27T05:34:41.021Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T05:34:41.035Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-27T14:34:46.585Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T14:34:46.600Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
             {
               "timestamp": "2026-11-27T16:38:56.131Z",
               "levelPercent": 79,
@@ -742,6 +717,31 @@
             },
             {
               "timestamp": "2026-11-29T17:50:29.149Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:00:20.721Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:30:20.861Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:35:49.687Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:35:49.701Z",
+              "levelPercent": 15,
+              "levelGallons": 976
+            },
+            {
+              "timestamp": "2026-11-29T18:37:54.073Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -775,7 +775,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-29T17:50:29.149Z",
+          "lastReadingTime": "2026-11-29T18:37:54.073Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -791,7 +791,7 @@
               "alertThresholdPercent": 30,
               "reorderThresholdPercent": 30,
               "updateIntervalMinutes": 60,
-              "lastPingTime": "2026-11-29T17:27:16.819Z"
+              "lastPingTime": "2026-11-29T19:05:49.929Z"
             }
           ],
           "serial": "OTO-CUSTOM-88",
@@ -799,31 +799,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-27T05:23:19.443Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-27T05:34:41.021Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T05:34:41.035Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-27T14:34:46.585Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T14:34:46.600Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
             {
               "timestamp": "2026-11-27T16:38:56.131Z",
               "levelPercent": 79,
@@ -946,6 +921,31 @@
             },
             {
               "timestamp": "2026-11-29T17:50:29.149Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:00:20.721Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:30:20.861Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:35:49.687Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T18:35:49.701Z",
+              "levelPercent": 15,
+              "levelGallons": 976
+            },
+            {
+              "timestamp": "2026-11-29T18:37:54.073Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -2901,7 +2901,7 @@
       "pressure": "44",
       "approvalStatus": "APPROVED",
       "levelPercent": 79,
-      "lastReadingTime": "2026-11-29T17:50:29.149Z",
+      "lastReadingTime": "2026-11-29T18:37:54.073Z",
       "currentGallons": 5141,
       "levelGallons": 5141,
       "medicines": [],
@@ -2917,7 +2917,7 @@
           "alertThresholdPercent": 30,
           "reorderThresholdPercent": 30,
           "updateIntervalMinutes": 60,
-          "lastPingTime": "2026-11-29T17:27:16.819Z"
+          "lastPingTime": "2026-11-29T19:05:49.929Z"
         }
       ],
       "serial": "OTO-CUSTOM-88",
@@ -2925,31 +2925,6 @@
       "reports": [],
       "noRecentReading": false,
       "readingHistory": [
-        {
-          "timestamp": "2026-11-27T05:23:19.443Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-27T05:34:41.021Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-27T05:34:41.035Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-27T14:34:46.585Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-27T14:34:46.600Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
         {
           "timestamp": "2026-11-27T16:38:56.131Z",
           "levelPercent": 79,
@@ -3072,6 +3047,31 @@
         },
         {
           "timestamp": "2026-11-29T17:50:29.149Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T18:00:20.721Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T18:30:20.861Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T18:35:49.687Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T18:35:49.701Z",
+          "levelPercent": 15,
+          "levelGallons": 976
+        },
+        {
+          "timestamp": "2026-11-29T18:37:54.073Z",
           "levelPercent": 79,
           "levelGallons": 5141
         }
@@ -3347,6 +3347,47 @@
     }
   ],
   "orders": [
+    {
+      "id": "del-1795979149645",
+      "orderId": "DEL-9559",
+      "customerId": "mock-cust-1",
+      "customerEmail": "sravangaaismartsolutions.com",
+      "product": "ReNu N-32% K-28% Blend",
+      "gallons": 500,
+      "ranchId": "ranch-1",
+      "tankId": "tank-1-1",
+      "blockIds": [
+        "blk-1-1"
+      ],
+      "deliveryWindow": "Tomorrow Morning",
+      "gateCode": "#4821",
+      "contactOnArrival": "Joe Miller",
+      "notes": "",
+      "status": "Delivered",
+      "optimoRouteOrderId": "OPT-69963",
+      "date": "2026-11-29",
+      "timeline": [
+        {
+          "stage": "Scheduled",
+          "date": "2026-11-29 19:05",
+          "done": true
+        },
+        {
+          "stage": "Out for delivery",
+          "date": "2026-11-29 19:05",
+          "done": true
+        },
+        {
+          "stage": "Delivered",
+          "date": "2026-11-29 19:05",
+          "done": true
+        }
+      ],
+      "qty": "500 Gal",
+      "amt": 0,
+      "deliveredGallons": 500,
+      "deliveredDate": "2026-11-29"
+    },
     {
       "id": "del-1795973236557",
       "orderId": "DEL-7502",
@@ -8554,7 +8595,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008A \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008A · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 5.5,
         "nitrogenOptimal": 35,
@@ -8585,7 +8626,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008B \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008B · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 4.14,
         "nitrogenOptimal": 35,
@@ -8616,7 +8657,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008C \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008C · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 3.89,
         "nitrogenOptimal": 35,
@@ -8647,7 +8688,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008D \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008D · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 4.28,
         "nitrogenOptimal": 35,
@@ -8678,7 +8719,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Prune \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Prune · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -8709,7 +8750,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: CH 2673652-001 \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: CH 2673652-001 · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 2.8,
         "nitrogenOptimal": 35,
@@ -8765,7 +8806,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Prune \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Prune · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -8796,7 +8837,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -8852,7 +8893,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 2.3,
         "nitrogenOptimal": 35,
@@ -8883,7 +8924,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -8914,7 +8955,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: CH 2673655-001 \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: CH 2673655-001 · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 1.6,
         "nitrogenOptimal": 35,
@@ -8945,7 +8986,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9001,7 +9042,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9032,7 +9073,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9063,7 +9104,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Walnuts \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Walnuts · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9094,7 +9135,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9125,7 +9166,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachio \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachio · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9181,7 +9222,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9212,7 +9253,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Grape \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Grape · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9243,7 +9284,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9274,7 +9315,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9305,7 +9346,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9336,7 +9377,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9367,7 +9408,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: C1-1 \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: C1-1 · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 14.3,
         "nitrogenOptimal": 35,
@@ -9398,7 +9439,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9429,7 +9470,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.17,
         "nitrogenOptimal": 35,
@@ -9460,7 +9501,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.5,
         "nitrogenOptimal": 35,
@@ -9491,7 +9532,7 @@
       "sampleDate": "2026-06-23",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 4.04,
         "nitrogenOptimal": 35,
@@ -9522,7 +9563,7 @@
       "sampleDate": "2026-06-23",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.1,
         "nitrogenOptimal": 35,
@@ -9553,7 +9594,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9584,7 +9625,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9615,7 +9656,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Grapes \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Grapes · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9646,7 +9687,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Walnuts \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Walnuts · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9677,7 +9718,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9708,7 +9749,7 @@
       "sampleDate": "2026-07-02",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9739,7 +9780,7 @@
       "sampleDate": "2026-07-06",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachio \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachio · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9770,7 +9811,7 @@
       "sampleDate": "2026-07-20",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9801,7 +9842,7 @@
       "sampleDate": "2026-07-25",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almond \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almond · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9832,7 +9873,7 @@
       "sampleDate": "2026-09-24",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9863,7 +9904,7 @@
       "sampleDate": "2026-09-24",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9894,7 +9935,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9925,7 +9966,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9956,7 +9997,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -9987,7 +10028,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10018,7 +10059,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10049,7 +10090,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10080,7 +10121,7 @@
       "sampleDate": "2026-11-13",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10111,7 +10152,7 @@
       "sampleDate": "2026-11-13",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10130,10 +10171,18 @@
   ],
   "notifications": [
     {
+      "id": "notif-1795979149702",
+      "timestamp": "2026-11-29T19:05:49.702Z",
+      "read": false,
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~5532 Gal.",
+      "type": "DELIVERY"
+    },
+    {
       "id": "notif-1795963106425",
       "timestamp": "2026-11-29T14:38:26.425Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 8%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 8%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~5979 Gal.",
       "type": "DELIVERY"
     },
@@ -10141,7 +10190,7 @@
       "id": "notif-1795963045030",
       "timestamp": "2026-11-29T14:37:25.030Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 8%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 8%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~1971 Gal.",
       "type": "DELIVERY"
     },
@@ -10149,7 +10198,7 @@
       "id": "notif-1795860434582",
       "timestamp": "2026-11-28T10:07:14.582Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10157,7 +10206,7 @@
       "id": "notif-1795859590939",
       "timestamp": "2026-11-28T09:53:10.939Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10165,7 +10214,7 @@
       "id": "notif-1795799336148",
       "timestamp": "2026-11-27T17:08:56.148Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10173,7 +10222,7 @@
       "id": "notif-1795791886600",
       "timestamp": "2026-11-27T15:04:46.600Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10181,7 +10230,7 @@
       "id": "notif-1795759481035",
       "timestamp": "2026-11-27T06:04:41.035Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10189,7 +10238,7 @@
       "id": "notif-1795758771209",
       "timestamp": "2026-11-27T05:52:51.209Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10197,7 +10246,7 @@
       "id": "notif-1795600127172",
       "timestamp": "2026-11-25T09:48:47.172Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10205,7 +10254,7 @@
       "id": "notif-1795598560858",
       "timestamp": "2026-11-25T09:22:40.858Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10213,7 +10262,7 @@
       "id": "notif-1795588862248",
       "timestamp": "2026-11-25T06:41:02.248Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10221,7 +10270,7 @@
       "id": "notif-1795573828084",
       "timestamp": "2026-11-25T02:30:28.084Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10229,7 +10278,7 @@
       "id": "notif-1795076476663",
       "timestamp": "2026-11-19T08:21:16.663Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10237,7 +10286,7 @@
       "id": "notif-1795076446730",
       "timestamp": "2026-11-19T08:20:46.730Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10245,7 +10294,7 @@
       "id": "notif-1794987333232",
       "timestamp": "2026-11-18T07:35:33.232Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10253,7 +10302,7 @@
       "id": "notif-1794927174761",
       "timestamp": "2026-11-17T14:52:54.761Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10261,7 +10310,7 @@
       "id": "notif-1794893784822",
       "timestamp": "2026-11-17T05:36:24.822Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10269,7 +10318,7 @@
       "id": "notif-1794500636077",
       "timestamp": "2026-11-12T16:23:56.077Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10277,7 +10326,7 @@
       "id": "notif-1794419849855",
       "timestamp": "2026-11-11T17:57:29.855Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10285,7 +10334,7 @@
       "id": "notif-1794404779872",
       "timestamp": "2026-11-11T13:46:19.872Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10293,7 +10342,7 @@
       "id": "notif-1794403597465",
       "timestamp": "2026-11-11T13:26:37.465Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10301,7 +10350,7 @@
       "id": "notif-1794401730551",
       "timestamp": "2026-11-11T12:55:30.551Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10309,7 +10358,7 @@
       "id": "notif-1794401593054",
       "timestamp": "2026-11-11T12:53:13.054Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10317,7 +10366,7 @@
       "id": "notif-1793864660553",
       "timestamp": "2026-11-05T07:44:20.553Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
       "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~2125 Gal.",
       "type": "DELIVERY"
     },
@@ -10325,7 +10374,7 @@
       "id": "notif-1793862056037",
       "timestamp": "2026-11-05T07:00:56.037Z",
       "read": false,
-      "title": "\u26a0\ufe0f Tank Level Alert: Tank 4 at 15%",
+      "title": "⚠️ Tank Level Alert: Tank 4 at 15%",
       "message": "Tank Tank 4 on North Ranch dropped below 25%. Requires bulk replenishment of ~5556 Gal.",
       "type": "DELIVERY"
     }
@@ -10398,7 +10447,7 @@
           "applicationsCount": 3,
           "plannedGallons": 405,
           "deliveredGallons": 405,
-          "timingNote": "Feb 1 to Mar 10 \u00b7 Dormant, bee bloom and petal fall",
+          "timingNote": "Feb 1 to Mar 10 · Dormant, bee bloom and petal fall",
           "status": "Completed",
           "stage": "Bloom",
           "targetN": 25,
@@ -10414,7 +10463,7 @@
           "applicationsCount": 2,
           "plannedGallons": 720,
           "deliveredGallons": 720,
-          "timingNote": "Mar 1 to Apr 15 \u00b7 1st & 2nd soil shots",
+          "timingNote": "Mar 1 to Apr 15 · 1st & 2nd soil shots",
           "status": "Completed",
           "stage": "Soil blends",
           "targetN": 45,
@@ -10430,7 +10479,7 @@
           "applicationsCount": 1,
           "plannedGallons": 360,
           "deliveredGallons": 360,
-          "timingNote": "Apr 1 to Apr 30 \u00b7 Mid-season translocating blend",
+          "timingNote": "Apr 1 to Apr 30 · Mid-season translocating blend",
           "status": "Completed",
           "stage": "Soil blends",
           "targetN": 45,
@@ -10446,7 +10495,7 @@
           "applicationsCount": 1,
           "plannedGallons": 360,
           "deliveredGallons": 360,
-          "timingNote": "May 1 to May 31 \u00b7 4th application with micronutrients",
+          "timingNote": "May 1 to May 31 · 4th application with micronutrients",
           "status": "Completed",
           "stage": "Soil blends",
           "targetN": 45,
@@ -10462,7 +10511,7 @@
           "applicationsCount": 4,
           "plannedGallons": 972,
           "deliveredGallons": 972,
-          "timingNote": "Apr 1 to Jul 31 \u00b7 Sizing, nut fill & embryo vigor",
+          "timingNote": "Apr 1 to Jul 31 · Sizing, nut fill & embryo vigor",
           "status": "Completed",
           "stage": "Potassium",
           "targetN": 15,
@@ -10478,7 +10527,7 @@
           "applicationsCount": 1,
           "plannedGallons": 135,
           "deliveredGallons": 135,
-          "timingNote": "Jun 15 to Jul 15 \u00b7 Sustained root vigor under heat",
+          "timingNote": "Jun 15 to Jul 15 · Sustained root vigor under heat",
           "status": "Completed",
           "stage": "Hull split",
           "targetN": 40,
@@ -10494,7 +10543,7 @@
           "applicationsCount": 1,
           "plannedGallons": 117,
           "deliveredGallons": 0,
-          "timingNote": "Sep 1 to Oct 15 \u00b7 Restorative root flush before dormancy",
+          "timingNote": "Sep 1 to Oct 15 · Restorative root flush before dormancy",
           "status": "Active",
           "stage": "Post-harvest",
           "targetN": 35,
@@ -10535,7 +10584,7 @@
           "applicationsCount": 2,
           "plannedGallons": 200,
           "deliveredGallons": 200,
-          "timingNote": "Apr 1 to Apr 30 \u00b7 Early foliar cluster development",
+          "timingNote": "Apr 1 to Apr 30 · Early foliar cluster development",
           "status": "Completed"
         },
         {
@@ -10546,7 +10595,7 @@
           "applicationsCount": 3,
           "plannedGallons": 720,
           "deliveredGallons": 720,
-          "timingNote": "May 1 to Jun 30 \u00b7 Shell expansion & embryo growth",
+          "timingNote": "May 1 to Jun 30 · Shell expansion & embryo growth",
           "status": "Completed"
         },
         {
@@ -10557,7 +10606,7 @@
           "applicationsCount": 2,
           "plannedGallons": 320,
           "deliveredGallons": 0,
-          "timingNote": "Jul 1 to Aug 15 \u00b7 Split percentage optimization",
+          "timingNote": "Jul 1 to Aug 15 · Split percentage optimization",
           "status": "Active"
         }
       ],
@@ -10680,6 +10729,24 @@
   ],
   "samples": [
     {
+      "id": "SMP-2026-374",
+      "ranchId": "ranch-1",
+      "ranchName": "Sierra Foothills Ranch",
+      "blockId": "N-1",
+      "customerId": "mock-cust-1",
+      "customerEmail": "customer@renu.com",
+      "sampleType": "leaf tissue",
+      "sampleDate": "2026-10-25",
+      "labName": "Dellavalle Laboratory Inc.",
+      "status": "Received",
+      "customerNotes": "Attached complete soil chemistry spreadsheet and PDF summary.",
+      "pdfData": "data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,UEsDBBQAAAA...",
+      "pdfFileName": "Dellavalle_Tissue_Analysis_2026.docx",
+      "documentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "documentSize": "48.2 KB",
+      "createdAt": "2026-11-29T19:05:49.957Z"
+    },
+    {
       "id": "SMP-2026-968",
       "ranchId": "ranch-1",
       "ranchName": "Sierra Foothills Ranch",
@@ -10730,7 +10797,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008A \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008A · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 5.5,
         "nitrogenOptimal": 35,
@@ -10761,7 +10828,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008B \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008B · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 4.14,
         "nitrogenOptimal": 35,
@@ -10792,7 +10859,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008C \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008C · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 3.89,
         "nitrogenOptimal": 35,
@@ -10823,7 +10890,7 @@
       "sampleDate": "2024-04-12",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: W4103008D \u00b7 Crop: Almonds \u00b7 Yield Target: 1.0 t/ac",
+      "customerNotes": "Sample ID: W4103008D · Crop: Almonds · Yield Target: 1.0 t/ac",
       "values": {
         "nitrogen": 4.28,
         "nitrogenOptimal": 35,
@@ -10854,7 +10921,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Prune \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Prune · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10885,7 +10952,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: CH 2673652-001 \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: CH 2673652-001 · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 2.8,
         "nitrogenOptimal": 35,
@@ -10941,7 +11008,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Prune \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Prune · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -10972,7 +11039,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11028,7 +11095,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 2.3,
         "nitrogenOptimal": 35,
@@ -11059,7 +11126,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11090,7 +11157,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: CH 2673655-001 \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: CH 2673655-001 · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 1.6,
         "nitrogenOptimal": 35,
@@ -11121,7 +11188,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11177,7 +11244,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11208,7 +11275,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11239,7 +11306,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Walnuts \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Walnuts · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11270,7 +11337,7 @@
       "sampleDate": "2026-06-16",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11301,7 +11368,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachio \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachio · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11357,7 +11424,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11388,7 +11455,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Grape \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Grape · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11419,7 +11486,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11450,7 +11517,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11481,7 +11548,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11512,7 +11579,7 @@
       "sampleDate": "2026-06-19",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11543,7 +11610,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID: C1-1 \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID: C1-1 · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 14.3,
         "nitrogenOptimal": 35,
@@ -11574,7 +11641,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11605,7 +11672,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.17,
         "nitrogenOptimal": 35,
@@ -11636,7 +11703,7 @@
       "sampleDate": "2026-06-22",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.5,
         "nitrogenOptimal": 35,
@@ -11667,7 +11734,7 @@
       "sampleDate": "2026-06-23",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 4.04,
         "nitrogenOptimal": 35,
@@ -11698,7 +11765,7 @@
       "sampleDate": "2026-06-23",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 3.1,
         "nitrogenOptimal": 35,
@@ -11729,7 +11796,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11760,7 +11827,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11791,7 +11858,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Grapes \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Grapes · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11822,7 +11889,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Walnuts \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Walnuts · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11853,7 +11920,7 @@
       "sampleDate": "2026-07-01",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11884,7 +11951,7 @@
       "sampleDate": "2026-07-02",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11915,7 +11982,7 @@
       "sampleDate": "2026-07-06",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachio \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachio · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11946,7 +12013,7 @@
       "sampleDate": "2026-07-20",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -11977,7 +12044,7 @@
       "sampleDate": "2026-07-25",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almond \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almond · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12008,7 +12075,7 @@
       "sampleDate": "2026-09-24",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12039,7 +12106,7 @@
       "sampleDate": "2026-09-24",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12070,7 +12137,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12101,7 +12168,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12132,7 +12199,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12163,7 +12230,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12194,7 +12261,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12225,7 +12292,7 @@
       "sampleDate": "2026-09-30",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Almonds \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Almonds · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12256,7 +12323,7 @@
       "sampleDate": "2026-11-13",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
@@ -12287,7 +12354,7 @@
       "sampleDate": "2026-11-13",
       "labName": "Integral Ag / Dellavalle Laboratory",
       "status": "Recommended",
-      "customerNotes": "Sample ID:  \u00b7 Crop: Pistachios \u00b7 Yield Target:  t/ac",
+      "customerNotes": "Sample ID:  · Crop: Pistachios · Yield Target:  t/ac",
       "values": {
         "nitrogen": 0,
         "nitrogenOptimal": 35,
