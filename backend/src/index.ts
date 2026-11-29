@@ -124,7 +124,7 @@ const passwordResetLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
-// Redirect incoming onrender.com browser requests to primary custom domain app.renu-biome.com
+// Redirect incoming onrender.com browser requests to custom domain (staging.renu-biome.com in dev/staging)
 app.use((req, res, next) => {
   const host = req.headers.host || '';
   if (
@@ -134,7 +134,8 @@ app.use((req, res, next) => {
     !req.path.startsWith('/order-confirm') &&
     !req.path.startsWith('/dispatch-action')
   ) {
-    return res.redirect(301, `https://app.renu-biome.com${req.originalUrl}`);
+    const targetDomain = process.env.CUSTOM_DOMAIN || process.env.REDIRECT_DOMAIN || 'staging.renu-biome.com';
+    return res.redirect(301, `https://${targetDomain}${req.originalUrl}`);
   }
   next();
 });

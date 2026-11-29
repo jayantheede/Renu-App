@@ -479,6 +479,38 @@ export const createAdminCustomer = async (data: {
   return apiClient('/app/admin/customers', { method: 'POST', body: JSON.stringify(data) });
 };
 
+export const fetchCompanyLicenses = async () => {
+  return apiClient('/company/licenses');
+};
+
+export const fetchCompanyCertifications = async () => {
+  return apiClient('/company/certifications');
+};
+
+export const fetchCompanyTrips = async () => {
+  return apiClient('/company/trips');
+};
+
+export const fetchCustomerAccounts = async () => {
+  return apiClient('/customer/accounts');
+};
+
+export const fetchCustomerFarms = async () => {
+  return apiClient('/customer/farms');
+};
+
+export const fetchCustomerRecommendations = async () => {
+  return apiClient('/customer/recommendations');
+};
+
+export const fetchCustomerSoilAnalyses = async () => {
+  return apiClient('/customer/soil-analyses');
+};
+
+export const fetchCustomerTrips = async () => {
+  return apiClient('/customer/trips');
+};
+
 export const resetCustomerPassword = async (id: string, password: string) => {
   return apiClient(`/app/admin/customers/${id}/reset-password`, {
     method: 'PUT',

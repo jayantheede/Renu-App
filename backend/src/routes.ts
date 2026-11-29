@@ -66,6 +66,9 @@ import {
   mockTasks,
   mockMessages,
   mockDocuments,
+  mockCompanyLicenses,
+  mockCompanyCertifications,
+  mockRecommendations,
   mockPlatformSettings,
   getMessagesForUser,
   createMessage,
@@ -1840,6 +1843,45 @@ router.get('/documents/audit-pack', async (req: AuthenticatedRequest, res) => {
     certifyingOfficer: 'Dr. Marcus Vance, CCA / Senior Agronomist',
     auditStatus: 'ACTIVE_AND_COMPLIANT'
   });
+});
+
+// ---------------------------------
+// Company Database: Licenses, Certifications & Fleet Trips
+// ---------------------------------
+router.get(['/company/licenses', '/licenses'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockCompanyLicenses);
+});
+
+router.get(['/company/certifications', '/certifications'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockCompanyCertifications);
+});
+
+router.get(['/company/trips', '/trips'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockOrdersList);
+});
+
+// ---------------------------------
+// Customer Database: Accounts, Farms, Recommendations, Soil Analyses & Trips
+// ---------------------------------
+router.get(['/customer/accounts', '/accounts'], async (req: AuthenticatedRequest, res) => {
+  const accounts = mockUsers.filter(u => u.role !== 'admin' && u.role !== 'employee');
+  res.json(accounts);
+});
+
+router.get(['/customer/farms', '/farms'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockRanches);
+});
+
+router.get(['/customer/recommendations', '/recommendations'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockRecommendations);
+});
+
+router.get(['/customer/soil-analyses', '/soil-analyses'], async (req: AuthenticatedRequest, res) => {
+  res.json(mockSamples);
+});
+
+router.get('/customer/trips', async (req: AuthenticatedRequest, res) => {
+  res.json(mockOrdersList);
 });
 
 // ---------------------------------

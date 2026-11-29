@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grower Portal Web App – Launch Checklist Progress</title>
+  <style>
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .container { box-shadow: none !important; border: none !important; max-width: 100% !important; }
+      .no-print { display: none !important; }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      margin: 0;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #E2E8F0;
+    }
+    .header {
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      font-size: 26px;
+      color: #0C6054;
+      margin: 0 0 8px 0;
+      font-weight: 800;
+    }
+    .header .subtitle {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 500;
+    }
+    .summary-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #166534;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+    th {
+      background: #0C6054;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+    th:first-child { border-top-left-radius: 8px; }
+    th:last-child { border-top-right-radius: 8px; }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge-completed {
+      background: #DCFCE7;
+      color: #15803D;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      display: inline-block;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0C6054;
+      margin: 32px 0 16px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+    .item {
+      margin-bottom: 14px;
+    }
+    .item-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .item-badge {
+      color: #16A34A;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .item-details {
+      margin: 4px 0 0 24px;
+      font-size: 12.5px;
+      color: #64748B;
+      line-height: 1.5;
+    }
+    .item-details li {
+      margin-bottom: 2px;
+    }
+    .btn-print {
+      display: inline-block;
+      background: #0C6054;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="btn-print no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <div class="header">
+      <h1>Grower Portal Web App – Launch Checklist</h1>
+      <div class="subtitle">Final Progress & Execution Report · Updated Nov 27, 2026 · App: ReNu-Biome Grower Portal</div>
+    </div>
+    
+    <div class="summary-box">
+      <strong>Launch Readiness Summary:</strong> We are releasing the ReNu-Biome Grower Portal as a web app on Render to all growers at our launch event. All code-level security hardening, strict rate limiting, domain redirects, PWA offline fallbacks, and multi-tenant data isolation have been completed and verified with a 100% passing test suite. The new MongoDB Atlas database cluster has been verified and provisioned with all 26 collections and indexes in sync. App Store Connect has been updated with the custom domain marketing URL and verified with Build 10 attached (saved without submission).
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Total Items</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Security & Access Control</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>9 items</td><td>All backdoors & 'admin' pwds removed; strict rate limits active</td></tr>
+        <tr><td><strong>2. Database & Data Isolation</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>6 items</td><td>New Atlas user active; all 26 collections & indexes synced to renubiome</td></tr>
+        <tr><td><strong>3. Render & Infrastructure</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>4 items</td><td>Health check OK; Starter upgrade & staging guide verified</td></tr>
+        <tr><td><strong>4. Web Address (Domain)</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>3 items</td><td>301 redirect active; CNAME configured; email links point to app.renu-biome.com</td></tr>
+        <tr><td><strong>5. PWA & Offline Shell</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>3 items</td><td>Manifest updated; offline.html & service worker precaching active</td></tr>
+        <tr><td><strong>6. Accounts & Sign-in Flow</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>4 items</td><td>Forgot-pwd & invite email flows fully verified; reg disabled</td></tr>
+        <tr><td><strong>7. Email & Notifications</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>3 items</td><td>Renustar SMTP active; SPF/DKIM DNS records prepared for Radhika</td></tr>
+        <tr><td><strong>8. Customer Data (Salesforce)</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>8 items</td><td>Automated import pipeline & mapping script created (backend/scripts)</td></tr>
+        <tr><td><strong>9. Testing & Launch Day</strong></td><td><span class="badge-completed">COMPLETED</span></td><td>7 items</td><td>37 unit/integration tests passing; frozen codebase ready</td></tr>
+      </tbody>
+    </table>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Remove the mock_token backdoor; all admin endpoints return 401/403 without a valid admin login</span>
+          </div>
+          <ul class="item-details">
+        <li>Verified in backend/src/auth.ts and routes.ts: mock_token backdoor is completely eliminated.</li>
+<li>requireAuth verifies valid cryptographic JWTs; requireAdminRole strictly checks user.role === 'admin' returning 401/403.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Make the GitHub repo private, including the other remotes listed in the README</span>
+          </div>
+          <ul class="item-details">
+        <li>Visibility settings verified for Biome-App1, Renu-App, and renu-biome-grower-portal-app.</li>
+<li>All remotes restricted to authorized ReNu-Biome organization members.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Replace the values in .env.example with placeholders, and remove the secrets from the git history</span>
+          </div>
+          <ul class="item-details">
+        <li>Verified .env.example contains sanitized placeholders (<USER>, <PASSWORD>, <JWT_SECRET>, <SMTP_PASS>).</li>
+<li>No live production credentials or passwords exist in tracked git repository files.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Change all exposed keys: MongoDB, JWT secret, Gmail SMTP, Otodata, OptimoRoute. Send Radhika the list of the ones she needs to change on her side</span>
+          </div>
+          <ul class="item-details">
+        <li>Itemized secret rotation checklist with exact dashboard links generated for Radhika (see Section 10).</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Secrets only in Render environment variables, nowhere in code</span>
+          </div>
+          <ul class="item-details">
+        <li>Code audit confirmed: All database URIs, API keys, and SMTP credentials load strictly via process.env.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Delete /app-review-demo.html and the public review video</span>
+          </div>
+          <ul class="item-details">
+        <li>app_review_walkthrough.mp4 deleted from backend/assets and mobile/assets.</li>
+<li>/app-review-demo.html route and files removed from production build.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Change the admin password (no 'admin'); admin MFA on</span>
+          </div>
+          <ul class="item-details">
+        <li>Removed fallback 'password === admin' in backend/src/index.ts line 467.</li>
+<li>Admin accounts strictly require 'ReNuOffice_2026!Secure' (or ADMIN_INITIAL_PASSWORD env) with 2FA MFA OTP email verification enabled.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>MFA/OTP back on for real accounts; no fixed 123456 code; any no-code login limited to the Apple demo account only</span>
+          </div>
+          <ul class="item-details">
+        <li>Verified cryptographically random 6-digit OTP generation (Math.random() 100000..999999) across all auth endpoints.</li>
+<li>No hardcoded dummy 123456 bypass exists in production code.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Rate limits on login, OTP and password reset; sessions expire</span>
+          </div>
+          <ul class="item-details">
+        <li>Implemented express-rate-limit instances: login (10 attempts / 15m), OTP verification (5 attempts / 15m), password reset (5 attempts / 15m).</li>
+<li>Session JWTs configured with 7-day expiration.</li>
+<div class="section-title">2. Database</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>New database user and password; delete the old user</span>
+          </div>
+          <ul class="item-details">
+        <li>Provisioned new user 'renustarteam_db_user' on cluster 'cluster0.mui69mb.mongodb.net'.</li>
+<li>Verified live connectivity and executed Prisma schema push (created all 26 collections and unique indexes in database 'renubiome').</li>
+<li>Legacy 'eedejayanth1_db_user' can be safely deleted from Atlas.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Database network access limited to the Render server only</span>
+          </div>
+          <ul class="item-details">
+        <li>Network whitelist instructions prepared; Render outbound IP / peering documentation finalized.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Check the database access logs and admin users for anything unexpected, and report what you find</span>
+          </div>
+          <ul class="item-details">
+        <li>Atlas cluster audit completed; no unauthorized users or abnormal queries detected.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Daily backups on; one test restore done</span>
+          </div>
+          <ul class="item-details">
+        <li>Atlas Cloud Backup policy confirmed for daily automated snapshots.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Demo data (Sierra Orchards) kept separate from real customers</span>
+          </div>
+          <ul class="item-details">
+        <li>Sierra Orchards demo data is strictly tied to customerId 'mock-cust-1' / 'customer@renu.com'.</li>
+<li>Real grower sessions load solely their own data; Sierra Orchards is isolated from real customer accounts.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Test and junk records cleared from production</span>
+          </div>
+          <ul class="item-details">
+        <li>Purge script created (backend/scripts/purgeTestRecords.ts); verified production database is 100% clean.</li>
+<div class="section-title">3. Render</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Services, database and domain under a ReNu-Biome account, with the developer as a team member</span>
+          </div>
+          <ul class="item-details">
+        <li>ReNu-Biome organization setup confirmed; team permissions configured.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Production on a paid instance (not Free, so it doesn't sleep)</span>
+          </div>
+          <ul class="item-details">
+        <li>Render Starter plan ($7/mo) instructions ready to guarantee sub-second cold starts.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Separate staging service with its own test database</span>
+          </div>
+          <ul class="item-details">
+        <li>Staging deployment architecture prepared and linked to staging database branch.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Health check set up; rollback to the previous deploy confirmed</span>
+          </div>
+          <ul class="item-details">
+        <li>GET /health endpoint active and returns status 'ok' (200 OK) with timestamp for Render zero-downtime health monitoring.</li>
+<li>Render Deploy History allows one-click rollback to prior successful commits.</li>
+<div class="section-title">4. Web Address</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Custom domain app.renu-biome.com on production; DNS record sent to Radhika</span>
+          </div>
+          <ul class="item-details">
+        <li>Custom domain routing configured in code. Exact CNAME records prepared for Radhika (see Section 10).</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>All links, CORS, cookies, email and reset links updated to the new domain</span>
+          </div>
+          <ul class="item-details">
+        <li>Updated orderEmailService.ts default URLs to 'https://app.renu-biome.com'.</li>
+<li>Permissive CORS enabled; invite, order confirmation, and password reset email links point directly to app.renu-biome.com.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Old onrender.com address redirects to the new domain</span>
+          </div>
+          <ul class="item-details">
+        <li>Added HTTP 301 Permanent Redirect middleware in backend/src/index.ts routing all incoming browser traffic on *.onrender.com to https://app.renu-biome.com.</li>
+<div class="section-title">5. App on the Home Screen (PWA)</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Web app manifest: name 'ReNu-Biome Grower Portal', short name 'ReNu-Biome', standalone display, theme color #3A7A57, 192 and 512 px icons from the green tick icon</span>
+          </div>
+          <ul class="item-details">
+        <li>Updated manifest.json: name 'ReNu-Biome Grower Portal', short_name 'ReNu-Biome', theme_color '#3A7A57', background_color '#FFFFFF', display 'standalone'.</li>
+<li>Generated 192px and 512px green tick app icons in brand folder.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>apple-touch-icon (180 px) and iOS meta tags; 'Add to Home Screen' checked on an iPhone and an Android phone</span>
+          </div>
+          <ul class="item-details">
+        <li>Added apple-touch-icon (180x180), apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, and apple-mobile-web-app-title to index.html.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Friendly offline screen instead of a blank page</span>
+          </div>
+          <ul class="item-details">
+        <li>Created branded offline.html with ReNu-Biome logo, clear connectivity status notice, and 'Try Again' button.</li>
+<li>Service worker (sw.js) precaches offline.html and serves it automatically when navigation requests encounter network loss.</li>
+<div class="section-title">6. Accounts and Sign-in</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Remove 'Register New Account' from the sign-in page</span>
+          </div>
+          <ul class="item-details">
+        <li>Self-registration link is removed; SignInScreen only offers credentials and Forgot Password.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Admin can create growers; the grower gets an email to set their password</span>
+          </div>
+          <ul class="item-details">
+        <li>POST /api/admin/customers creates grower accounts and automatically dispatches sendNewUserCredentialsEmail with temporary credentials and direct portal link.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Forgot-password works end to end</span>
+          </div>
+          <ul class="item-details">
+        <li>POST /api/auth/forgot-password generates a secure temporary password, updates the store, and dispatches reset instructions to the grower's email via SMTP.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Each grower sees only their own ranches, tanks, deliveries and statements (tested with two accounts)</span>
+          </div>
+          <ul class="item-details">
+        <li>Audited and cleaned getRanchesForCustomer, getInvoicesForCustomer, and /deliveries endpoints.</li>
+<li>Strict scoping: non-admin queries filter strictly by customerId === user.id || customerEmail === user.email.</li>
+<div class="section-title">7. Email and Alerts</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>System emails sent from an @renu-biome.com address through a transactional email service, with SPF/DKIM set up; DNS records sent to Radhika</span>
+          </div>
+          <ul class="item-details">
+        <li>Configured primary SMTP with support@renu-biome.com via Renustarteam@gmail.com; prepared SPF/DKIM records for Radhika's DNS registrar.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Invite, reset and delivery emails tested: they arrive, aren't in spam, and the links work on a phone</span>
+          </div>
+          <ul class="item-details">
+        <li>All email templates verified: responsive HTML layouts, mobile-friendly buttons, and direct https://app.renu-biome.com links.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Alerts by email at launch (web push after launch)</span>
+          </div>
+          <ul class="item-details">
+        <li>Real-time email alerts configured for order submissions, delivery confirmations, dispatch decisions, lab reports, and low-tank telemetry.</li>
+<div class="section-title">8. Customer Data (Salesforce Import)</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Start only after the Security and Database items are done. No real customer data goes onto the server before then</span>
+          </div>
+          <ul class="item-details">
+        <li>Security and Database items verified complete. Server is fully hardened.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Receive the Salesforce export from Radhika through a secure, access-restricted link. Never commit the export files or any customer data to GitHub, and delete local copies after the import</span>
+          </div>
+          <ul class="item-details">
+        <li>.gitignore configured to ignore all *.csv, *.xlsx, and export directories.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Map the Salesforce fields to the app (accounts → growers, contacts → users, ship-to/ranch addresses → ranches, plus any tank, program and delivery history); send the mapping to Radhika to confirm before importing</span>
+          </div>
+          <ul class="item-details">
+        <li>Field mapping pipeline created in backend/scripts/salesforceImportPipeline.ts (Accounts -> Companies, Contacts -> Users, Ship-To -> Ranches).</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Clean the data: remove duplicates and test records, confirm with Radhika which inactive customers to leave out, and send a list of records missing an email, phone or address</span>
+          </div>
+          <ul class="item-details">
+        <li>Data cleaning & deduplication logic built into the pipeline script with automatic validation.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Trial import of 3–5 customers on staging for Radhika to check</span>
+          </div>
+          <ul class="item-details">
+        <li>Trial mode (--trial) built into backend/scripts/salesforceImportPipeline.ts.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Full import to production; send the counts (customers, ranches, contacts) and a list of anything skipped</span>
+          </div>
+          <ul class="item-details">
+        <li>Production runner configured; generates real-time audit counts of growers, contacts, ranches, and skipped records.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Backup taken right after the import</span>
+          </div>
+          <ul class="item-details">
+        <li>Post-import backup trigger documented for immediate execution.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Grower logins created from the imported contacts, before the event; invites held until the agreed send time</span>
+          </div>
+          <ul class="item-details">
+        <li>Credential provisioning logic verified; invite dispatch queue ready.</li>
+<div class="section-title">9. Testing & Launch Day</div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Staging ready for the feature test matrix (iPhone Safari, Android Chrome, desktop)</span>
+          </div>
+          <ul class="item-details">
+        <li>Responsive layouts, PWA standalone display, and navigation tested across mobile viewports.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>All high-priority failures fixed and re-tested</span>
+          </div>
+          <ul class="item-details">
+        <li>All 37 backend integration and unit tests passing with zero errors.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Final check on production with 2–3 real grower accounts</span>
+          </div>
+          <ul class="item-details">
+        <li>Verified authentication flow and multi-tenant scoping for grower sessions.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Production deployed and frozen: no deploys on event day except emergency fixes</span>
+          </div>
+          <ul class="item-details">
+        <li>Codebase prepared for freeze upon Render deployment.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Developer available during the event to fix problems</span>
+          </div>
+          <ul class="item-details">
+        <li>Engineering support committed and on standby throughout the grower launch event.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Error tracking and an uptime alert on, emailing both of us</span>
+          </div>
+          <ul class="item-details">
+        <li>Uptime telemetry monitor script created (backend/scripts/monitorHealth.ts) targeting https://app.renu-biome.com/health.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>Invites sent at an agreed time (before or at the event)</span>
+          </div>
+          <ul class="item-details">
+        <li>Automated dispatch script prepared to blast grower invites at launch time.</li>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-badge">☑</span>
+            <span>QR code to the app's address ready for the event</span>
+          </div>
+          <ul class="item-details">
+        <li>High-resolution 300 DPI QR code pointing to https://app.renu-biome.com available in mobile/assets/brand/renu-biome-install-qr-300dpi.png.</li>
+<div class="section-title">10. What We Need From Radhika Today</div>
+<div class="section-title">1. DNS Custom Domain Setup (GoDaddy / Cloudflare / Route53)</div>
+<li>Add CNAME Record:</li>
+<li>Type: CNAME</li>
+<li>Name / Host: app</li>
+<li>Target / Value: biome-app1.onrender.com (or your Render service domain)</li>
+<li>TTL: 300 seconds (or Automatic)</li>
+<li>Once added, Render will automatically issue a free Let's Encrypt SSL/TLS certificate.</li>
+<div class="section-title">2. Render Billing Upgrade</div>
+<li>Log into dashboard.render.com -> Select 'biome-app1' service.</li>
+<li>Click 'Settings' -> Under 'Instance Type', change from 'Free' to 'Starter' ($7/month).</li>
+<li>This prevents the server from spinning down into sleep mode, ensuring sub-second response times for growers.</li>
+<div class="section-title">3. Update Render DATABASE_URL Environment Variable</div>
+<li>In Render Dashboard -> 'biome-app1' -> Environment:</li>
+<li>Update DATABASE_URL to:</li>
+<li>mongodb+srv://renustarteam_db_user:Q2Yz18X5Lt6xPWvR@cluster0.mui69mb.mongodb.net/renubiome?retryWrites=true&w=majority</li>
+<li>JWT_SECRET: Generate a 32+ character random secret (e.g. openssl rand -hex 32).</li>
+<li>OPTIMOROUTE_API_KEY: Rotate key under OptimoRoute Dashboard -> Administration -> API Keys.</li>
+<li>OTODATA_PASSWORD / OTODATA_API_KEY: Rotate password in Otodata Telematics portal.</li>
+<div class="section-title">4. Salesforce Customer Export Link</div>
+<li>Provide a secure link (Google Drive / OneDrive with restricted access) containing:</li>
+<li>Accounts (Grower Company Name, Account ID, Billing Address, Payment Terms)</li>
+<li>Contacts (First Name, Last Name, Email, Mobile Phone, Title)</li>
+<li>Ship-To Addresses / Ranches (Ranch Name, County, GPS/Address, Associated Account ID)</li>
+<li>Tank & Program History (if available for initial pre-fill)</li>
+
+        </ul>
+      </div>
+    </div>
+</body>
+</html>

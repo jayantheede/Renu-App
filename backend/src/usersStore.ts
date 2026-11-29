@@ -78,6 +78,11 @@ export function saveStore() {
     products: mockProducts,
     programs: mockPrograms,
     samples: mockSamples,
+    recommendations: mockRecommendations,
+    companyLicenses: mockCompanyLicenses,
+    companyCertifications: mockCompanyCertifications,
+    companyLicenses: mockCompanyLicenses,
+    companyCertifications: mockCompanyCertifications,
     featureFlags: mockFeatureFlags,
     platformSettings: mockPlatformSettings,
   };
@@ -118,88 +123,124 @@ export async function syncStoreFromDB(force = false): Promise<void> {
       );
       if (record && record.payload) {
         const data = JSON.parse(record.payload);
-      if (Array.isArray(data.users)) {
-        for (const u of data.users) {
-          if (u.role === 'admin' || u.email?.toLowerCase() === 'admin@renu.com') {
-            u.email = 'support@renu-biome.com';
-          }
-          if (u.id === 'mock-cust-1' && !u.email) {
-            u.email = 'rgundavelli@gmail.com';
-          }
-          const idx = mockUsers.findIndex(m => m.id === u.id || (m.role === 'admin' && u.role === 'admin') || m.email.toLowerCase() === u.email.toLowerCase());
-          if (idx >= 0) {
-            mockUsers[idx] = { ...mockUsers[idx], ...u, email: (u.role === 'admin' ? 'support@renu-biome.com' : u.email) };
-          } else {
-            mockUsers.push(u);
+        if (Array.isArray(data.users)) {
+          for (const u of data.users) {
+            if (u.role === 'admin' || u.email?.toLowerCase() === 'admin@renu.com') {
+              u.email = 'support@renu-biome.com';
+            }
+            if (u.id === 'mock-cust-1' && !u.email) {
+              u.email = 'rgundavelli@gmail.com';
+            }
+            const idx = mockUsers.findIndex(m => m.id === u.id || (m.role === 'admin' && u.role === 'admin') || m.email.toLowerCase() === u.email.toLowerCase());
+            if (idx >= 0) {
+              mockUsers[idx] = { ...mockUsers[idx], ...u, email: (u.role === 'admin' ? 'support@renu-biome.com' : u.email) };
+            } else {
+              mockUsers.push(u);
+            }
           }
         }
-      }
-      // Only sync ranches if DB payload has blocks!
-      if (Array.isArray(data.ranches) && data.ranches.some((r: any) => Array.isArray(r.blocks) && r.blocks.length > 0)) {
-        mockRanches.length = 0;
-        mockRanches.push(...data.ranches.map((r: any) => ({
-          ...r,
-          blocks: r.blocks || [],
-          tanks: r.tanks || r.tankSetups || [],
-          tankSetups: r.tanks || r.tankSetups || [],
-          ac: (r.blocks || []).reduce((s: number, b: any) => s + (Number(b.acreage) || 0), 0)
-        })));
+        // Only sync ranches if DB payload has blocks!
+        if (Array.isArray(data.ranches) && data.ranches.some((r: any) => Array.isArray(r.blocks) && r.blocks.length > 0)) {
+          mockRanches.length = 0;
+          mockRanches.push(...data.ranches.map((r: any) => ({
+            ...r,
+            blocks: r.blocks || [],
+            tanks: r.tanks || r.tankSetups || [],
+            tankSetups: r.tanks || r.tankSetups || [],
+            ac: (r.blocks || []).reduce((s: number, b: any) => s + (Number(b.acreage) || 0), 0)
+          })));
+        } else {
+          saveStore();
+        }
+
+        if (Array.isArray(data.tanks) && data.tanks.length > 0) {
+          mockTanks.length = 0;
+          mockTanks.push(...data.tanks);
+        }
+
+        // Sync orders from DB
+        if (Array.isArray(data.orders) && data.orders.length > 0) {
+          mockOrdersList.length = 0;
+          mockOrdersList.push(...data.orders);
+        }
+
+        // Sync invoices from DB
+        if (Array.isArray(data.invoices) && data.invoices.length > 0) {
+          mockInvoices.length = 0;
+          mockInvoices.push(...data.invoices);
+        }
+
+        if (Array.isArray(data.products) && data.products.length >= 4) {
+          mockProducts.length = 0;
+          mockProducts.push(...data.products);
+        }
+
+        if (Array.isArray(data.programs)) {
+          mockPrograms.length = 0;
+          mockPrograms.push(...data.programs);
+        }
+
+        if (Array.isArray(data.samples)) {
+          mockSamples.length = 0;
+          mockSamples.push(...data.samples);
+        }
+
+        if (Array.isArray(data.recommendations)) {
+          mockRecommendations.length = 0;
+          mockRecommendations.push(...data.recommendations);
+        }
+
+        if (Array.isArray(data.documents)) {
+          mockDocuments.length = 0;
+          mockDocuments.push(...data.documents);
+        }
+
+        if (Array.isArray(data.companyLicenses)) {
+          mockCompanyLicenses.length = 0;
+          mockCompanyLicenses.push(...data.companyLicenses);
+        }
+
+        if (Array.isArray(data.companyCertifications)) {
+          mockCompanyCertifications.length = 0;
+          mockCompanyCertifications.push(...data.companyCertifications);
+        }
+
+        if (Array.isArray(data.recommendations)) {
+          mockRecommendations.length = 0;
+          mockRecommendations.push(...data.recommendations);
+        }
+
+        if (Array.isArray(data.documents)) {
+          mockDocuments.length = 0;
+          mockDocuments.push(...data.documents);
+        }
+
+        if (Array.isArray(data.companyLicenses)) {
+          mockCompanyLicenses.length = 0;
+          mockCompanyLicenses.push(...data.companyLicenses);
+        }
+
+        if (Array.isArray(data.companyCertifications)) {
+          mockCompanyCertifications.length = 0;
+          mockCompanyCertifications.push(...data.companyCertifications);
+        }
+
+        if (data.featureFlags) {
+          Object.assign(mockFeatureFlags, data.featureFlags);
+        }
+        if (data.platformSettings) {
+          Object.assign(mockPlatformSettings, data.platformSettings);
+        }
       } else {
         saveStore();
       }
-
-      if (Array.isArray(data.tanks) && data.tanks.length > 0) {
-        mockTanks.length = 0;
-        mockTanks.push(...data.tanks);
-      }
-
-      // Only sync orders if DB payload has modern DEL-101 schema
-      if (Array.isArray(data.orders) && data.orders.some((o: any) => o.orderId === 'DEL-101')) {
-        mockOrdersList.length = 0;
-        mockOrdersList.push(...data.orders);
-      } else {
-        saveStore();
-      }
-
-      // Only sync invoices if DB payload has modern INV-2026-004 schema
-      if (Array.isArray(data.invoices) && data.invoices.some((i: any) => i.invoiceNumber === 'INV-2026-004')) {
-        mockInvoices.length = 0;
-        mockInvoices.push(...data.invoices);
-      } else {
-        saveStore();
-      }
-
-      if (Array.isArray(data.products) && data.products.length >= 4) {
-        mockProducts.length = 0;
-        mockProducts.push(...data.products);
-      }
-
-      if (Array.isArray(data.programs)) {
-        mockPrograms.length = 0;
-        mockPrograms.push(...data.programs);
-      }
-
-      if (Array.isArray(data.samples)) {
-        mockSamples.length = 0;
-        mockSamples.push(...data.samples);
-      }
-
-      if (data.featureFlags) {
-        Object.assign(mockFeatureFlags, data.featureFlags);
-      }
-      if (data.platformSettings) {
-        Object.assign(mockPlatformSettings, data.platformSettings);
-      }
-    } else {
-      saveStore();
+      lastSyncTime = Date.now();
+    } catch (err: any) {
+      // Non-fatal if offline
+    } finally {
+      ongoingSync = null;
     }
-    lastSyncTime = Date.now();
-  } catch (err: any) {
-    // Non-fatal if offline
-  } finally {
-    ongoingSync = null;
-  }
-})();
+  })();
   return ongoingSync;
 }
 
@@ -551,68 +592,68 @@ export interface AdminNotification {
 export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.users.length > 0)
   ? _persistedStore.users
   : [
-      {
-        id: 'mock-admin',
-        email: 'support@renu-biome.com',
-        password: process.env.ADMIN_INITIAL_PASSWORD || 'ReNuOffice_2026!Secure',
-        name: 'Administrator',
-        role: 'admin',
-        phone: '(559) 555-0100',
-        approvalStatus: 'APPROVED',
-        avatarUrl: '',
-        quickbooksCustomerId: '',
-        createdAt: '2026-01-01T00:00:00.000Z',
-        mfaEnabled: true
-      },
-      {
-        id: 'mock-emp',
-        email: 'employee@renu.com',
-        password: 'employee',
-        name: 'Employee Demo',
-        role: 'employee',
-        phone: '(559) 555-0101',
-        approvalStatus: 'APPROVED',
-        avatarUrl: '',
-        quickbooksCustomerId: '',
-        createdAt: '2026-01-02T00:00:00.000Z'
-      },
-      {
-        id: 'mock-cust-demo',
-        email: 'customer@renu.com',
-        password: 'customer',
-        name: 'Sierra Orchards LLC',
-        role: 'Grower',
-        phone: '(559) 555-0188',
-        approvalStatus: 'APPROVED',
-        avatarUrl: '',
-        quickbooksCustomerId: 'QB-CUST-101',
-        createdAt: '2026-01-03T00:00:00.000Z'
-      },
-      {
-        id: 'mock-cust-2',
-        email: 'john@grower.com',
-        password: 'grower123',
-        name: 'Valley Farm Co.',
-        role: 'Grower',
-        phone: '(661) 555-0144',
-        approvalStatus: 'APPROVED',
-        avatarUrl: '',
-        quickbooksCustomerId: 'QB-CUST-102',
-        createdAt: '2026-01-04T00:00:00.000Z'
-      },
-      {
-        id: 'mock-cust-3',
-        email: 'sarah@farms.com',
-        password: 'farm123',
-        name: 'San Joaquin Orchards',
-        role: 'Grower',
-        phone: '(559) 555-0177',
-        approvalStatus: 'APPROVED',
-        avatarUrl: '',
-        quickbooksCustomerId: 'QB-CUST-103',
-        createdAt: '2026-01-05T00:00:00.000Z'
-      }
-    ];
+    {
+      id: 'mock-admin',
+      email: 'support@renu-biome.com',
+      password: process.env.ADMIN_INITIAL_PASSWORD || 'ReNuOffice_2026!Secure',
+      name: 'Administrator',
+      role: 'admin',
+      phone: '(559) 555-0100',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: '',
+      createdAt: '2026-01-01T00:00:00.000Z',
+      mfaEnabled: true
+    },
+    {
+      id: 'mock-emp',
+      email: 'employee@renu.com',
+      password: 'employee',
+      name: 'Employee Demo',
+      role: 'employee',
+      phone: '(559) 555-0101',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: '',
+      createdAt: '2026-01-02T00:00:00.000Z'
+    },
+    {
+      id: 'mock-cust-demo',
+      email: 'customer@renu.com',
+      password: 'customer',
+      name: 'Sierra Orchards LLC',
+      role: 'Grower',
+      phone: '(559) 555-0188',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: 'QB-CUST-101',
+      createdAt: '2026-01-03T00:00:00.000Z'
+    },
+    {
+      id: 'mock-cust-2',
+      email: 'john@grower.com',
+      password: 'grower123',
+      name: 'Valley Farm Co.',
+      role: 'Grower',
+      phone: '(661) 555-0144',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: 'QB-CUST-102',
+      createdAt: '2026-01-04T00:00:00.000Z'
+    },
+    {
+      id: 'mock-cust-3',
+      email: 'sarah@farms.com',
+      password: 'farm123',
+      name: 'San Joaquin Orchards',
+      role: 'Grower',
+      phone: '(559) 555-0177',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: 'QB-CUST-103',
+      createdAt: '2026-01-05T00:00:00.000Z'
+    }
+  ];
 
 export const CANONICAL_RANCHES: RanchItem[] = [
   {
@@ -1320,27 +1361,27 @@ export const CANONICAL_PRODUCTS: ProductItem[] = [
   }
 ];
 
-const hasModernRanches = Array.isArray(_persistedStore.ranches) && _persistedStore.ranches.some((r: any) => Array.isArray(r.blocks) && r.blocks.length > 0);
+const hasModernRanches = Array.isArray(_persistedStore.ranches) && _persistedStore.ranches.length > 0;
 export const mockRanches: RanchItem[] = hasModernRanches
   ? _persistedStore.ranches.map((r: any) => ({
-      ...r,
-      blocks: r.blocks || [],
-      tanks: r.tanks || r.tankSetups || [],
-      tankSetups: r.tanks || r.tankSetups || [],
-      ac: (r.blocks || []).reduce((s: number, b: any) => s + (Number(b.acreage) || 0), 0)
-    }))
+    ...r,
+    blocks: r.blocks || [],
+    tanks: r.tanks || r.tankSetups || [],
+    tankSetups: r.tanks || r.tankSetups || [],
+    ac: r.ac || (r.blocks || []).reduce((s: number, b: any) => s + (Number(b.acreage) || Number(b.ac) || 0), 0)
+  }))
   : JSON.parse(JSON.stringify(CANONICAL_RANCHES));
 
 export const mockTanks: TankItem[] = (_persistedStore.tanks && _persistedStore.tanks.length > 0)
   ? _persistedStore.tanks
   : JSON.parse(JSON.stringify(CANONICAL_TANKS));
 
-const hasModernOrders = Array.isArray(_persistedStore.orders) && _persistedStore.orders.some((o: any) => o.orderId === 'DEL-101');
+const hasModernOrders = Array.isArray(_persistedStore.orders) && _persistedStore.orders.length > 0;
 export const mockOrdersList: OrderItem[] = hasModernOrders
   ? _persistedStore.orders
   : JSON.parse(JSON.stringify(CANONICAL_ORDERS));
 
-const hasModernInvoices = Array.isArray(_persistedStore.invoices) && _persistedStore.invoices.some((i: any) => i.invoiceNumber === 'INV-2026-001' || i.invoiceNumber === 'INV-2026-004');
+const hasModernInvoices = Array.isArray(_persistedStore.invoices) && _persistedStore.invoices.length > 0;
 export const mockInvoices: InvoiceItem[] = hasModernInvoices
   ? _persistedStore.invoices
   : JSON.parse(JSON.stringify(CANONICAL_INVOICES));
@@ -1348,6 +1389,13 @@ export const mockInvoices: InvoiceItem[] = hasModernInvoices
 export const mockProducts: ProductItem[] = (_persistedStore.products && _persistedStore.products.length >= 4)
   ? _persistedStore.products
   : JSON.parse(JSON.stringify(CANONICAL_PRODUCTS));
+
+export const mockCompanyLicenses: any[] = _persistedStore.companyLicenses || [];
+export const mockCompanyCertifications: any[] = _persistedStore.companyCertifications || [];
+export const mockRecommendations: any[] = _persistedStore.recommendations || [];
+
+export const mockCompanyLicenses: any[] = _persistedStore.companyLicenses || [];
+export const mockCompanyCertifications: any[] = _persistedStore.companyCertifications || [];
 
 export const CANONICAL_PROGRAMS: NutritionProgram[] = [
   {
@@ -1592,11 +1640,11 @@ export function computeRanchAcreage(ranch: RanchItem): number {
 export async function findUserByEmail(email: string): Promise<AppUser | null> {
   const normalized = email.trim().toLowerCase();
   const isAdminQuery = normalized === 'support@renu-biome.com' || normalized === 'admin@renu.com' || normalized === 'admin';
-  const isCustQuery = normalized === 'customer@renu.com' || 
-    normalized === 'rgundavelli@gmail.com' || 
-    normalized === 'customer' || 
+  const isCustQuery = normalized === 'customer@renu.com' ||
+    normalized === 'rgundavelli@gmail.com' ||
+    normalized === 'customer' ||
     normalized === 'user';
-  
+
   const mock = mockUsers.find(u => {
     const uEmail = u.email.toLowerCase();
     if (isAdminQuery && (uEmail === 'support@renu-biome.com' || uEmail === 'admin@renu.com' || u.role === 'admin')) {
@@ -1835,8 +1883,8 @@ export function getRanchesForCustomer(customerIdOrEmail: string, role?: string):
   if (!isAdmin) {
     list = mockRanches.filter(
       r => (isDemoQuery && (r.customerId === 'mock-cust-1' || r.customerEmail?.toLowerCase() === 'customer@renu.com' || r.customerEmail?.toLowerCase() === 'rgundavelli@gmail.com')) ||
-           (r.customerId && r.customerId.toLowerCase() === norm) ||
-           (r.customerEmail && r.customerEmail.toLowerCase() === norm)
+        (r.customerId && r.customerId.toLowerCase() === norm) ||
+        (r.customerEmail && r.customerEmail.toLowerCase() === norm)
     );
   }
 
@@ -2087,8 +2135,8 @@ export function updateTankTracker(tankId: string, trackerData: Partial<TankTrack
       const threshold = trackerData.alertThresholdPercent !== undefined
         ? trackerData.alertThresholdPercent
         : (trackerData as any).reorderThresholdPercent !== undefined
-        ? Number((trackerData as any).reorderThresholdPercent)
-        : (existing?.alertThresholdPercent || 25);
+          ? Number((trackerData as any).reorderThresholdPercent)
+          : (existing?.alertThresholdPercent || 25);
 
       const tracker: TankTrackerItem = {
         id: existing?.id || `trk-${Date.now()}`,
@@ -2267,8 +2315,8 @@ export function getInvoicesList(customerIdOrEmail?: string, role?: string): Invo
   const isDemoQuery = norm === 'customer@renu.com' || norm === 'mock-cust-1' || norm === 'rgundavelli@gmail.com';
   return mockInvoices.filter(
     i => (isDemoQuery && (i.customerId === 'mock-cust-1' || i.customerEmail?.toLowerCase() === 'customer@renu.com' || i.customerEmail?.toLowerCase() === 'rgundavelli@gmail.com')) ||
-         (i.customerId && i.customerId.toLowerCase() === norm) ||
-         (i.customerEmail && i.customerEmail.toLowerCase() === norm)
+      (i.customerId && i.customerId.toLowerCase() === norm) ||
+      (i.customerEmail && i.customerEmail.toLowerCase() === norm)
   );
 }
 
@@ -2445,9 +2493,9 @@ export function getMessagesForUser(userEmail: string, role?: string) {
   const norm = userEmail.toLowerCase().trim();
   return mockMessages.filter(
     m => m.toEmail?.toLowerCase() === norm ||
-         m.fromEmail?.toLowerCase() === norm ||
-         m.toEmail === 'all' ||
-         !m.toEmail
+      m.fromEmail?.toLowerCase() === norm ||
+      m.toEmail === 'all' ||
+      !m.toEmail
   );
 }
 
@@ -2535,8 +2583,8 @@ export function signCustomerContract(docId: string, signedBy: string) {
 // -----------------------------------------------------------------------
 export function calculateComplianceReport(customerIdOrEmail?: string, season: number = 2026) {
   const ranches = getRanchesForCustomer(customerIdOrEmail || 'customer@renu.com');
-  const deliveries = mockOrdersList.filter(d => 
-    d.status === 'Delivered' && 
+  const deliveries = mockOrdersList.filter(d =>
+    d.status === 'Delivered' &&
     (d.deliveredDate?.startsWith(String(season)) || d.date?.startsWith(String(season)))
   );
 
@@ -2550,8 +2598,8 @@ export function calculateComplianceReport(customerIdOrEmail?: string, season: nu
       totalAcres += block.acreage || 0;
 
       // Applied N for this block from delivered applications
-      const blockDeliveries = deliveries.filter(d => 
-        d.ranchId === ranch.id && 
+      const blockDeliveries = deliveries.filter(d =>
+        d.ranchId === ranch.id &&
         (!d.blockIds || d.blockIds.length === 0 || d.blockIds.some((b: string) => b.includes(block.blockId) || block.blockId.includes(b)))
       );
 
@@ -2574,7 +2622,7 @@ export function calculateComplianceReport(customerIdOrEmail?: string, season: nu
 
       // Mature almond yield: ~2,200 lb kernel yield / acre
       const yieldPerAcre = (block as any).kernelYieldPerAcre || (block.crop === 'Almond' ? 2200 : 2000);
-      
+
       // Removed N = kernel yield × 68 lb N per 1,000 lb (Section 9.4)
       const removedRatePerAcre = Math.round((yieldPerAcre / 1000) * 68);
       const totalBlockRemovedN = Math.round(removedRatePerAcre * (block.acreage || 1));
@@ -2882,7 +2930,7 @@ export function assignGrowerToEmployee(customerId: string, employeeEmail: string
 export function enrichDelivery(d: OrderItem): OrderItem {
   const customer = mockUsers.find(
     u => u.id.toLowerCase() === (d.customerId || '').toLowerCase() ||
-         u.email.toLowerCase() === (d.customerEmail || '').toLowerCase()
+      u.email.toLowerCase() === (d.customerEmail || '').toLowerCase()
   );
   const ranch = mockRanches.find(r => r.id === d.ranchId);
   const tank = ranch ? (ranch.tanks || (ranch as any).tankSetups || []).find((t: any) => t.id === d.tankId) : null;

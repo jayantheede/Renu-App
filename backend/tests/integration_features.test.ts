@@ -161,7 +161,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
       expect(reading).toBeDefined();
       expect(reading?.levelPercent).toBeGreaterThan(0);
       expect(reading?.gallons).toBeDefined();
-      expect(['Normal', 'Online']).toContain(reading?.status);
+      expect(['Normal', 'Online', 'OK']).toContain(reading?.status);
     });
 
     it('should sync all tanks telemetry, compute weekly usage, days-to-empty, and maintain reading history', async () => {

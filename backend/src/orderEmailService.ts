@@ -23,9 +23,13 @@ export function getBaseFrontendUrl(req?: any): string {
   if (process.env.FRONTEND_PUBLIC_URL && process.env.FRONTEND_PUBLIC_URL.trim()) {
     return process.env.FRONTEND_PUBLIC_URL.replace(/\/+$/, '');
   }
-  return process.env.NODE_ENV === 'production'
-    ? 'https://app.renu-biome.com'
-    : 'http://localhost:8081';
+  const custom = process.env.CUSTOM_DOMAIN || process.env.REDIRECT_DOMAIN;
+  if (custom) {
+    return `https://${custom.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  }
+  return process.env.NODE_ENV === 'production' && process.env.APP_ENV !== 'staging'
+    ? 'https://staging.renu-biome.com'
+    : 'https://staging.renu-biome.com';
 }
 
 /**

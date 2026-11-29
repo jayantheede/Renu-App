@@ -304,8 +304,16 @@ model Activity {
 
 model Recommendation {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  salesforceId    String?  @unique
   state           String   @default("draft") // draft, submitted, reviewing, accepted, rejected, changes_requested, assigned, executed, completed, archived
   title           String
+  name            String?
+  farmId          String?
+  accountId       String?
+  proposedDate    DateTime?
+  agronomist      String?
+  prescription    String?
+  summary         String?
   product         String?
   quantity        Float?
   instructions    String?
@@ -325,4 +333,70 @@ model AppDataStore {
   payload   String
   updatedAt DateTime @updatedAt
 }
+
+model License {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  salesforceId  String?   @unique
+  name          String
+  state         String?
+  licenseNumber String?
+  expirationDate DateTime?
+  status        String    @default("Active")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Certification {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  salesforceId  String?   @unique
+  name          String
+  type          String    // OMRI, etc.
+  status        String    @default("Active")
+  expirationDate DateTime?
+  productCode   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model SoilAnalysis {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  salesforceId       String?   @unique
+  name               String
+  farmId             String?
+  accountId          String?
+  crop               String?
+  sampleId           String?
+  reportDate         DateTime?
+  nitrogenResult     Float?
+  nitrogenOptimal    Float?
+  phosphorusResult   Float?
+  phosphorusOptimal  Float?
+  potassiumResult    Float?
+  potassiumOptimal   Float?
+  phResult           Float?
+  phOptimal          Float?
+  ecResult           Float?
+  ecOptimal          Float?
+  yield              Float?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Trip {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  salesforceId   String?   @unique
+  name           String
+  orderId        String?
+  driver         String?
+  location       String?
+  externalKey    String?
+  volumeGallons  Float?
+  weight         Float?
+  tripDate       DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+
+
 
