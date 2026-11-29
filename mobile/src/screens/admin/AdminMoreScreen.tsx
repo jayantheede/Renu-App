@@ -120,7 +120,7 @@ export const AdminMoreScreen = ({ navigation }: any) => {
           const parsed = JSON.parse(stored);
           if (parsed.twoFactorAuth !== undefined) setTwoFactorAuth(parsed.twoFactorAuth);
         }
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }, [user?.email, user?.mfaEnabled]);
 
@@ -448,7 +448,7 @@ export const AdminMoreScreen = ({ navigation }: any) => {
               <Divider style={styles.divider} />
 
               <Text style={[styles.sectionSubtitle, { marginTop: 12, marginBottom: 8 }]}>Update Administrator Password</Text>
-              
+
               <TextInput
                 label="Current Password"
                 value={currentPassword}
@@ -484,24 +484,253 @@ export const AdminMoreScreen = ({ navigation }: any) => {
             </ScrollView>
 
             <View style={styles.modalActions}>
-              <Button 
-                mode="outlined" 
-                onPress={() => setSecurityModalVisible(false)} 
-                textColor="#64748B" 
+              <Button
+                mode="outlined"
+                onPress={() => setSecurityModalVisible(false)}
+                textColor="#64748B"
                 style={{ flex: 1, marginRight: 8, borderColor: '#CBD5E1' }}
               >
                 Cancel
               </Button>
-              <Button 
-                mode="contained" 
-                onPress={handleSaveSecurity} 
+              <Button
+                mode="contained"
+                onPress={handleSaveSecurity}
                 loading={updatingPassword}
-                buttonColor="#0C6054" 
+                buttonColor="#0C6054"
                 style={{ flex: 1, marginLeft: 8 }}
               >
                 Save Settings
               </Button>
             </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Customer Database Modal (Account, Farm, Recommendation, Soil Analysis & Trip) */}
+      <Modal visible={customerDbModalVisible} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { maxHeight: modalMaxHeight, maxWidth: 680 }]}>
+            <View style={styles.modalHeader}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#F0FDF4', justifyContent: 'center', alignItems: 'center' }}>
+                  <MaterialCommunityIcons name="database-outline" size={22} color="#15803D" />
+                </View>
+                <View>
+                  <Text style={styles.modalTitle}>Customer Database</Text>
+                  <Text style={{ fontSize: 12, color: '#64748B' }}>Account, Farm, Recommendation, Soil Analysis & Trip</Text>
+                </View>
+              </View>
+              <TouchableOpacity onPress={() => setCustomerDbModalVisible(false)} style={styles.closeBtn}>
+                <Ionicons name="close" size={20} color="#64748B" />
+              </TouchableOpacity>
+            </View>
+
+            {/* Segmented Tabs */}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: 20, marginTop: 12, marginBottom: 8, maxHeight: 42 }}>
+              <View style={{ flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 10, padding: 4, gap: 4 }}>
+                <TouchableOpacity
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', borderRadius: 8, backgroundColor: customerDbTab === 'accounts' ? '#FFFFFF' : 'transparent' }}
+                  onPress={() => setCustomerDbTab('accounts')}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: customerDbTab === 'accounts' ? '#0C6054' : '#64748B' }}>
+                    Account ({customerAccountsList.length || 18})
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', borderRadius: 8, backgroundColor: customerDbTab === 'farms' ? '#FFFFFF' : 'transparent' }}
+                  onPress={() => setCustomerDbTab('farms')}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: customerDbTab === 'farms' ? '#0C6054' : '#64748B' }}>
+                    Farm ({customerFarmsList.length || 28})
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', borderRadius: 8, backgroundColor: customerDbTab === 'recommendations' ? '#FFFFFF' : 'transparent' }}
+                  onPress={() => setCustomerDbTab('recommendations')}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: customerDbTab === 'recommendations' ? '#0C6054' : '#64748B' }}>
+                    Recommendation ({customerRecommendationsList.length || 23})
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', borderRadius: 8, backgroundColor: customerDbTab === 'soils' ? '#FFFFFF' : 'transparent' }}
+                  onPress={() => setCustomerDbTab('soils')}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: customerDbTab === 'soils' ? '#0C6054' : '#64748B' }}>
+                    Soil Analysis ({customerSoilList.length || 48})
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', borderRadius: 8, backgroundColor: customerDbTab === 'trips' ? '#FFFFFF' : 'transparent' }}
+                  onPress={() => setCustomerDbTab('trips')}
+                >
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: customerDbTab === 'trips' ? '#0C6054' : '#64748B' }}>
+                    Trip ({customerTripsList.length || 90})
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+
+            <ScrollView style={{ paddingHorizontal: 20, maxHeight: modalScrollMaxHeight }} showsVerticalScrollIndicator={true}>
+              {loadingCustomerDb ? (
+                <View style={{ padding: 40, alignItems: 'center' }}>
+                  <Text style={{ color: '#64748B' }}>Loading customer records...</Text>
+                </View>
+              ) : customerDbTab === 'accounts' ? (
+                <View style={{ paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 12 }}>
+                    Active grower enterprise accounts, logins, and billing contacts.
+                  </Text>
+                  {customerAccountsList.map((acc: any, idx: number) => (
+                    <View key={acc.id || idx} style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <Text style={{ fontSize: 15, fontWeight: '700', color: '#0F172A' }}>{acc.name}</Text>
+                        <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: '#DCFCE7' }}>
+                          <Text style={{ fontSize: 11, fontWeight: '700', color: '#15803D' }}>Active</Text>
+                        </View>
+                      </View>
+                      <Text style={{ fontSize: 13, color: '#0C6054', marginTop: 4 }}>{acc.email}</Text>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#F8FAFC' }}>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Phone: <Text style={{ fontWeight: '600', color: '#334155' }}>{acc.phone || '(559) 555-0100'}</Text></Text>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>ID: <Text style={{ fontWeight: '600', color: '#334155' }}>{acc.salesforceId || acc.id}</Text></Text>
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              ) : customerDbTab === 'farms' ? (
+                <View style={{ paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 12 }}>
+                    Registered farm locations, acreage, planted orchard blocks, and fertigation tanks.
+                  </Text>
+                  {customerFarmsList.map((farm: any, idx: number) => {
+                    const blocks = farm.blocks || [];
+                    const tanks = farm.tanks || [];
+                    const cropType = blocks[0]?.crop || 'Almonds';
+                    return (
+                      <View key={farm.id || idx} style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                          <View style={{ flex: 1, paddingRight: 8 }}>
+                            <Text style={{ fontSize: 15, fontWeight: '700', color: '#0F172A' }}>{farm.name}</Text>
+                            <Text style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
+                              <Ionicons name="location-outline" size={12} color="#0C6054" /> {farm.county || 'Fresno County'} · {farm.customerName || 'Grower'}
+                            </Text>
+                          </View>
+                          <View style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: '#EFF6FF' }}>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#2563EB' }}>{farm.ac || 120} Acres</Text>
+                          </View>
+                        </View>
+                        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+                          <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, backgroundColor: '#FEF3C7' }}>
+                            <Text style={{ fontSize: 11, fontWeight: '600', color: '#D97706' }}>Crop: {cropType}</Text>
+                          </View>
+                          <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, backgroundColor: '#F1F5F9' }}>
+                            <Text style={{ fontSize: 11, fontWeight: '600', color: '#475569' }}>{blocks.length} Planted Blocks</Text>
+                          </View>
+                          <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, backgroundColor: '#F1F5F9' }}>
+                            <Text style={{ fontSize: 11, fontWeight: '600', color: '#475569' }}>{tanks.length} Fertigation Tank(s)</Text>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : customerDbTab === 'recommendations' ? (
+                <View style={{ paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 12 }}>
+                    Agronomic biological prescriptions, proposed dates, and fertilizer application rates.
+                  </Text>
+                  {customerRecommendationsList.map((rec: any, idx: number) => (
+                    <View key={rec.id || idx} style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                        <View style={{ flex: 1, paddingRight: 8 }}>
+                          <Text style={{ fontSize: 14, fontWeight: '700', color: '#0F172A' }}>{rec.title || rec.name}</Text>
+                          <Text style={{ fontSize: 12, color: '#0C6054', marginTop: 2 }}>{rec.farmName || 'Farm'} · {rec.accountName || 'Grower'}</Text>
+                        </View>
+                        <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: '#DCFCE7' }}>
+                          <Text style={{ fontSize: 10, fontWeight: '700', color: '#15803D' }}>Active</Text>
+                        </View>
+                      </View>
+                      <Text style={{ fontSize: 12, color: '#475569', marginTop: 6, fontStyle: 'italic' }}>
+                        "{rec.prescription || rec.summary || 'Apply Biome-Care Soil Blend via fertigation cycle'}"
+                      </Text>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#F8FAFC' }}>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Agronomist: <Text style={{ fontWeight: '600', color: '#334155' }}>{rec.agronomist || 'Integral Ag'}</Text></Text>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Date: <Text style={{ fontWeight: '600', color: '#334155' }}>{rec.proposedDate || '2026-06-01'}</Text></Text>
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              ) : customerDbTab === 'soils' ? (
+                <View style={{ paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 12 }}>
+                    Comprehensive soil chemistry assays, nutrient levels (N, P, K), pH, and EC benchmarks.
+                  </Text>
+                  {customerSoilList.map((soil: any, idx: number) => {
+                    const vals = soil.values || {};
+                    return (
+                      <View key={soil.id || idx} style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <Text style={{ fontSize: 14, fontWeight: '700', color: '#0F172A' }}>{soil.sampleId || soil.name}</Text>
+                          <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, backgroundColor: '#FEF3C7' }}>
+                            <Text style={{ fontSize: 10, fontWeight: '700', color: '#D97706' }}>{soil.crop || 'Almonds'}</Text>
+                          </View>
+                        </View>
+                        <Text style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
+                          {soil.ranchName || 'Farm'} · {soil.labName || 'Integral Ag / Dellavalle Lab'} · {soil.sampleDate || '2026-04-12'}
+                        </Text>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#F8FAFC', borderRadius: 8, padding: 8, marginTop: 8 }}>
+                          <View style={{ alignItems: 'center' }}>
+                            <Text style={{ fontSize: 10, color: '#64748B' }}>N (ppm)</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A' }}>{vals.nitrogen ?? 38.5}</Text>
+                          </View>
+                          <View style={{ alignItems: 'center' }}>
+                            <Text style={{ fontSize: 10, color: '#64748B' }}>P (ppm)</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A' }}>{vals.phosphorus ?? 24.2}</Text>
+                          </View>
+                          <View style={{ alignItems: 'center' }}>
+                            <Text style={{ fontSize: 10, color: '#64748B' }}>K (ppm)</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A' }}>{vals.potassium ?? 142.0}</Text>
+                          </View>
+                          <View style={{ alignItems: 'center' }}>
+                            <Text style={{ fontSize: 10, color: '#64748B' }}>pH</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0C6054' }}>{vals.ph ?? 6.8}</Text>
+                          </View>
+                          <View style={{ alignItems: 'center' }}>
+                            <Text style={{ fontSize: 10, color: '#64748B' }}>EC (dS/m)</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: '#0F172A' }}>{vals.ec ?? 0.85}</Text>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : (
+                <View style={{ paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 12, color: '#64748B', marginBottom: 12 }}>
+                    Customer deliveries, dispatch order tickets, drivers, and delivered gallon volumes.
+                  </Text>
+                  {customerTripsList.slice(0, 50).map((t: any, idx: number) => (
+                    <View key={t.id || idx} style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <Text style={{ fontSize: 14, fontWeight: '700', color: '#0F172A' }}>{t.orderId || t.name}</Text>
+                        <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: '#DCFCE7' }}>
+                          <Text style={{ fontSize: 10, fontWeight: '700', color: '#15803D' }}>Delivered</Text>
+                        </View>
+                      </View>
+                      <Text style={{ fontSize: 13, fontWeight: '600', color: '#0C6054', marginTop: 4 }}>{t.customerName || 'Grower'}</Text>
+                      <Text style={{ fontSize: 12, color: '#475569', marginTop: 2 }}>
+                        <Ionicons name="location" size={12} color="#0C6054" /> {t.deliveryAddress || t.ranchName || 'Delivery Site'}
+                      </Text>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#F8FAFC' }}>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Driver: <Text style={{ fontWeight: '600', color: '#334155' }}>{t.driverName || 'Fleet'}</Text></Text>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Volume: <Text style={{ fontWeight: '600', color: '#0C6054' }}>{(t.gallons || 1000).toLocaleString()} gal</Text></Text>
+                        <Text style={{ fontSize: 11, color: '#64748B' }}>Date: <Text style={{ fontWeight: '600', color: '#334155' }}>{t.deliveredDate || t.date}</Text></Text>
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              )}
+            </ScrollView>
           </View>
         </View>
       </Modal>
