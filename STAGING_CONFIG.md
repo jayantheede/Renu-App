@@ -1,7 +1,8 @@
 # ReNu-Biome Staging Environment Configuration Guide
 **Target Subdomain**: `https://staging.renu-biome.com`  
+**Dev Environment Render URL**: `https://biome-app1-1.onrender.com`  
 **Git Branch**: `dev`  
-**Hosting Platform**: Render Cloud Web Service  
+**Hosting Platform**: Render Cloud Web Service (`biome-app1-1`)  
 **Database**: MongoDB Atlas (`cluster0.mui69mb.mongodb.net/renubiome`)  
 
 ---
@@ -10,27 +11,21 @@
 
 In the staging architecture:
 1. The **`dev` branch** is the dedicated staging branch (leaving `main` untouched for production and Apple App Store review).
-2. The Node.js + Express backend service running on Render serves **both**:
+2. The Node.js + Express backend service running on Render (`biome-app1-1`) serves **both**:
    - **The REST API**: `/api/*`, `/auth/*`, `/customer/*`, `/company/*`, `/deliveries`, `/health`
    - **The Single-Page PWA Web App**: Serves compiled assets directly from `mobile/dist/` with offline service workers and 1-tap install banners.
-3. Any browser requests arriving at the default Render subdomain (e.g. `*.onrender.com`) are automatically **301 redirected** to `https://staging.renu-biome.com`.
+3. Any browser requests arriving at `https://biome-app1-1.onrender.com` are automatically **301 redirected** to `https://staging.renu-biome.com`.
 
 ---
 
-## 2. Step-by-Step Render Service Setup
+## 2. Render Service Settings for `biome-app1-1`
 
-Follow these steps in the [Render Dashboard](https://dashboard.render.com):
+Follow these steps in the [Render Dashboard](https://dashboard.render.com) for service **`biome-app1-1`**:
 
-### Step 2.1: Create a New Web Service
-1. Click **New +** ➔ **Web Service**.
-2. Select your repository:
-   - `https://github.com/renu-biome/renu-biome-grower-portal-app` (or your connected GitHub repo).
-3. Fill in the Service Details:
-   - **Name**: `renu-biome-staging`
-   - **Region**: Oregon (US West) or Frankfurt (same as your database)
-   - **Branch**: **`dev`** *(⚠️ Critical: Do NOT select `main`)*
-   - **Root Directory**: *(leave blank)*
-   - **Runtime**: **Node**
+### Step 2.1: Verify Service Settings
+1. Open your service: **`biome-app1-1`**.
+2. Go to **Settings**:
+   - **Branch**: Set to **`dev`** *(⚠️ Critical: Select `dev`, not `main`)*
    - **Build Command**:
      ```bash
      cd backend && npm install && npx prisma generate && npm run build
@@ -39,7 +34,7 @@ Follow these steps in the [Render Dashboard](https://dashboard.render.com):
      ```bash
      cd backend && node dist/index.js
      ```
-   - **Instance Type**: Starter ($7/month) or Free
+   - **Auto-Deploy**: Yes (or trigger via **Manual Deploy** ➔ **Deploy latest commit**)
 
 ---
 
@@ -70,19 +65,19 @@ In your Render Service Dashboard, navigate to **Environment** ➔ **Add Environm
 ## 4. Custom Domain & DNS Configuration
 
 ### Step 4.1: Add Custom Domain in Render
-1. In the Render Dashboard for `renu-biome-staging`, click **Settings**.
+1. In the Render Dashboard for **`biome-app1-1`**, click **Settings**.
 2. Scroll down to **Custom Domains**.
 3. Click **Add Custom Domain**.
 4. Enter: `staging.renu-biome.com`
 5. Click **Save**.
-6. Render will display your service target: `renu-biome-staging.onrender.com`.
+6. Render will confirm the service target: `biome-app1-1.onrender.com`.
 
 ### Step 4.2: Add DNS CNAME Record (DNS Registrar)
 In your DNS provider (Hostinger, Microsoft 365, Cloudflare, or GoDaddy), add the following CNAME record:
 
 | Type | Name / Host | Target / Points To | TTL | Proxy Status (Cloudflare only) |
 | :--- | :--- | :--- | :--- | :--- |
-| **CNAME** | `staging` | `renu-biome-staging.onrender.com` | `300` (or Auto) | DNS Only (Gray Cloud) |
+| **CNAME** | `staging` | `biome-app1-1.onrender.com` | `300` (or Auto) | DNS Only (Gray Cloud) |
 
 > Render will automatically detect the DNS record and provision an SSL/TLS certificate via Let's Encrypt within 5–15 minutes.
 
