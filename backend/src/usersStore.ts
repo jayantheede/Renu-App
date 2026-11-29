@@ -81,8 +81,6 @@ export function saveStore() {
     recommendations: mockRecommendations,
     companyLicenses: mockCompanyLicenses,
     companyCertifications: mockCompanyCertifications,
-    companyLicenses: mockCompanyLicenses,
-    companyCertifications: mockCompanyCertifications,
     featureFlags: mockFeatureFlags,
     platformSettings: mockPlatformSettings,
   };
@@ -1393,9 +1391,6 @@ export const mockProducts: ProductItem[] = (_persistedStore.products && _persist
 export const mockCompanyLicenses: any[] = _persistedStore.companyLicenses || [];
 export const mockCompanyCertifications: any[] = _persistedStore.companyCertifications || [];
 export const mockRecommendations: any[] = _persistedStore.recommendations || [];
-
-export const mockCompanyLicenses: any[] = _persistedStore.companyLicenses || [];
-export const mockCompanyCertifications: any[] = _persistedStore.companyCertifications || [];
 
 export const CANONICAL_PROGRAMS: NutritionProgram[] = [
   {
