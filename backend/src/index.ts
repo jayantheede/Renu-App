@@ -73,6 +73,7 @@ import {
 } from './orderEmailService';
 import { syncAllTanksTelemetry } from './otodataService';
 import { syncOpenDeliveriesWithOptimoRoute } from './optimoRouteService';
+import { populateMongoDatabase } from './mongoPopulateService';
 
 import helmet from 'helmet';
 import compression from 'compression';
@@ -1787,6 +1788,10 @@ if (process.env.VERCEL !== '1' && !process.env.JEST_WORKER_ID) {
     console.log(`Backend server running on port ${PORT}`);
     await syncStoreFromDB();
     saveStore();
+
+    populateMongoDatabase().catch((err: any) => {
+      console.log('[MongoDB Atlas] Auto-population waiting for database connectivity:', err?.message || err);
+    });
 
     // Initialize Otodata tank telemetry (every 30 mins)
     syncAllTanksTelemetry().catch(err => console.warn('[Otodata Init] Sync failed:', err.message));

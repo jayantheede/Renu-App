@@ -29,7 +29,7 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
-async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+export async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   let timer: NodeJS.Timeout | undefined;
   try {
     return await Promise.race([
@@ -44,22 +44,40 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): P
   }
 }
 
-const prisma = new PrismaClient();
+export const prisma = new PrismaClient();
 
 // -----------------------------------------------------------------------
 // File-based persistence — survives process restarts when MongoDB is down
 // -----------------------------------------------------------------------
 const STORE_PATH = path.join(__dirname, '..', 'data_store.json');
+const SEED_PATH = path.join(__dirname, '..', 'data', 'salesforce_migration', 'salesforce_seed_data.json');
 
 function loadStore(): Record<string, any> {
   try {
     if (fs.existsSync(STORE_PATH)) {
       const raw = fs.readFileSync(STORE_PATH, 'utf-8');
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.users) && parsed.users.length > 5) {
+        return parsed;
+      }
     }
-  } catch (e) {
-    console.warn('[Persist] Could not load data_store.json, starting fresh:', (e as any).message);
+  } catch (e: any) {
+    console.warn('[Persist] Could not load data_store.json:', e.message);
   }
+
+  try {
+    if (fs.existsSync(SEED_PATH)) {
+      const raw = fs.readFileSync(SEED_PATH, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.users) && parsed.users.length > 5) {
+        try { fs.writeFileSync(STORE_PATH, raw, 'utf-8'); } catch (_) {}
+        return parsed;
+      }
+    }
+  } catch (e: any) {
+    console.warn('[Persist] Could not load salesforce_seed_data.json:', e.message);
+  }
+
   return {};
 }
 
@@ -486,11 +504,16 @@ export interface ProgramLineItem {
   productId?: string;
   productName: string;
   stageName?: string;
+  stage?: string;
   cropStage?: string;
   ratePerAcre: number;
   applicationsCount: number;
   plannedGallons: number;
   deliveredGallons: number;
+  targetN?: number;
+  appliedN?: number;
+  targetK?: number;
+  appliedK?: number;
   timingNote?: string;
   status?: 'Planned' | 'Active' | 'Completed';
 }
@@ -619,8 +642,9 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
       id: 'mock-cust-demo',
       email: 'customer@renu.com',
       passwordHash: '$2b$10$8eeY5J8AX0fM7BBUX9EtoOcg1MXHzgJPG3deJ6aKY1tgWIadXJFwu',
-      name: 'Sierra Orchards LLC',
+      name: 'RD',
       role: 'Grower',
+      companyName: 'Dhir Capital LLC',
       phone: '(559) 555-0188',
       approvalStatus: 'APPROVED',
       avatarUrl: '',
@@ -1493,78 +1517,113 @@ export const CANONICAL_PROGRAMS: NutritionProgram[] = [
     lines: [
       {
         id: 'line-1',
+        stage: 'Bloom',
         productName: 'Bloom Foliars + Boron',
         cropStage: 'Bloom foliars',
         ratePerAcre: 3.0,
         applicationsCount: 3,
         plannedGallons: 405,
         deliveredGallons: 405,
+        targetN: 25,
+        appliedN: 25,
+        targetK: 15,
+        appliedK: 15,
         timingNote: 'Feb 1 to Mar 10 · Dormant, bee bloom and petal fall',
         status: 'Completed'
       },
       {
         id: 'line-2',
+        stage: 'Soil blends',
         productName: 'ReNu N-32%, K-28% Blend',
         cropStage: 'Soil blend applications',
         ratePerAcre: 8.0,
         applicationsCount: 2,
         plannedGallons: 720,
         deliveredGallons: 720,
+        targetN: 45,
+        appliedN: 45,
+        targetK: 30,
+        appliedK: 30,
         timingNote: 'Mar 1 to Apr 15 · 1st & 2nd soil shots',
         status: 'Completed'
       },
       {
         id: 'line-3',
+        stage: 'Soil blends',
         productName: 'ReNu N-32%, K-24% Blend (K acetate)',
         cropStage: 'Soil blend applications',
         ratePerAcre: 8.0,
         applicationsCount: 1,
         plannedGallons: 360,
         deliveredGallons: 360,
+        targetN: 45,
+        appliedN: 45,
+        targetK: 30,
+        appliedK: 30,
         timingNote: 'Apr 1 to Apr 30 · Mid-season translocating blend',
         status: 'Completed'
       },
       {
         id: 'line-4',
+        stage: 'Soil blends',
         productName: 'ReNu N-32%, K-28% Blend + B, Zn',
         cropStage: 'Soil blend applications',
         ratePerAcre: 8.0,
         applicationsCount: 1,
         plannedGallons: 360,
         deliveredGallons: 360,
+        targetN: 45,
+        appliedN: 45,
+        targetK: 30,
+        appliedK: 30,
         timingNote: 'May 1 to May 31 · 4th application with micronutrients',
         status: 'Completed'
       },
       {
         id: 'line-5',
+        stage: 'Potassium',
         productName: 'ReNu 0-0-29 Potassium Acetate',
         cropStage: 'Potassium acetate',
         ratePerAcre: 4.8,
         applicationsCount: 4,
         plannedGallons: 972,
         deliveredGallons: 972,
+        targetN: 15,
+        appliedN: 15,
+        targetK: 60,
+        appliedK: 55,
         timingNote: 'Apr 1 to Jul 31 · Sizing, nut fill & embryo vigor',
         status: 'Completed'
       },
       {
         id: 'line-6',
+        stage: 'Hull split',
         productName: 'ReNu Fruit Care',
         cropStage: 'Fruit Care Heat-Relief Shot',
         ratePerAcre: 1.0,
         applicationsCount: 1,
         plannedGallons: 135,
         deliveredGallons: 135,
+        targetN: 40,
+        appliedN: 35,
+        targetK: 45,
+        appliedK: 40,
         timingNote: 'Jun 15 to Jul 15 · Sustained root vigor under heat',
         status: 'Completed'
       },
       {
         id: 'line-7',
+        stage: 'Post-harvest',
         productName: 'ReNu N-6%, K-16%, Ca-20% Restorative',
         cropStage: 'Post-harvest',
         ratePerAcre: 2.6,
         applicationsCount: 1,
         plannedGallons: 117,
         deliveredGallons: 0,
+        targetN: 35,
+        appliedN: 20,
+        targetK: 25,
+        appliedK: 15,
         timingNote: 'Sep 1 to Oct 15 · Restorative root flush before dormancy',
         status: 'Active'
       }

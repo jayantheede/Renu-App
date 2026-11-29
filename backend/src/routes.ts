@@ -81,7 +81,9 @@ import {
   signCustomerContract,
   calculateComplianceReport,
   updateBlockYield,
-  syncWithQuickBooks
+  syncWithQuickBooks,
+  prisma,
+  withTimeout
 } from './usersStore';
 import { mockAvatars, transporter } from './usersStore';
 import {
@@ -1849,14 +1851,32 @@ router.get('/documents/audit-pack', async (req: AuthenticatedRequest, res) => {
 // Company Database: Licenses, Certifications & Fleet Trips
 // ---------------------------------
 router.get(['/company/licenses', '/licenses'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbLicenses = await withTimeout(prisma.license.findMany(), 2500, 'prisma.license.findMany');
+    if (dbLicenses && dbLicenses.length > 0) {
+      return res.json(dbLicenses);
+    }
+  } catch (_) {}
   res.json(mockCompanyLicenses);
 });
 
 router.get(['/company/certifications', '/certifications'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbCerts = await withTimeout(prisma.certification.findMany(), 2500, 'prisma.certification.findMany');
+    if (dbCerts && dbCerts.length > 0) {
+      return res.json(dbCerts);
+    }
+  } catch (_) {}
   res.json(mockCompanyCertifications);
 });
 
 router.get(['/company/trips', '/trips'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbTrips = await withTimeout(prisma.trip.findMany(), 2500, 'prisma.trip.findMany');
+    if (dbTrips && dbTrips.length > 0) {
+      return res.json(dbTrips);
+    }
+  } catch (_) {}
   res.json(mockOrdersList);
 });
 
@@ -1864,23 +1884,61 @@ router.get(['/company/trips', '/trips'], async (req: AuthenticatedRequest, res) 
 // Customer Database: Accounts, Farms, Recommendations, Soil Analyses & Trips
 // ---------------------------------
 router.get(['/customer/accounts', '/accounts'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbUsers = await withTimeout(
+      prisma.user.findMany({ where: { role: { notIn: ['admin', 'employee'] } } }),
+      2500,
+      'prisma.user.findMany'
+    );
+    if (dbUsers && dbUsers.length > 0) {
+      return res.json(dbUsers);
+    }
+  } catch (_) {}
   const accounts = mockUsers.filter(u => u.role !== 'admin' && u.role !== 'employee');
   res.json(accounts);
 });
 
 router.get(['/customer/farms', '/farms'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbFarms = await withTimeout(
+      prisma.ranch.findMany({ include: { blocks: true, tankSetups: true } }),
+      2500,
+      'prisma.ranch.findMany'
+    );
+    if (dbFarms && dbFarms.length > 0) {
+      return res.json(dbFarms);
+    }
+  } catch (_) {}
   res.json(mockRanches);
 });
 
 router.get(['/customer/recommendations', '/recommendations'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbRecs = await withTimeout(prisma.recommendation.findMany(), 2500, 'prisma.recommendation.findMany');
+    if (dbRecs && dbRecs.length > 0) {
+      return res.json(dbRecs);
+    }
+  } catch (_) {}
   res.json(mockRecommendations);
 });
 
 router.get(['/customer/soil-analyses', '/soil-analyses'], async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbSoils = await withTimeout(prisma.soilAnalysis.findMany(), 2500, 'prisma.soilAnalysis.findMany');
+    if (dbSoils && dbSoils.length > 0) {
+      return res.json(dbSoils);
+    }
+  } catch (_) {}
   res.json(mockSamples);
 });
 
 router.get('/customer/trips', async (req: AuthenticatedRequest, res) => {
+  try {
+    const dbTrips = await withTimeout(prisma.trip.findMany(), 2500, 'prisma.trip.findMany');
+    if (dbTrips && dbTrips.length > 0) {
+      return res.json(dbTrips);
+    }
+  } catch (_) {}
   res.json(mockOrdersList);
 });
 

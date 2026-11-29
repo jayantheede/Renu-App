@@ -394,7 +394,7 @@ export const SignInScreen = ({ navigation }: any) => {
                         compact
                         labelStyle={styles.demoButtonLabel}
                       >
-                        Grower (Sierra)
+                        Grower (RD)
                       </Button>
                     </View>
 
@@ -411,7 +411,7 @@ export const SignInScreen = ({ navigation }: any) => {
                         compact
                         labelStyle={styles.demoButtonLabel}
                       >
-                        Grower (Dhir)
+                        Grower (Davis 102)
                       </Button>
                       <Button
                         mode="outlined"
@@ -432,8 +432,8 @@ export const SignInScreen = ({ navigation }: any) => {
                     <View style={styles.demoCredentialsBox}>
                       <Text style={styles.demoCredentialsText}>
                         <Text style={{ fontWeight: '700' }}>Admin:</Text> support@renu-biome.com / ReNuOffice_2026!Secure{'\n'}
-                        <Text style={{ fontWeight: '700' }}>Grower (Sierra):</Text> customer@renu.com / customer{'\n'}
-                        <Text style={{ fontWeight: '700' }}>Grower (Dhir):</Text> emeraldclub@renu.com / emerald{'\n'}
+                        <Text style={{ fontWeight: '700' }}>Grower (RD):</Text> customer@renu.com / customer{'\n'}
+                        <Text style={{ fontWeight: '700' }}>Grower (Davis 102):</Text> emeraldclub@renu.com / emerald{'\n'}
                         <Text style={{ fontWeight: '700' }}>Employee:</Text> employee@renu.com / employee
                       </Text>
                     </View>

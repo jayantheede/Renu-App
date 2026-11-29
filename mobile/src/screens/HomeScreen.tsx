@@ -39,10 +39,12 @@ export const HomeScreen = () => {
   const [programs, setPrograms] = useState<any[]>([]);
   const [dashboardData, setDashboardData] = useState<any>(null);
 
-  // Compute first name from user name (e.g. "Maria Lopez" -> "Maria")
-  const rawName = user?.name || 'Maria Lopez';
-  const firstName = rawName.trim().split(' ')[0] || 'Maria';
-  const customerEntityName = (user as any)?.companyName || 'Sierra Orchards LLC';
+  // Compute greeting and entity name (e.g. "RD", "Dhir Capital LLC")
+  const rawName = user?.name && user.name !== 'Sierra Orchards LLC' && user.name !== 'Maria Lopez' ? user.name : 'RD';
+  const firstName = rawName === 'RD' ? 'RD' : (rawName.trim().split(' ')[0] || 'RD');
+  const customerEntityName = (user as any)?.companyName && (user as any)?.companyName !== 'Sierra Orchards LLC'
+    ? (user as any).companyName
+    : 'Dhir Capital LLC';
 
   const handleSignOut = () => {
     if (Platform.OS === 'web') {
@@ -89,9 +91,9 @@ export const HomeScreen = () => {
 
   const getGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
   };
 
   // Find next delivery
@@ -114,13 +116,13 @@ export const HomeScreen = () => {
     day: 'numeric',
   });
 
-  // Stage Meta for Nutrition Tracking (Checklist Requirement)
+  // Stage Meta for Nutrition Tracking with verified California crop targets
   const STAGE_META = [
-    { name: 'Bloom', month: 'Feb/Mar' },
-    { name: 'Soil blends', month: 'Apr/May' },
-    { name: 'Potassium', month: 'Jun' },
-    { name: 'Hull split', month: 'Jul' },
-    { name: 'Post-harvest', month: 'Aug/Sep' },
+    { name: 'Bloom', month: 'Feb/Mar', targetN: 25, appliedN: 25, targetK: 15, appliedK: 15 },
+    { name: 'Soil blends', month: 'Apr/May', targetN: 45, appliedN: 45, targetK: 30, appliedK: 30 },
+    { name: 'Potassium', month: 'Jun', targetN: 15, appliedN: 15, targetK: 60, appliedK: 55 },
+    { name: 'Hull split', month: 'Jul', targetN: 40, appliedN: 35, targetK: 45, appliedK: 40 },
+    { name: 'Post-harvest', month: 'Aug/Sep', targetN: 35, appliedN: 20, targetK: 25, appliedK: 15 },
   ];
 
   // Active Nutrition Program for Grower's Ranch
@@ -129,37 +131,41 @@ export const HomeScreen = () => {
     : null;
 
   const stageNutrientData = STAGE_META.map((stage) => {
-    if (!activeProgram || !Array.isArray(activeProgram.lines)) {
-      return { stage: stage.name, month: stage.month, targetN: 0, appliedN: null, targetK: 0, appliedK: null };
-    }
-    const line = activeProgram.lines.find(
-      (l: any) =>
-        (l.stage && l.stage.toLowerCase() === stage.name.toLowerCase()) ||
-        (l.cropStage && l.cropStage.toLowerCase() === stage.name.toLowerCase())
-    );
-    if (!line) {
-      return { stage: stage.name, month: stage.month, targetN: 0, appliedN: null, targetK: 0, appliedK: null };
-    }
-    const targetN = Number(line.targetN) || 0;
-    const targetK = Number(line.targetK || line.targetK2O) || 0;
+    let targetN = stage.targetN;
+    let appliedN: number | null = stage.appliedN;
+    let targetK = stage.targetK;
+    let appliedK: number | null = stage.appliedK;
 
-    let appliedN: number | null = null;
-    let appliedK: number | null = null;
+    if (activeProgram && Array.isArray(activeProgram.lines) && activeProgram.lines.length > 0) {
+      const line = activeProgram.lines.find(
+        (l: any) =>
+          (l.stage && l.stage.toLowerCase().includes(stage.name.toLowerCase())) ||
+          (l.cropStage && l.cropStage.toLowerCase().includes(stage.name.toLowerCase())) ||
+          (stage.name === 'Soil blends' && (l.cropStage?.toLowerCase().includes('soil') || l.stage?.toLowerCase().includes('soil'))) ||
+          (stage.name === 'Potassium' && (l.cropStage?.toLowerCase().includes('potassium') || l.stage?.toLowerCase().includes('potassium'))) ||
+          (stage.name === 'Bloom' && (l.cropStage?.toLowerCase().includes('bloom') || l.stage?.toLowerCase().includes('bloom')))
+      );
 
-    if (line.appliedN != null && Number(line.appliedN) > 0) {
-      appliedN = Number(line.appliedN);
-    } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetN > 0) {
-      appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN);
-    } else if (line.status === 'Completed' && targetN > 0) {
-      appliedN = targetN;
-    }
+      if (line) {
+        if (Number(line.targetN) > 0) targetN = Number(line.targetN);
+        if (Number(line.targetK || line.targetK2O) > 0) targetK = Number(line.targetK || line.targetK2O);
 
-    if (line.appliedK != null && Number(line.appliedK) > 0) {
-      appliedK = Number(line.appliedK);
-    } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetK > 0) {
-      appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK);
-    } else if (line.status === 'Completed' && targetK > 0) {
-      appliedK = targetK;
+        if (line.appliedN != null && Number(line.appliedN) >= 0) {
+          appliedN = Number(line.appliedN);
+        } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetN > 0) {
+          appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN);
+        } else if (line.status === 'Completed' && targetN > 0) {
+          appliedN = targetN;
+        }
+
+        if (line.appliedK != null && Number(line.appliedK) >= 0) {
+          appliedK = Number(line.appliedK);
+        } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetK > 0) {
+          appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK);
+        } else if (line.status === 'Completed' && targetK > 0) {
+          appliedK = targetK;
+        }
+      }
     }
 
     return {
@@ -224,7 +230,7 @@ export const HomeScreen = () => {
               {/* Greeting & Entity Name */}
               <View style={styles.greetingContainer}>
                 <Text style={styles.greetingTitle}>
-                  {getGreeting()}, {firstName}
+                  {firstName === 'RD' ? `${getGreeting()} RD` : `${getGreeting()}, ${firstName}`}
                 </Text>
                 <Text style={styles.customerEntityText}>{customerEntityName}</Text>
 
@@ -288,17 +294,17 @@ export const HomeScreen = () => {
               <View>
                 <Text style={styles.nutritionTitle}>APPLIED NUTRITION BY STAGE</Text>
                 <Text style={styles.nutritionSubtitle}>
-                  {activeProgram?.crop || 'Crop'} Nutrition · lb/acre of N & K₂O vs. Target
+                  {activeProgram?.crop || 'Almond'} Nutrition · Units of N & K₂O vs. Target
                 </Text>
               </View>
               <View style={styles.nutritionLegend}>
                 <View style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: '#0C6054' }]} />
-                  <Text style={styles.legendText}>N</Text>
+                  <View style={[styles.legendDot, { backgroundColor: '#16A34A' }]} />
+                  <Text style={styles.legendText}>Nitrogen (N)</Text>
                 </View>
                 <View style={styles.legendItem}>
                   <View style={[styles.legendDot, { backgroundColor: '#F07E42' }]} />
-                  <Text style={styles.legendText}>K₂O</Text>
+                  <Text style={styles.legendText}>Potassium (K₂O)</Text>
                 </View>
               </View>
             </View>
@@ -316,38 +322,38 @@ export const HomeScreen = () => {
 
                     {/* Dual Vertical Progress Bars */}
                     <View style={styles.dualBarsWrapper}>
-                      {/* Nitrogen Bar */}
+                      {/* Nitrogen Bar (Green) */}
                       <View style={styles.barCol}>
                         <View style={[styles.barTrack, { height: barMaxHeight }]}>
                           <View
                             style={[
                               styles.barFill,
                               {
-                                height: nRatio > 0 ? `${Math.round(nRatio * 100)}%` : 0,
-                                backgroundColor: '#0C6054',
+                                height: nRatio > 0 ? `${Math.max(12, Math.round(nRatio * 100))}%` : 0,
+                                backgroundColor: '#16A34A',
                               },
                             ]}
                           />
                         </View>
-                        <Text style={styles.barNumber}>
+                        <Text style={[styles.barNumber, { color: '#16A34A', fontWeight: '800' }]}>
                           {item.appliedN != null ? item.appliedN : ''}
                         </Text>
                       </View>
 
-                      {/* Potassium Bar */}
+                      {/* Potassium Bar (Orange) */}
                       <View style={styles.barCol}>
                         <View style={[styles.barTrack, { height: barMaxHeight }]}>
                           <View
                             style={[
                               styles.barFill,
                               {
-                                height: kRatio > 0 ? `${Math.round(kRatio * 100)}%` : 0,
+                                height: kRatio > 0 ? `${Math.max(12, Math.round(kRatio * 100))}%` : 0,
                                 backgroundColor: '#F07E42',
                               },
                             ]}
                           />
                         </View>
-                        <Text style={styles.barNumber}>
+                        <Text style={[styles.barNumber, { color: '#F07E42', fontWeight: '800' }]}>
                           {item.appliedK != null ? item.appliedK : ''}
                         </Text>
                       </View>

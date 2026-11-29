@@ -4,16 +4,21 @@ import * as path from 'path';
 
 const prisma = new PrismaClient();
 const STORE_PATH = path.join(__dirname, '..', 'data_store.json');
+const SEED_PATH = path.join(__dirname, '..', 'data', 'salesforce_migration', 'salesforce_seed_data.json');
 
 export async function populateMongoDatabase() {
   console.log('=== POPULATING MONGODB ATLAS DATABASE COLLECTIONS ===');
 
-  if (!fs.existsSync(STORE_PATH)) {
-    console.error('data_store.json not found! Run migrate_salesforce_data.py first.');
+  let raw = '';
+  if (fs.existsSync(STORE_PATH)) {
+    raw = fs.readFileSync(STORE_PATH, 'utf-8');
+  } else if (fs.existsSync(SEED_PATH)) {
+    raw = fs.readFileSync(SEED_PATH, 'utf-8');
+  } else {
+    console.error('Neither data_store.json nor salesforce_seed_data.json found!');
     return;
   }
 
-  const raw = fs.readFileSync(STORE_PATH, 'utf-8');
   const store = JSON.parse(raw);
 
   console.log(`Connecting to MongoDB Atlas at ${process.env.DATABASE_URL?.split('@')[1]}...`);

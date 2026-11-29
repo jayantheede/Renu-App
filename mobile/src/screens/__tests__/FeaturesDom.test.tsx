@@ -85,7 +85,7 @@ describe('DOM & UI Component Tree Testing (ReNu-Biome Requirements)', () => {
       const stringified = JSON.stringify(tree);
 
       expect(stringified).toContain('support@renu-biome.com');
-      expect(stringified).toContain('Need an account?');
+      expect(stringified).toContain('Grower Portal accounts are provisioned directly by ReNu-Biome');
     });
 
     it('does not render staging demo buttons on main branch for store release', () => {
@@ -143,11 +143,11 @@ describe('DOM & UI Component Tree Testing (ReNu-Biome Requirements)', () => {
         .join(' ');
     };
 
-    it('renders greeting with first name and Sierra Orchards LLC entity name', () => {
+    it('renders greeting with first name and entity name', () => {
       const text = getAllText();
 
-      expect(text).toContain('Maria');
-      expect(text).toContain('Sierra Orchards LLC');
+      expect(text).toContain('RD');
+      expect(text).toContain('Dhir Capital LLC');
     });
 
     it('renders single frosted stage chip with Post-harvest, almond (no weather chip)', () => {
