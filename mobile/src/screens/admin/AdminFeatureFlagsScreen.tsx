@@ -40,7 +40,7 @@ export const AdminFeatureFlagsScreen = () => {
       Alert.alert(
         enabled ? 'Admin 2FA Protection Enabled' : 'Admin 2FA Protection Disabled',
         enabled
-          ? 'Two-Factor Authentication is active for office administrators. A 6-digit verification code will be dispatched to rgundavelli@gmail.com on next sign-in.'
+          ? `Two-Factor Authentication is active for office administrators. A 6-digit verification code will be dispatched to ${email || 'your registered email'} on next sign-in.`
           : 'Two-Factor Authentication has been disabled for office administrators.'
       );
     } catch (e: any) {
@@ -283,7 +283,7 @@ export const AdminFeatureFlagsScreen = () => {
               </View>
               <Text style={styles.twoFactorDesc}>
                 {twoFactorAuth
-                  ? 'Active: 6-digit verification code sent to rgundavelli@gmail.com on sign in'
+                  ? `Active: 6-digit verification code sent to ${user?.email || 'admin email'} on sign in`
                   : 'Disabled: Password-only login for office administrators'}
               </Text>
             </View>

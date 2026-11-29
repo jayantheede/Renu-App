@@ -16,7 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../store/useAuthStore';
-import { fetchRanches, fetchDeliveries, fetchInvoices, fetchGrowerDashboard } from '../api/client';
+import { fetchRanches, fetchDeliveries, fetchInvoices, fetchGrowerDashboard, fetchPrograms } from '../api/client';
 import { BRAND_COLORS } from '../theme/theme';
 import { NotificationBellButton } from '../components/NotificationBellButton';
 import { useResponsiveLayout } from '../utils/responsive';
@@ -36,6 +36,7 @@ export const HomeScreen = () => {
   const [ranches, setRanches] = useState<any[]>([]);
   const [deliveries, setDeliveries] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
+  const [programs, setPrograms] = useState<any[]>([]);
   const [dashboardData, setDashboardData] = useState<any>(null);
 
   // Compute first name from user name (e.g. "Maria Lopez" -> "Maria")
@@ -56,16 +57,18 @@ export const HomeScreen = () => {
 
   const loadData = useCallback(async () => {
     try {
-      const [rData, dData, iData, dash] = await Promise.all([
+      const [rData, dData, iData, dash, pData] = await Promise.all([
         fetchRanches().catch(() => []),
         fetchDeliveries().catch(() => []),
         fetchInvoices().catch(() => []),
         fetchGrowerDashboard().catch(() => null),
+        fetchPrograms().catch(() => []),
       ]);
 
       if (Array.isArray(rData)) setRanches(rData);
       if (Array.isArray(dData)) setDeliveries(dData);
       if (Array.isArray(iData)) setInvoices(iData);
+      if (Array.isArray(pData)) setPrograms(pData);
       if (dash) setDashboardData(dash);
     } catch (e) {
       console.warn('HomeScreen data load error:', e);
@@ -111,6 +114,64 @@ export const HomeScreen = () => {
     day: 'numeric',
   });
 
+  // Stage Meta for Nutrition Tracking (Checklist Requirement)
+  const STAGE_META = [
+    { name: 'Bloom', month: 'Feb/Mar' },
+    { name: 'Soil blends', month: 'Apr/May' },
+    { name: 'Potassium', month: 'Jun' },
+    { name: 'Hull split', month: 'Jul' },
+    { name: 'Post-harvest', month: 'Aug/Sep' },
+  ];
+
+  // Active Nutrition Program for Grower's Ranch
+  const activeProgram = (programs && programs.length > 0)
+    ? (ranches.length > 0 ? programs.find((p: any) => p.ranchId === ranches[0].id) || programs[0] : programs[0])
+    : null;
+
+  const stageNutrientData = STAGE_META.map((stage) => {
+    if (!activeProgram || !Array.isArray(activeProgram.lines)) {
+      return { stage: stage.name, month: stage.month, targetN: 0, appliedN: null, targetK: 0, appliedK: null };
+    }
+    const line = activeProgram.lines.find(
+      (l: any) =>
+        (l.stage && l.stage.toLowerCase() === stage.name.toLowerCase()) ||
+        (l.cropStage && l.cropStage.toLowerCase() === stage.name.toLowerCase())
+    );
+    if (!line) {
+      return { stage: stage.name, month: stage.month, targetN: 0, appliedN: null, targetK: 0, appliedK: null };
+    }
+    const targetN = Number(line.targetN) || 0;
+    const targetK = Number(line.targetK || line.targetK2O) || 0;
+
+    let appliedN: number | null = null;
+    let appliedK: number | null = null;
+
+    if (line.appliedN != null && Number(line.appliedN) > 0) {
+      appliedN = Number(line.appliedN);
+    } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetN > 0) {
+      appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN);
+    } else if (line.status === 'Completed' && targetN > 0) {
+      appliedN = targetN;
+    }
+
+    if (line.appliedK != null && Number(line.appliedK) > 0) {
+      appliedK = Number(line.appliedK);
+    } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetK > 0) {
+      appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK);
+    } else if (line.status === 'Completed' && targetK > 0) {
+      appliedK = targetK;
+    }
+
+    return {
+      stage: stage.name,
+      month: stage.month,
+      targetN,
+      appliedN,
+      targetK,
+      appliedK,
+    };
+  });
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -127,7 +188,7 @@ export const HomeScreen = () => {
         {/* ================= 1. EDGE-TO-EDGE PHOTO HEADER ================= */}
         <View style={styles.headerWrapper}>
           <ImageBackground
-            source={require('../assets/brand/bloom-photo-STOCK-NOT-LICENSED-replace-before-launch.jpg')}
+            source={require('../assets/brand/california-orchard-bloom.jpg')}
             style={[styles.headerBackground, isCompactHeight && { minHeight: 168 }]}
             resizeMode="cover"
           >
@@ -219,6 +280,87 @@ export const HomeScreen = () => {
             <Text style={styles.seasonStatusText}>
               Post-harvest stage, almond. Deliveries and invoices below.
             </Text>
+          </View>
+
+          {/* ================= APPLIED NUTRITION BY STAGE (N & K2O) ================= */}
+          <View style={styles.nutritionCard}>
+            <View style={styles.nutritionHeaderRow}>
+              <View>
+                <Text style={styles.nutritionTitle}>APPLIED NUTRITION BY STAGE</Text>
+                <Text style={styles.nutritionSubtitle}>
+                  {activeProgram?.crop || 'Crop'} Nutrition · lb/acre of N & K₂O vs. Target
+                </Text>
+              </View>
+              <View style={styles.nutritionLegend}>
+                <View style={styles.legendItem}>
+                  <View style={[styles.legendDot, { backgroundColor: '#0C6054' }]} />
+                  <Text style={styles.legendText}>N</Text>
+                </View>
+                <View style={styles.legendItem}>
+                  <View style={[styles.legendDot, { backgroundColor: '#F07E42' }]} />
+                  <Text style={styles.legendText}>K₂O</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={styles.stageColumnsRow}>
+              {stageNutrientData.map((item) => {
+                const nRatio = item.appliedN != null && item.targetN > 0 ? Math.min(1, item.appliedN / item.targetN) : 0;
+                const kRatio = item.appliedK != null && item.targetK > 0 ? Math.min(1, item.appliedK / item.targetK) : 0;
+                const barMaxHeight = 72;
+
+                return (
+                  <View key={item.stage} style={styles.stageCol}>
+                    <Text style={styles.stageColMonth}>{item.month}</Text>
+                    <Text style={styles.stageColTitle} numberOfLines={1}>{item.stage}</Text>
+
+                    {/* Dual Vertical Progress Bars */}
+                    <View style={styles.dualBarsWrapper}>
+                      {/* Nitrogen Bar */}
+                      <View style={styles.barCol}>
+                        <View style={[styles.barTrack, { height: barMaxHeight }]}>
+                          <View
+                            style={[
+                              styles.barFill,
+                              {
+                                height: nRatio > 0 ? `${Math.round(nRatio * 100)}%` : 0,
+                                backgroundColor: '#0C6054',
+                              },
+                            ]}
+                          />
+                        </View>
+                        <Text style={styles.barNumber}>
+                          {item.appliedN != null ? item.appliedN : ''}
+                        </Text>
+                      </View>
+
+                      {/* Potassium Bar */}
+                      <View style={styles.barCol}>
+                        <View style={[styles.barTrack, { height: barMaxHeight }]}>
+                          <View
+                            style={[
+                              styles.barFill,
+                              {
+                                height: kRatio > 0 ? `${Math.round(kRatio * 100)}%` : 0,
+                                backgroundColor: '#F07E42',
+                              },
+                            ]}
+                          />
+                        </View>
+                        <Text style={styles.barNumber}>
+                          {item.appliedK != null ? item.appliedK : ''}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+            <View style={styles.nutritionFooterRow}>
+              <Text style={styles.nutritionFooterNote}>
+                Full grey track represents stage target. Applied units computed from verified deliveries.
+              </Text>
+            </View>
           </View>
 
           {/* ================= 3. THIS WEEK SECTION ================= */}
@@ -646,5 +788,120 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: '#0C6054',
+  },
+  nutritionCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  nutritionHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 14,
+  },
+  nutritionTitle: {
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    color: BRAND_COLORS.primaryTeal,
+  },
+  nutritionSubtitle: {
+    fontSize: 12,
+    color: '#64748B',
+    marginTop: 2,
+  },
+  nutritionLegend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  legendDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  legendText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#334155',
+  },
+  stageColumnsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    paddingVertical: 4,
+  },
+  stageCol: {
+    flex: 1,
+    alignItems: 'center',
+    marginHorizontal: 2,
+  },
+  stageColMonth: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: '#94A3B8',
+    marginBottom: 2,
+  },
+  stageColTitle: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#1E293B',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  dualBarsWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    gap: 4,
+  },
+  barCol: {
+    alignItems: 'center',
+    width: 14,
+  },
+  barTrack: {
+    width: 12,
+    backgroundColor: '#E2E8F0',
+    borderRadius: 6,
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
+  barFill: {
+    width: '100%',
+    borderRadius: 6,
+  },
+  barNumber: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#334155',
+    marginTop: 4,
+    height: 14,
+    textAlign: 'center',
+  },
+  nutritionFooterRow: {
+    marginTop: 10,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
+  },
+  nutritionFooterNote: {
+    fontSize: 11,
+    color: '#94A3B8',
+    fontStyle: 'italic',
+    textAlign: 'center',
   },
 });

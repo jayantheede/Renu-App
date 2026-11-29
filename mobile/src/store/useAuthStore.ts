@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { apiClient } from '../api/client';
 
 export type UserRole = 'client' | 'admin' | 'employee' | 'Grower' | string;
 
@@ -7,6 +8,7 @@ export interface User {
   id: string;
   email: string;
   name: string;
+  companyName?: string;
   role: UserRole;
   approvalStatus?: 'PENDING' | 'APPROVED' | 'REJECTED' | string;
   avatarUrl?: string;
@@ -106,14 +108,52 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     try {
-      await AsyncStorage.multiRemove(['@auth_token', '@auth_user']);
+      await apiClient('/auth/logout', { method: 'POST' });
+    } catch (e) {
+      // Non-blocking if offline
+    }
+
+    try {
+      const allKeys = await AsyncStorage.getAllKeys();
+      const keysToRemove = allKeys.filter(
+        k =>
+          k === '@auth_token' ||
+          k === '@auth_user' ||
+          k === 'userToken' ||
+          k.startsWith('@cache_') ||
+          k.startsWith('@cached_') ||
+          k.startsWith('@saved_profile_') ||
+          k === '@user_profile'
+      );
+      if (keysToRemove.length > 0) {
+        await AsyncStorage.multiRemove(keysToRemove);
+      }
+      await AsyncStorage.removeItem('userToken');
+      await AsyncStorage.removeItem('@auth_token');
+      await AsyncStorage.removeItem('@auth_user');
     } catch (e) {
       console.warn('AsyncStorage logout warning:', e);
     }
     if (typeof window !== 'undefined' && window.localStorage) {
       try {
-        window.localStorage.removeItem('@auth_token');
-        window.localStorage.removeItem('@auth_user');
+        const localKeys: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k) localKeys.push(k);
+        }
+        for (const k of localKeys) {
+          if (
+            k === '@auth_token' ||
+            k === '@auth_user' ||
+            k === 'userToken' ||
+            k.startsWith('@cache_') ||
+            k.startsWith('@cached_') ||
+            k.startsWith('@saved_profile_') ||
+            k === '@user_profile'
+          ) {
+            window.localStorage.removeItem(k);
+          }
+        }
       } catch (e) {}
     }
     set({ user: null, session: null, token: null, isLoggedIn: false, role: 'client' });

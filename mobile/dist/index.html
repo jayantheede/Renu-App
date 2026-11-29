@@ -4,17 +4,7 @@
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>ReNu-Biome Grower Portal</title>
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/brand/renu-biome-app-icon-180.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/brand/renu-biome-app-icon-180.png" />
-    <link rel="apple-touch-icon" sizes="192x192" href="/brand/renu-biome-app-icon-192.png" />
-    <link rel="apple-touch-icon" sizes="512x512" href="/brand/renu-biome-app-icon-512.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="ReNu-Biome" />
-    <meta name="application-name" content="ReNu-Biome" />
-    <meta name="theme-color" content="#3A7A57" />
+    <title>ReNu-Biome</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -33,7 +23,7 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/favicon.ico"/></head>
+  </head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -42,79 +32,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-    <!-- PWA Install Banner for Android & iOS -->
-    <div id="pwa-install-banner" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 440px; background: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #E2E8F0; z-index: 999999; padding: 14px 16px; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <img src="/brand/renu-biome-app-icon-180.png" alt="ReNu-Biome" style="width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
-        <div style="flex: 1; min-width: 0;">
-          <div style="font-size: 15px; font-weight: 700; color: #0F172A; line-height: 1.2;">Install ReNu-Biome</div>
-          <div id="pwa-install-text" style="font-size: 12px; color: #64748B; margin-top: 2px;">Add to Home Screen for fast mobile access & offline tools</div>
-        </div>
-        <button id="pwa-install-btn" style="background: #0C6054; color: #FFFFFF; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;">Install</button>
-        <button id="pwa-dismiss-btn" style="background: transparent; color: #94A3B8; border: none; font-size: 18px; padding: 4px; cursor: pointer; line-height: 1;" aria-label="Close">✕</button>
-      </div>
-    </div>
-
-    <script>
-      // Service Worker Registration
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('/sw.js').then(function(reg) {
-            console.log('[PWA] ServiceWorker registered with scope:', reg.scope);
-          }).catch(function(err) {
-            console.warn('[PWA] ServiceWorker registration failed:', err);
-          });
-        });
-      }
-
-      // 1-Tap Install Prompt (Android Chrome & iOS Safari instructions)
-      var deferredPrompt = null;
-      var banner = document.getElementById('pwa-install-banner');
-      var installBtn = document.getElementById('pwa-install-btn');
-      var dismissBtn = document.getElementById('pwa-install-btn');
-      var installText = document.getElementById('pwa-install-text');
-
-      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-      if (!isStandalone) {
-        window.addEventListener('beforeinstallprompt', function(e) {
-          e.preventDefault();
-          deferredPrompt = e;
-          if (banner) banner.style.display = 'block';
-        });
-
-        if (isIOS && !sessionStorage.getItem('ios-pwa-prompt-dismissed')) {
-          setTimeout(function() {
-            if (banner && !isStandalone) {
-              banner.style.display = 'block';
-              if (installText) installText.innerHTML = 'Tap <strong>Share <span style="font-size:14px">⎋</span></strong> then <strong>"Add to Home Screen"</strong>';
-              if (installBtn) installBtn.style.display = 'none';
-            }
-          }, 3000);
-        }
-      }
-
-      if (installBtn) {
-        installBtn.addEventListener('click', function() {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function(choice) {
-              deferredPrompt = null;
-              if (banner) banner.style.display = 'none';
-            });
-          }
-        });
-      }
-
-      var closeBtn = document.getElementById('pwa-dismiss-btn');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function() {
-          if (banner) banner.style.display = 'none';
-          sessionStorage.setItem('ios-pwa-prompt-dismissed', '1');
-        });
-      }
-    </script>
-  <script src="/_expo/static/js/web/index-69b7565afd13193e3574c89cdc81dcc6.js" defer></script>
+  <script src="/_expo/static/js/web/index-7fbf3eb6c2b9bfaa34c45bcaf5af7370.js" defer></script>
 </body>
 </html>

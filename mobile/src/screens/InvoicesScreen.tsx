@@ -57,7 +57,7 @@ export const InvoicesScreen = () => {
   const [bankAccount, setBankAccount] = useState('9841289412');
   const [bankName, setBankName] = useState('Wells Fargo Commercial Ag');
   const [accountType, setAccountType] = useState('Checking');
-  const [cardName, setCardName] = useState('Sierra Orchards LLC LLC');
+  const [cardName, setCardName] = useState(user?.companyName || user?.name || 'Authorized Account Holder');
   const [cardNumber, setCardNumber] = useState('4242 •••• •••• 8821');
   const [cardExp, setCardExp] = useState('08/28');
   const [cardCvc, setCardCvc] = useState('841');
@@ -192,36 +192,63 @@ export const InvoicesScreen = () => {
     return dateStr.startsWith(summaryYear);
   });
   const totalYearSpend = yearInvoices.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
-  const totalYearGallons = yearInvoices.reduce((sum, inv) => sum + (Number(inv.gallons) || 0), 0);
 
-  // Group delivered products for Year-End Summary (Screen 13)
+  // Group delivered products for Year-End Summary (Single Source of Truth: yearDeliveries)
   const yearDeliveries = deliveries.filter((d: any) => {
     const dDate = d.deliveredDate || d.date || '';
-    return dDate.startsWith(summaryYear) && (d.status === 'Delivered' || !d.status);
+    return dDate.startsWith(summaryYear) && (d.status === 'Delivered' || d.status === 'Completed' || d.status === 'COMPLETED' || d.status === 'Confirmed' || !d.status);
   });
+
+  const totalYearGallons = yearDeliveries.reduce((sum, d) => sum + (Number(d.deliveredGallons || d.gallons) || 0), 0);
+
   const productsMap: { [key: string]: { deliveries: number; gallons: number } } = {};
+  const ranchMap: { [key: string]: { deliveries: number; gallons: number } } = {};
+
   yearDeliveries.forEach((d: any) => {
     const pName = (d.product || 'ReNu Formulation').replace('ReNu ', '');
+    const rName = d.ranch || d.ranchName || 'General Ranch';
     const g = Number(d.deliveredGallons || d.gallons) || 0;
+
     if (!productsMap[pName]) {
       productsMap[pName] = { deliveries: 0, gallons: 0 };
     }
     productsMap[pName].deliveries += 1;
     productsMap[pName].gallons += g;
+
+    if (!ranchMap[rName]) {
+      ranchMap[rName] = { deliveries: 0, gallons: 0 };
+    }
+    ranchMap[rName].deliveries += 1;
+    ranchMap[rName].gallons += g;
   });
+
   const summaryProducts = Object.entries(productsMap).map(([name, stat]) => ({
     name,
     deliveries: stat.deliveries,
     gallons: stat.gallons,
   }));
 
+  const summaryRanches = Object.entries(ranchMap).map(([name, stat]) => ({
+    name,
+    deliveries: stat.deliveries,
+    gallons: stat.gallons,
+  }));
+
   const handleDownloadYearEndCSV = () => {
-    let csv = `Year-End Purchase Summary ${summaryYear} — Sierra Orchards LLC\n\n`;
+    const customerDisplayName = user?.companyName || user?.name || (invoices[0]?.customerName) || 'Customer Account';
+    let csv = `Year-End Purchase Summary ${summaryYear} — ${customerDisplayName}\n\n`;
     csv += `PRODUCTS DELIVERED\nProduct,Deliveries,Total Gallons\n`;
     summaryProducts.forEach((p) => {
       csv += `"${p.name}",${p.deliveries},${p.gallons}\n`;
     });
     csv += `"Total",${yearDeliveries.length},${totalYearGallons}\n\n`;
+
+    csv += `DELIVERIES BY RANCH\nRanch,Deliveries,Total Gallons\n`;
+    summaryRanches.forEach((r) => {
+      csv += `"${r.name}",${r.deliveries},${r.gallons}\n`;
+    });
+    csv += `"Total",${yearDeliveries.length},${totalYearGallons}\n\n`;
+
     csv += `INVOICES\nInvoice #,Date,Status,Paid Date,Amount\n`;
     yearInvoices.forEach((i) => {
       csv += `"${i.invoiceNumber}","${i.invoiceDate || i.date}","${i.status}","${i.paidDate || ''}",${i.amount}\n`;
@@ -240,13 +267,12 @@ export const InvoicesScreen = () => {
   };
 
   const handleDownloadYearEndPDF = () => {
+    const customerDisplayName = user?.companyName || user?.name || (invoices[0]?.customerName) || 'Customer Account';
     printYearEndSummaryDocument({
       year: summaryYear,
-      customerName: 'Sierra Orchards LLC',
-      products: summaryProducts.length > 0 ? summaryProducts : [
-        { name: 'N-32% K-28% Custom Blend', deliveries: 2, gallons: 1350 },
-        { name: '0-0-29 Potassium Acetate', deliveries: 1, gallons: 800 }
-      ],
+      customerName: customerDisplayName,
+      products: summaryProducts,
+      ranches: summaryRanches,
       invoices: yearInvoices.map((i) => ({
         invoiceNumber: i.invoiceNumber,
         date: i.invoiceDate || i.date,
@@ -254,8 +280,8 @@ export const InvoicesScreen = () => {
         paidDate: i.paidDate,
         amount: Number(i.amount) || 0,
       })),
-      totalGallons: totalYearGallons || 2150,
-      totalAmount: totalYearSpend || 11350,
+      totalGallons: totalYearGallons,
+      totalAmount: totalYearSpend,
     });
   };
 
@@ -424,7 +450,7 @@ export const InvoicesScreen = () => {
               <>
                 <View style={styles.modalHeader}>
                   <View style={{ flex: 1, minWidth: 0, paddingRight: 8 }}>
-                    <Text style={styles.modalSub}>QuickBooks Online Accounting</Text>
+                    <Text style={styles.modalSub}>Grower Billing & Invoicing</Text>
                     <Text style={styles.modalTitle} numberOfLines={1}>Invoice #{selectedInvoice.invoiceNumber}</Text>
                   </View>
                   <TouchableOpacity
@@ -460,8 +486,8 @@ export const InvoicesScreen = () => {
                     <View style={styles.docMetaRow}>
                       <View>
                         <Text style={styles.docLabel}>Billed To Customer:</Text>
-                        <Text style={styles.docVal}>Sierra Orchards LLC</Text>
-                        <Text style={styles.docAddress}>{selectedInvoice.customerEmail || 'customer@renu.com'}</Text>
+                        <Text style={styles.docVal}>{selectedInvoice.customerName || user?.companyName || user?.name || 'Customer Account'}</Text>
+                        <Text style={styles.docAddress}>{selectedInvoice.customerEmail || user?.email || 'customer@renu.com'}</Text>
                       </View>
                       <View style={{ alignItems: 'flex-end' }}>
                         <Text style={styles.docLabel}>Invoice Date:</Text>
@@ -533,12 +559,12 @@ export const InvoicesScreen = () => {
                       <View style={{ flex: 1, marginLeft: 12 }}>
                         <Text style={styles.qrFooterTitle}>ReNu-Biome Grower Portal</Text>
                         <Text style={styles.qrFooterText}>
-                          Scan to download the ReNu-Biome app from the App Store or visit{' '}
+                          Scan to access the ReNu-Biome Grower Portal or visit{' '}
                           <Text
                             style={{ fontWeight: '700', color: BRAND_COLORS.primaryTeal }}
-                            onPress={() => Linking.openURL('https://apps.apple.com/app/id6832246515')}
+                            onPress={() => Linking.openURL('https://app.renu-biome.com/install')}
                           >
-                            apps.apple.com/app/id6832246515
+                            app.renu-biome.com/install
                           </Text>
                         </Text>
                       </View>
@@ -855,6 +881,38 @@ export const InvoicesScreen = () => {
                       <Text style={[styles.summaryTableCell, { flex: 1, textAlign: 'right', color: '#64748B' }]}>{p.deliveries}</Text>
                       <Text style={[styles.summaryTableCell, { flex: 1.2, textAlign: 'right', fontWeight: '700', color: BRAND_COLORS.primaryTeal }]}>
                         {p.gallons.toLocaleString()} gal
+                      </Text>
+                    </View>
+                  ))
+                )}
+                <View style={[styles.summaryTableRow, { backgroundColor: '#F8FAFC', borderTopWidth: 2, borderTopColor: '#0C6054' }]}>
+                  <Text style={[styles.summaryTableCell, { flex: 2, fontWeight: '800' }]}>Total</Text>
+                  <Text style={[styles.summaryTableCell, { flex: 1, textAlign: 'right', fontWeight: '800' }]}>{yearDeliveries.length}</Text>
+                  <Text style={[styles.summaryTableCell, { flex: 1.2, textAlign: 'right', fontWeight: '800', color: BRAND_COLORS.primaryTeal }]}>
+                    {totalYearGallons.toLocaleString()} gal
+                  </Text>
+                </View>
+              </View>
+
+              {/* Deliveries by Ranch Table */}
+              <Text style={[styles.summarySectionTitle, { marginTop: 16 }]}>Deliveries by Ranch ({summaryYear})</Text>
+              <View style={styles.summaryTableCard}>
+                <View style={styles.summaryTableHeader}>
+                  <Text style={[styles.summaryTableCol, { flex: 2 }]}>Ranch</Text>
+                  <Text style={[styles.summaryTableCol, { flex: 1, textAlign: 'right' }]}>Deliveries</Text>
+                  <Text style={[styles.summaryTableCol, { flex: 1.2, textAlign: 'right' }]}>Gallons</Text>
+                </View>
+                {summaryRanches.length === 0 ? (
+                  <View style={{ padding: 12 }}>
+                    <Text style={{ fontSize: 12, color: '#64748B', fontStyle: 'italic' }}>No deliveries recorded for {summaryYear}.</Text>
+                  </View>
+                ) : (
+                  summaryRanches.map((r, rIdx) => (
+                    <View key={rIdx} style={styles.summaryTableRow}>
+                      <Text style={[styles.summaryTableCell, { flex: 2, fontWeight: '600' }]}>{r.name}</Text>
+                      <Text style={[styles.summaryTableCell, { flex: 1, textAlign: 'right', color: '#64748B' }]}>{r.deliveries}</Text>
+                      <Text style={[styles.summaryTableCell, { flex: 1.2, textAlign: 'right', fontWeight: '700', color: BRAND_COLORS.primaryTeal }]}>
+                        {r.gallons.toLocaleString()} gal
                       </Text>
                     </View>
                   ))

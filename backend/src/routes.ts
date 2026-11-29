@@ -1068,7 +1068,7 @@ router.get('/reports/csv', async (req: AuthenticatedRequest, res) => {
 // ---------------------------------
 // Feature Flags Routes
 // ---------------------------------
-router.get('/feature-flags', async (req: AuthenticatedRequest, res) => {
+router.get(['/feature-flags', '/flags', '/app/flags'], async (req: AuthenticatedRequest, res) => {
   const customerId = req.query.customerId as string;
   const flags = getFeatureFlagsForCustomer(customerId || req.user?.email);
   res.json({

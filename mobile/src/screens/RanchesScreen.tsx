@@ -147,7 +147,7 @@ const RanchesScreenContent = ({ route }: any) => {
   const [trkType, setTrkType] = useState('Otodata Cellular Telemetry');
   const [trkSerial, setTrkSerial] = useState('');
   const [trkCellularId, setTrkCellularId] = useState('');
-  const [trkThreshold, setTrkThreshold] = useState('25');
+  const [trkThreshold, setTrkThreshold] = useState('30');
   const [submittingTrk, setSubmittingTrk] = useState(false);
 
   // Add Tank Report Form
@@ -442,7 +442,7 @@ const RanchesScreenContent = ({ route }: any) => {
     setShowTrackerForm(false);
     setShowAddReportForm(false);
     setTrkSerial(tank.serial || '');
-    setTrkThreshold(String(tank.reorderThresholdPercent || 25));
+    setTrkThreshold(String(tank.reorderThresholdPercent || 30));
     setTankHubModalVisible(true);
   };
 
@@ -493,7 +493,7 @@ const RanchesScreenContent = ({ route }: any) => {
         trackerType: trkType,
         serialNumber: trkSerial.trim() || selectedHubTank.serial,
         cellularId: trkCellularId.trim() || undefined,
-        alertThresholdPercent: parseInt(trkThreshold, 10) || 25,
+        alertThresholdPercent: parseInt(trkThreshold, 10) || 30,
       });
       setShowTrackerForm(false);
       await loadAll();
@@ -847,7 +847,7 @@ const RanchesScreenContent = ({ route }: any) => {
                         <Text style={styles.mapTanksTitle}>Otodata Telemetry Tank Stations on Field:</Text>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                           {rTanks.map((tank: any, tIdx: number) => {
-                            const isLow = (tank.levelPercent || 68) < 25;
+                            const isLow = (tank.levelPercent || 68) < (Number(tank.threshold || tank.reorderThresholdPercent) || 30);
                             return (
                               <TouchableOpacity
                                 key={tank.id || tIdx}
@@ -928,8 +928,23 @@ const RanchesScreenContent = ({ route }: any) => {
                 {/* Nutrition Programs for this Ranch (Phase 2 - Section 4) */}
                 {ranchPrograms.map((prog: any) => {
                   if (!prog) return null;
-                  const delivered = Number(prog.deliveredGallons) || 4800;
-                  const planned = Number(prog.plannedGallons) || 28000;
+                  let planned = Number(prog.plannedGallons) || 0;
+                  let delivered = Number(prog.deliveredGallons) || 0;
+                  if (Array.isArray(prog.lines) && prog.lines.length > 0) {
+                    const linesPlan = prog.lines.reduce((acc: number, l: any) => acc + (Number(l.plannedGallons || l.targetGallons) || 0), 0);
+                    const linesDel = prog.lines.reduce((acc: number, l: any) => acc + (Number(l.deliveredGallons) || 0), 0);
+                    if (linesPlan > 0) planned = linesPlan;
+                    if (linesDel > 0 || planned > 0) delivered = linesDel;
+                  }
+                  if (delivered === 0 && Array.isArray(deliveries)) {
+                    const matchedDels = deliveries.filter((d: any) =>
+                      (d.ranchId === prog.ranchId || (d.ranch && prog.ranchName && d.ranch.toLowerCase() === prog.ranchName.toLowerCase())) &&
+                      (d.status === 'Delivered' || d.status === 'Completed' || d.status === 'COMPLETED' || d.status === 'Confirmed')
+                    );
+                    if (matchedDels.length > 0) {
+                      delivered = matchedDels.reduce((acc: number, d: any) => acc + (Number(d.deliveredGallons || d.gallons || d.quantity) || 0), 0);
+                    }
+                  }
                   const pct = planned > 0 ? Math.min(100, Math.round((delivered / planned) * 100)) : 0;
                   const progressValue = Math.max(0, Math.min(1, planned > 0 ? delivered / planned : 0));
 
@@ -949,7 +964,7 @@ const RanchesScreenContent = ({ route }: any) => {
                             <MaterialCommunityIcons name="sprout" size={16} color={BRAND_COLORS.primaryTeal} />
                             <Text style={styles.progBadgeText}>ANNUAL NUTRITION PROGRAM</Text>
                           </View>
-                          <Text style={styles.progTitle}>{prog.name || '2027 Almond Nutrition Program'}</Text>
+                          <Text style={styles.progTitle}>{prog.name || `${ranch.name} Nutrition Program`}</Text>
                           <Text style={styles.progSubtitle}>
                             Crop: {prog.crop || 'Almond'} · Units: {prog.nUnitsPerAcre || 180} lb N/ac · {prog.k2oUnitsPerAcre || 200} lb K2O/ac
                           </Text>
@@ -1117,10 +1132,14 @@ const RanchesScreenContent = ({ route }: any) => {
                       if (!tank) return null;
                       const cap = Number(tank.capacityGallons || tank.capacity) || 2500;
                       const loc = tank.location || 'at wellhead';
-                      const level = Math.max(0, Math.min(100, Number(tank.levelPercent) || 68));
-                      const isLow = level <= (Number(tank.threshold) || 25);
+                      const hasReading = Boolean(tank.lastReading || tank.readingTime || (tank.levelPercent !== undefined && tank.levelPercent !== null) || tank.currentGallons != null || tank.currentLevel != null);
+                      const rawLevel = tank.levelPercent !== undefined && tank.levelPercent !== null ? Number(tank.levelPercent) : (tank.currentLevel != null && cap > 0 ? (Number(tank.currentLevel) / cap) * 100 : null);
+                      const level = rawLevel !== null ? Math.max(0, Math.min(100, Math.round(rawLevel))) : 0;
+                      const threshold = Number(tank.threshold || tank.reorderThresholdPercent || tank.alertThresholdPercent) || 30;
+                      const isLow = hasReading && level <= threshold;
                       const barColor = isLow ? '#DC2626' : level < 50 ? BRAND_COLORS.accentOrange : BRAND_COLORS.primaryTeal;
                       const on = Boolean(flags?.telemetry);
+                      const hasAlertDispatched = Boolean(tank.alertSent || tank.telemetryAlertSent || tank.alertDispatched);
 
                       return (
                         <TouchableOpacity 
@@ -1138,32 +1157,42 @@ const RanchesScreenContent = ({ route }: any) => {
                             </View>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                               {on && (
-                                <Text style={[styles.tankLevelPct, { color: barColor }]}>{level}%</Text>
+                                <Text style={[styles.tankLevelPct, { color: barColor }]}>
+                                  {hasReading ? `${level}%` : '--'}
+                                </Text>
                               )}
                               <MaterialCommunityIcons name="cog-outline" size={18} color="#0C6054" />
                             </View>
                           </View>
 
                           {on ? (
-                            <>
-                              <ProgressBar progress={level / 100} color={barColor} style={styles.tankProgressBar} />
-                              <View style={styles.telemetryMetricsRow}>
-                                <Text style={styles.telemetryMetricItem}>
-                                  {(Number(tank.currentGallons) || Math.round(cap * (level / 100))).toLocaleString()} gal as of {tank.readingTime || 'today'}
-                                </Text>
-                                <Text style={styles.telemetryMetricItem}>
-                                  {tank.usageRate14d || 480} gal/week, ~{tank.daysToEmpty || 18} days left
-                                </Text>
-                              </View>
-                              {isLow && (
-                                <View style={styles.tankLowAlertStrip}>
-                                  <MaterialCommunityIcons name="alert-circle" size={15} color="#DC2626" />
-                                  <Text style={styles.tankLowAlertText}>
-                                    Below the {tank.threshold || 25}% reorder level. ReNu-Biome has been told.
+                            hasReading ? (
+                              <>
+                                <ProgressBar progress={level / 100} color={barColor} style={styles.tankProgressBar} />
+                                <View style={styles.telemetryMetricsRow}>
+                                  <Text style={styles.telemetryMetricItem}>
+                                    {(Number(tank.currentGallons) || Math.round(cap * (level / 100))).toLocaleString()} gal as of {tank.readingTime || (tank.lastReading ? new Date(tank.lastReading).toLocaleDateString() : 'today')}
+                                  </Text>
+                                  <Text style={styles.telemetryMetricItem}>
+                                    {tank.usageRate14d ? `${tank.usageRate14d} gal/week, ~${tank.daysToEmpty || Math.max(1, Math.round((cap * (level / 100)) / (Number(tank.usageRate14d) / 7)))} days left` : 'Usage tracking active'}
                                   </Text>
                                 </View>
-                              )}
-                            </>
+                                {isLow && (
+                                  <View style={styles.tankLowAlertStrip}>
+                                    <MaterialCommunityIcons name="alert-circle" size={15} color="#DC2626" />
+                                    <Text style={styles.tankLowAlertText}>
+                                      Below the {threshold}% reorder level.{hasAlertDispatched ? ' ReNu-Biome has been told.' : ''}
+                                    </Text>
+                                  </View>
+                                )}
+                              </>
+                            ) : (
+                              <View style={{ paddingVertical: 6 }}>
+                                <Text style={{ fontSize: 13, color: '#64748B', fontStyle: 'italic' }}>
+                                  No readings yet
+                                </Text>
+                              </View>
+                            )
                           ) : (
                             <Text style={{ fontSize: 12, color: '#64748B', marginTop: 4, fontStyle: 'italic' }}>
                               Level shown once the Otodata monitor is linked (Phase 2). Tap to configure.
@@ -1569,33 +1598,49 @@ const RanchesScreenContent = ({ route }: any) => {
                   style={{ maxHeight: modalScrollMaxHeight }}
                 >
                   {/* Progress Summary Card */}
-                  <View style={[styles.programBanner, { marginBottom: 14, backgroundColor: '#F8FAFC' }]}>
-                    <View style={styles.progBarMetaRow}>
-                      <Text style={styles.progProgressLabel}>Season Delivery Progress</Text>
-                      <Text style={styles.progProgressPct}>
-                        {selectedProgram.plannedGallons > 0
-                          ? Math.min(100, Math.round(((selectedProgram.deliveredGallons || 0) / selectedProgram.plannedGallons) * 100))
-                          : 0}%
-                      </Text>
-                    </View>
-                    <ProgressBar
-                      progress={
-                        selectedProgram.plannedGallons > 0
-                          ? Math.min(1, (selectedProgram.deliveredGallons || 0) / selectedProgram.plannedGallons)
-                          : 0
+                  {(() => {
+                    let planned = Number(selectedProgram.plannedGallons) || 0;
+                    let delivered = Number(selectedProgram.deliveredGallons) || 0;
+                    if (Array.isArray(selectedProgram.lines) && selectedProgram.lines.length > 0) {
+                      const linesPlan = selectedProgram.lines.reduce((acc: number, l: any) => acc + (Number(l.plannedGallons || l.targetGallons) || 0), 0);
+                      const linesDel = selectedProgram.lines.reduce((acc: number, l: any) => acc + (Number(l.deliveredGallons) || 0), 0);
+                      if (linesPlan > 0) planned = linesPlan;
+                      if (linesDel > 0 || planned > 0) delivered = linesDel;
+                    }
+                    if (delivered === 0 && Array.isArray(deliveries)) {
+                      const matchedDels = deliveries.filter((d: any) =>
+                        (d.ranchId === selectedProgram.ranchId || (d.ranch && selectedProgram.ranchName && d.ranch.toLowerCase() === selectedProgram.ranchName.toLowerCase())) &&
+                        (d.status === 'Delivered' || d.status === 'Completed' || d.status === 'COMPLETED' || d.status === 'Confirmed')
+                      );
+                      if (matchedDels.length > 0) {
+                        delivered = matchedDels.reduce((acc: number, d: any) => acc + (Number(d.deliveredGallons || d.gallons || d.quantity) || 0), 0);
                       }
-                      color={BRAND_COLORS.primaryTeal}
-                      style={styles.progProgressBar}
-                    />
-                    <View style={[styles.progStatsRow, { marginTop: 6 }]}>
-                      <Text style={styles.progStatsText}>
-                        {(selectedProgram.deliveredGallons || 0).toLocaleString()} / {(selectedProgram.plannedGallons || 0).toLocaleString()} gal delivered
-                      </Text>
-                      <Text style={styles.progBufferText}>
-                        {selectedProgram.blocksCovered?.length || 1} Blocks Covered · {selectedProgram.totalAcreage || 45} ac
-                      </Text>
-                    </View>
-                  </View>
+                    }
+                    const pct = planned > 0 ? Math.min(100, Math.round((delivered / planned) * 100)) : 0;
+                    const progVal = planned > 0 ? Math.min(1, delivered / planned) : 0;
+
+                    return (
+                      <View style={[styles.programBanner, { marginBottom: 14, backgroundColor: '#F8FAFC' }]}>
+                        <View style={styles.progBarMetaRow}>
+                          <Text style={styles.progProgressLabel}>Season Delivery Progress</Text>
+                          <Text style={styles.progProgressPct}>{pct}%</Text>
+                        </View>
+                        <ProgressBar
+                          progress={progVal}
+                          color={BRAND_COLORS.primaryTeal}
+                          style={styles.progProgressBar}
+                        />
+                        <View style={[styles.progStatsRow, { marginTop: 6 }]}>
+                          <Text style={styles.progStatsText}>
+                            {delivered.toLocaleString()} / {planned.toLocaleString()} gal delivered
+                          </Text>
+                          <Text style={styles.progBufferText}>
+                            {selectedProgram.blocksCovered?.length || 1} Blocks Covered · {selectedProgram.totalAcreage || 45} ac
+                          </Text>
+                        </View>
+                      </View>
+                    );
+                  })()}
 
                   {/* Program Notes if any */}
                   {selectedProgram.notes ? (
@@ -1611,30 +1656,36 @@ const RanchesScreenContent = ({ route }: any) => {
                     Program Stages & Nutrient Applications
                   </Text>
                   {Array.isArray(selectedProgram.lines) && selectedProgram.lines.length > 0 ? (
-                    selectedProgram.lines.map((line: any, idx: number) => (
-                      <View key={line.id || idx} style={styles.timelineItem}>
-                        <View style={[styles.timelineDot, { backgroundColor: line.status === 'Completed' ? '#10B981' : BRAND_COLORS.primaryTeal }]} />
-                        <View style={styles.timelineContent}>
-                          <View style={styles.timelineHeader}>
-                            <Text style={styles.timelineProduct}>{line.productName || line.product}</Text>
-                            <Chip style={[styles.sampleStatusChip, { backgroundColor: line.status === 'Completed' ? '#ECFDF5' : '#EFF6FF' }]} textStyle={styles.sampleStatusChipText} compact>
-                              {line.status || (line.deliveredGallons >= line.plannedGallons ? 'Completed' : 'Planned')}
-                            </Chip>
-                          </View>
-                          <Text style={styles.timelineGallons}>
-                            Stage: <Text style={{ fontWeight: '700' }}>{line.cropStage || 'Soil Blend'}</Text> · Rate: {line.ratePerAcre || line.rate} gal/ac ({line.applicationsCount || line.apps || 1} apps)
-                          </Text>
-                          <Text style={[styles.timelineGallons, { color: '#64748B', marginTop: 2 }]}>
-                            Planned: {(line.plannedGallons || 0).toLocaleString()} gal · Delivered: {(line.deliveredGallons || 0).toLocaleString()} gal
-                          </Text>
-                          {line.timingNote ? (
-                            <Text style={{ fontSize: 11, color: '#0C6054', marginTop: 3 }}>
-                              🗓 {line.timingNote}
+                    selectedProgram.lines.map((line: any, idx: number) => {
+                      const linePlanned = Number(line.plannedGallons || line.targetGallons) || 0;
+                      const lineDelivered = Number(line.deliveredGallons) || 0;
+                      const isCompleted = line.status === 'Completed' || (lineDelivered > 0 && lineDelivered >= linePlanned);
+
+                      return (
+                        <View key={line.id || idx} style={styles.timelineItem}>
+                          <View style={[styles.timelineDot, { backgroundColor: isCompleted ? '#10B981' : BRAND_COLORS.primaryTeal }]} />
+                          <View style={styles.timelineContent}>
+                            <View style={styles.timelineHeader}>
+                              <Text style={styles.timelineProduct}>{line.productName || line.product}</Text>
+                              <Chip style={[styles.sampleStatusChip, { backgroundColor: isCompleted ? '#ECFDF5' : '#EFF6FF' }]} textStyle={styles.sampleStatusChipText} compact>
+                                {isCompleted ? 'Completed' : 'Planned'}
+                              </Chip>
+                            </View>
+                            <Text style={styles.timelineGallons}>
+                              Stage: <Text style={{ fontWeight: '700' }}>{line.cropStage || 'Soil Blend'}</Text> · Rate: {line.ratePerAcre || line.rate} gal/ac ({line.applicationsCount || line.apps || 1} apps)
                             </Text>
-                          ) : null}
+                            <Text style={[styles.timelineGallons, { color: '#64748B', marginTop: 2 }]}>
+                              Planned: {linePlanned.toLocaleString()} gal · Delivered: {lineDelivered.toLocaleString()} gal
+                            </Text>
+                            {line.timingNote ? (
+                              <Text style={{ fontSize: 11, color: '#0C6054', marginTop: 3 }}>
+                                🗓 {line.timingNote}
+                              </Text>
+                            ) : null}
+                          </View>
                         </View>
-                      </View>
-                    ))
+                      );
+                    })
                   ) : (
                     <View style={styles.emptySampleBox}>
                       <Text style={styles.emptySampleText}>No line item details configured for this program.</Text>
@@ -2245,12 +2296,12 @@ const RanchesScreenContent = ({ route }: any) => {
                   {/* Big Fill Gauge Card */}
                   <View style={styles.telemetryGaugeCard}>
                     <Text style={styles.gaugeLabel}>CURRENT INVENTORY LEVEL</Text>
-                    <Text style={[styles.gaugePct, { color: (selectedTelemetryTank.levelPercent || 68) < 25 ? '#DC2626' : '#0C6054' }]}>
+                    <Text style={[styles.gaugePct, { color: (selectedTelemetryTank.levelPercent || 68) < (Number(selectedTelemetryTank.threshold || selectedTelemetryTank.reorderThresholdPercent) || 30) ? '#DC2626' : '#0C6054' }]}>
                       {selectedTelemetryTank.levelPercent || 68}%
                     </Text>
                     <ProgressBar
                       progress={(selectedTelemetryTank.levelPercent || 68) / 100}
-                      color={(selectedTelemetryTank.levelPercent || 68) < 25 ? '#DC2626' : '#0C6054'}
+                      color={(selectedTelemetryTank.levelPercent || 68) < (Number(selectedTelemetryTank.threshold || selectedTelemetryTank.reorderThresholdPercent) || 30) ? '#DC2626' : '#0C6054'}
                       style={styles.gaugeBar}
                     />
                     <View style={styles.gaugeMetaRow}>
@@ -2364,13 +2415,13 @@ const RanchesScreenContent = ({ route }: any) => {
                 <View style={styles.hubSnapshotCard}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                     <Text style={styles.hubSnapshotLabel}>CURRENT INVENTORY LEVEL</Text>
-                    <Text style={[styles.hubSnapshotPct, { color: (selectedHubTank.levelPercent || 78) < 25 ? '#DC2626' : BRAND_COLORS.primaryTeal }]}>
+                    <Text style={[styles.hubSnapshotPct, { color: (selectedHubTank.levelPercent || 78) < (Number(selectedHubTank.threshold || selectedHubTank.reorderThresholdPercent) || 30) ? '#DC2626' : BRAND_COLORS.primaryTeal }]}>
                       {selectedHubTank.levelPercent || 78}%
                     </Text>
                   </View>
                   <ProgressBar
                     progress={(selectedHubTank.levelPercent || 78) / 100}
-                    color={(selectedHubTank.levelPercent || 78) < 25 ? '#DC2626' : BRAND_COLORS.primaryTeal}
+                    color={(selectedHubTank.levelPercent || 78) < (Number(selectedHubTank.threshold || selectedHubTank.reorderThresholdPercent) || 30) ? '#DC2626' : BRAND_COLORS.primaryTeal}
                     style={styles.gaugeBar}
                   />
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
@@ -2615,7 +2666,7 @@ const RanchesScreenContent = ({ route }: any) => {
                             mode="outlined"
                             keyboardType="numeric"
                             style={styles.hubInput}
-                            placeholder="25"
+                            placeholder="30"
                           />
 
                           <Button
@@ -2668,7 +2719,7 @@ const RanchesScreenContent = ({ route }: any) => {
                           <View style={styles.trackerGridItem}>
                             <Text style={styles.trackerGridLabel}>Refill Alert At</Text>
                             <Text style={[styles.trackerGridVal, { color: BRAND_COLORS.accentOrange }]}>
-                              &lt; {selectedHubTank.reorderThresholdPercent || 25}%
+                              &lt; {selectedHubTank.reorderThresholdPercent || 30}%
                             </Text>
                             <Text style={styles.trackerGridSub}>Automated trigger</Text>
                           </View>

@@ -1,6 +1,6 @@
 {
   "short_name": "ReNu-Biome",
-  "name": "ReNu-Biome Grower Portal",
+  "name": "ReNu-Biome",
   "description": "Biological plant nutrition delivery tracking, ranch blocks and invoices.",
   "icons": [
     {
@@ -23,8 +23,9 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#FFFFFF",
-  "theme_color": "#3A7A57",
+  "background_color": "#083F38",
+  "theme_color": "#0C6054",
   "display": "standalone",
   "orientation": "portrait"
 }
+

@@ -412,7 +412,7 @@ export const printInvoiceDocument = (inv: InvoicePrintData) => {
       <div style="flex: 1;">
         <div class="qr-text-title">ReNu-Biome Grower Portal — Mobile Access</div>
         <div class="qr-text-body">
-          Scan this QR code with your smartphone camera to download the ReNu-Biome app from the App Store, or visit <a href="https://apps.apple.com/app/id6832246515" style="color: #0C6054; font-weight: 700; text-decoration: none;">https://apps.apple.com/app/id6832246515</a> to review historical delivery records, live Otodata telemetry, and agronomist recommendations.
+          Scan this QR code with your smartphone camera to access the ReNu-Biome Grower Portal, or visit <a href="https://app.renu-biome.com/install" style="color: #0C6054; font-weight: 700; text-decoration: none;">https://app.renu-biome.com/install</a> to review historical delivery records, live Otodata telemetry, and agronomist recommendations.
         </div>
       </div>
     </div>
@@ -466,6 +466,7 @@ export interface YearEndPrintData {
   year: string;
   customerName: string;
   products: Array<{ name: string; deliveries: number; gallons: number }>;
+  ranches?: Array<{ name: string; deliveries: number; gallons: number }>;
   invoices: Array<{ invoiceNumber: string; date: string; status: string; paidDate?: string; amount: number }>;
   totalGallons: number;
   totalAmount: number;
@@ -477,7 +478,7 @@ export const printYearEndSummaryDocument = (data: YearEndPrintData) => {
     return;
   }
 
-  const { year, customerName, products, invoices, totalGallons, totalAmount } = data;
+  const { year, customerName, products, ranches, invoices, totalGallons, totalAmount } = data;
   const printDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
   const productRowsHtml = products.map(p => `
@@ -558,6 +559,33 @@ export const printYearEndSummaryDocument = (data: YearEndPrintData) => {
     </tbody>
   </table>
 
+  ${ranches && ranches.length > 0 ? `
+  <div class="section-title">Deliveries By Ranch (${year})</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Ranch</th>
+        <th class="r">Deliveries</th>
+        <th class="r">Total Gallons</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${ranches.map(r => `
+        <tr>
+          <td style="padding: 10px 14px; border-bottom: 1px solid #E2E8F0; font-size: 13px; font-weight: 600; color: #0F172A;">${r.name}</td>
+          <td style="padding: 10px 14px; border-bottom: 1px solid #E2E8F0; font-size: 13px; text-align: right; color: #334155;">${r.deliveries}</td>
+          <td style="padding: 10px 14px; border-bottom: 1px solid #E2E8F0; font-size: 13px; text-align: right; font-weight: 700; color: #0C6054;">${r.gallons.toLocaleString()} gal</td>
+        </tr>
+      `).join('')}
+      <tr class="total-row">
+        <td>Ranch Totals</td>
+        <td style="text-align: right;">${ranches.reduce((acc, r) => acc + r.deliveries, 0)}</td>
+        <td style="text-align: right; color: #0C6054;">${totalGallons.toLocaleString()} gal</td>
+      </tr>
+    </tbody>
+  </table>
+  ` : ''}
+
   <div class="section-title">Invoices Summary (${year})</div>
   <table>
     <thead>
@@ -584,7 +612,7 @@ export const printYearEndSummaryDocument = (data: YearEndPrintData) => {
     <div>
       <div class="qr-title">ReNu-Biome Grower Portal — Mobile Access</div>
       <div class="qr-text">
-        Scan this QR code with your smartphone camera to download the ReNu-Biome app from the App Store (<a href="https://apps.apple.com/app/id6832246515" style="color: #0C6054; font-weight: 700; text-decoration: none;">https://apps.apple.com/app/id6832246515</a>) to review historical delivery records, tank telemetry, and season nutrition programs.
+        Scan this QR code with your smartphone camera to access the ReNu-Biome Grower Portal (<a href="https://app.renu-biome.com/install" style="color: #0C6054; font-weight: 700; text-decoration: none;">https://app.renu-biome.com/install</a>) to review historical delivery records, tank telemetry, and season nutrition programs.
       </div>
     </div>
   </div>

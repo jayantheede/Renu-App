@@ -156,7 +156,7 @@ export const SignInScreen = ({ navigation }: any) => {
 
   return (
     <ImageBackground
-      source={require('../../../assets/brand/bloom-photo-STOCK-NOT-LICENSED-replace-before-launch.jpg')}
+      source={require('../../../assets/brand/california-orchard-bloom.jpg')}
       style={styles.backgroundImage}
       resizeMode="cover"
     >

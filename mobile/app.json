@@ -33,7 +33,7 @@
       "package": "com.renubiome.portal",
       "versionCode": 10,
       "adaptiveIcon": {
-        "backgroundColor": "#3176D1",
+        "backgroundColor": "#2A77DE",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false

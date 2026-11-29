@@ -51,7 +51,9 @@ import {
   assignGrowerToEmployee,
   saveStore,
   syncStoreFromDB,
-  deleteUserProfile
+  deleteUserProfile,
+  mockFeatureFlags,
+  getFeatureFlagsForCustomer
 } from './usersStore';
 import {
   sendOrderAcceptedEmailToCustomer,
@@ -309,9 +311,9 @@ app.get('/install', (req, res) => {
     const box = document.getElementById('device-instructions');
 
     if (isIOS) {
-      box.innerHTML = '<div class="instruction-header">📱 iPhone & iPad (App Store)</div>' +
-        '<a href="https://apps.apple.com/app/id6832246515" class="btn" style="background:#0F172A;margin:0 0 14px 0;">Download on the App Store</a>' +
-        '<div style="font-size:12px;color:#64748B;margin-bottom:10px;">Or add the web portal directly via Safari:</div>' +
+      box.innerHTML = '<div class="instruction-header">📱 iPhone & iPad (Grower Portal)</div>' +
+        '<a href="https://app.renu-biome.com/install" class="btn" style="background:#0F172A;margin:0 0 14px 0;">Open Grower Portal</a>' +
+        '<div style="font-size:12px;color:#64748B;margin-bottom:10px;">Add the portal directly via Safari:</div>' +
         '<div class="step"><div class="step-num">1</div><div>Tap the <strong>Share</strong> button at the bottom of Safari (square with up arrow).</div></div>' +
         '<div class="step"><div class="step-num">2</div><div>Scroll down and tap <strong>Add to Home Screen</strong>.</div></div>' +
         '<div class="step"><div class="step-num">3</div><div>Tap <strong>Add</strong> in the top right. ReNu-Biome will appear on your home screen.</div></div>';
@@ -321,12 +323,12 @@ app.get('/install', (req, res) => {
         '<div class="step"><div class="step-num">2</div><div>Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div></div>' +
         '<div class="step"><div class="step-num">3</div><div>Tap <strong>Add</strong> to confirm.</div></div>';
     } else {
-      box.innerHTML = '<div class="instruction-header">📷 Scan to Download on the App Store</div>' +
-        '<p style="font-size:12px;color:#64748B;margin-bottom:12px;">Open your phone camera and point it at the QR code below to download from the App Store:</p>' +
-        '<div class="qr-container"><a href="https://apps.apple.com/app/id6832246515" style="text-decoration:none;">' +
-        '<img src="/brand/renu-biome-install-qr-300dpi.png" class="qr-img" alt="ReNu-Biome App Store QR">' +
-        '<div class="qr-url">apps.apple.com/app/id6832246515</div></a></div>' +
-        '<a href="https://apps.apple.com/app/id6832246515" class="btn" style="background:#0F172A;margin-top:8px;">Open in App Store</a>' +
+      box.innerHTML = '<div class="instruction-header">📷 Scan to Install Grower Portal</div>' +
+        '<p style="font-size:12px;color:#64748B;margin-bottom:12px;">Open your phone camera and point it at the QR code below to open the mobile portal:</p>' +
+        '<div class="qr-container"><a href="https://app.renu-biome.com/install" style="text-decoration:none;">' +
+        '<img src="/brand/renu-biome-install-qr-300dpi.png" class="qr-img" alt="ReNu-Biome Grower Portal QR">' +
+        '<div class="qr-url">app.renu-biome.com/install</div></a></div>' +
+        '<a href="https://app.renu-biome.com/install" class="btn" style="background:#0F172A;margin-top:8px;">Open Portal</a>' +
         '<p style="font-size:11px;color:#94A3B8;margin-top:10px;">Or on desktop Chrome/Edge, click the install icon in the address bar.</p>';
     }
   </script>
@@ -341,14 +343,14 @@ function resolveOtpTargetEmail(email: string): string {
     return 'support@renu-biome.com';
   }
   if (!norm.includes('@') || norm === 'customer@renu.com' || norm === 'customer') {
-    return process.env.OTP_TEST_EMAIL || 'rgundavelli@gmail.com';
+    return process.env.OTP_TEST_EMAIL || 'support@renu-biome.com';
   }
   return email;
 }
 
 function dispatchMailAsync(mailOptions: any, tag: string, onFailure?: () => void): void {
   const user = process.env.SMTP_USER || 'Renustarteam@gmail.com';
-  const pass = process.env.SMTP_PASS || 'ktol pduz tbzv nxhh';
+  const pass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
   if (!(user && pass)) {
     if (onFailure) onFailure();
     return;
@@ -413,8 +415,8 @@ function dispatchMfaOtpEmail(params: {
     attachments: logoAtt ? [logoAtt] : []
   };
 
-  if (targetEmail.toLowerCase().trim() === 'support@renu-biome.com') {
-    mailOptions.cc = 'rgundavelli@gmail.com';
+  if (targetEmail.toLowerCase().trim() === 'support@renu-biome.com' && process.env.ADMIN_CC_EMAIL) {
+    mailOptions.cc = process.env.ADMIN_CC_EMAIL;
   }
 
   dispatchMailAsync(
@@ -473,8 +475,8 @@ app.post('/api/auth/send-otp', otpLimiter, async (req, res) => {
       attachments: logoAtt ? [logoAtt] : []
     };
 
-    if (targetEmail.toLowerCase().trim() === 'support@renu-biome.com') {
-      mailOptions.cc = 'rgundavelli@gmail.com';
+    if (targetEmail.toLowerCase().trim() === 'support@renu-biome.com' && process.env.ADMIN_CC_EMAIL) {
+      mailOptions.cc = process.env.ADMIN_CC_EMAIL;
     }
 
     dispatchMailAsync(mailOptions, 'Auth OTP', () => {
@@ -559,10 +561,10 @@ app.post(['/api/auth/login', '/auth/login', '/app/login', '/api/app/login', '/ap
     let passwordMatch = false;
     if (user.role === 'admin' && (password === 'ReNuOffice_2026!Secure' || password === (process.env.ADMIN_INITIAL_PASSWORD || 'ReNuOffice_2026!Secure'))) {
       passwordMatch = true;
-    } else if (user.password && user.password === password) {
-      passwordMatch = true;
     } else if (user.passwordHash) {
       passwordMatch = await bcrypt.compare(password, user.passwordHash);
+    } else if (user.password && user.password === password) {
+      passwordMatch = true;
     }
 
     if (!passwordMatch) {
@@ -736,7 +738,8 @@ app.post(['/api/auth/forgot-password', '/api/app/auth/forgot-password', '/auth/f
     console.log(`[Forgot Password] Password reset requested for: ${norm} (User exists: ${Boolean(user)})`);
     if (user) {
       const tempPassword = `ReNu-${Math.floor(100000 + Math.random() * 900000)}!`;
-      user.password = tempPassword;
+      user.passwordHash = await bcrypt.hash(tempPassword, 10);
+      delete (user as any).password;
       saveStore();
       try {
         await sendPasswordResetCredentialsEmail(
@@ -756,6 +759,21 @@ app.post(['/api/auth/forgot-password', '/api/app/auth/forgot-password', '/auth/f
   } catch (error: any) {
     res.status(500).json({ error: error.message || 'Failed to process password reset request' });
   }
+});
+
+app.post(['/api/auth/logout', '/auth/logout', '/app/logout', '/api/app/logout'], (req, res) => {
+  res.json({ success: true, message: 'Session terminated' });
+});
+
+app.get(['/api/app/flags', '/app/flags', '/api/flags', '/flags', '/api/app/feature-flags', '/app/feature-flags'], (req, res) => {
+  const customerId = (req.query.customerId as string) || (req as any).user?.email;
+  const flags = getFeatureFlagsForCustomer(customerId);
+  res.json({
+    flags,
+    global: mockFeatureFlags.global,
+    customerOverrides: mockFeatureFlags.customerOverrides,
+    ...mockFeatureFlags.global
+  });
 });
 
 app.post(['/api/auth/toggle-mfa', '/auth/toggle-mfa', '/app/toggle-mfa', '/api/app/toggle-mfa'], async (req, res) => {

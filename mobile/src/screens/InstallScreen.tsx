@@ -106,14 +106,14 @@ export const InstallScreen = () => {
 
                 <Button
                   mode="contained"
-                  icon="apple"
+                  icon="cellphone"
                   buttonColor="#0F172A"
                   textColor="#FFFFFF"
-                  onPress={() => Linking.openURL('https://apps.apple.com/app/id6832246515')}
+                  onPress={() => Linking.openURL('https://app.renu-biome.com/install')}
                   style={[styles.portalButton, { marginBottom: 18 }]}
                   contentStyle={{ paddingVertical: 6 }}
                 >
-                  Download on the App Store
+                  Open Grower Portal
                 </Button>
 
                 <Text style={[styles.qrInstruction, { marginBottom: 14 }]}>
@@ -232,31 +232,31 @@ export const InstallScreen = () => {
                 </View>
 
                 <Text style={styles.qrInstruction}>
-                  Point your smartphone camera at the QR code below to open ReNu-Biome in the Apple App Store:
+                  Point your smartphone camera at the QR code below to access the ReNu-Biome Grower Portal:
                 </Text>
 
                 <TouchableOpacity
                   style={styles.qrWrapper}
                   activeOpacity={0.85}
-                  onPress={() => Linking.openURL('https://apps.apple.com/app/id6832246515')}
+                  onPress={() => Linking.openURL('https://app.renu-biome.com/install')}
                 >
                   <Image
                     source={require('../../assets/brand/renu-biome-install-qr-300dpi.png')}
                     style={styles.qrImage}
                     resizeMode="contain"
                   />
-                  <Text style={styles.qrUrl}>apps.apple.com/app/id6832246515</Text>
+                  <Text style={styles.qrUrl}>app.renu-biome.com/install</Text>
                 </TouchableOpacity>
 
                 <Button
                   mode="outlined"
-                  icon="apple"
+                  icon="cellphone"
                   textColor={BRAND_COLORS.primaryTeal}
-                  onPress={() => Linking.openURL('https://apps.apple.com/app/id6832246515')}
+                  onPress={() => Linking.openURL('https://app.renu-biome.com/install')}
                   style={[styles.portalButton, { marginTop: 12, borderColor: BRAND_COLORS.primaryTeal }]}
                   contentStyle={{ paddingVertical: 4 }}
                 >
-                  Open in App Store
+                  Open Portal
                 </Button>
 
                 <View style={styles.desktopTipBox}>

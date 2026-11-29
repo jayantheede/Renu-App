@@ -22,10 +22,10 @@ export const transporter = nodemailer.createTransport({
   socketTimeout: 12000,
   auth: {
     user: process.env.SMTP_USER || 'Renustarteam@gmail.com',
-    pass: (process.env.SMTP_PASS || 'ktol pduz tbzv nxhh').replace(/\s+/g, ''),
+    pass: (process.env.SMTP_PASS || '').replace(/\s+/g, ''),
   },
   tls: {
-    rejectUnauthorized: false,
+    rejectUnauthorized: true,
   },
 });
 
@@ -127,7 +127,7 @@ export async function syncStoreFromDB(force = false): Promise<void> {
               u.email = 'support@renu-biome.com';
             }
             if (u.id === 'mock-cust-1' && !u.email) {
-              u.email = 'rgundavelli@gmail.com';
+              u.email = 'customer@renu.com';
             }
             const idx = mockUsers.findIndex(m => m.id === u.id || (m.role === 'admin' && u.role === 'admin') || m.email.toLowerCase() === u.email.toLowerCase());
             if (idx >= 0) {
@@ -593,7 +593,7 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
     {
       id: 'mock-admin',
       email: 'support@renu-biome.com',
-      password: process.env.ADMIN_INITIAL_PASSWORD || 'ReNuOffice_2026!Secure',
+      passwordHash: '$2b$10$H9foL2pxiDwP6ECiJH8xTueaPoH4gGjEHuuQ6M6pQIwk5SYS6NNUm',
       name: 'Administrator',
       role: 'admin',
       phone: '(559) 555-0100',
@@ -606,7 +606,7 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
     {
       id: 'mock-emp',
       email: 'employee@renu.com',
-      password: 'employee',
+      passwordHash: '$2b$10$.o2yXpPzYcHNlvrvxJoAvOTPYJR8lTSdtcXrObuYrua1kT745OEoy',
       name: 'Employee Demo',
       role: 'employee',
       phone: '(559) 555-0101',
@@ -618,7 +618,7 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
     {
       id: 'mock-cust-demo',
       email: 'customer@renu.com',
-      password: 'customer',
+      passwordHash: '$2b$10$8eeY5J8AX0fM7BBUX9EtoOcg1MXHzgJPG3deJ6aKY1tgWIadXJFwu',
       name: 'Sierra Orchards LLC',
       role: 'Grower',
       phone: '(559) 555-0188',
@@ -630,7 +630,7 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
     {
       id: 'mock-cust-2',
       email: 'john@grower.com',
-      password: 'grower123',
+      passwordHash: '$2b$10$ai0IPPMxLiGWQiBGz0P.8.CMNQ2rDWimTITkK34V.3puga.v2ofne',
       name: 'Valley Farm Co.',
       role: 'Grower',
       phone: '(661) 555-0144',
@@ -642,7 +642,7 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
     {
       id: 'mock-cust-3',
       email: 'sarah@farms.com',
-      password: 'farm123',
+      passwordHash: '$2b$10$8ZeyFNIYqa4J7clI1k638.dVV5SPCWdFlsO9FhSFULLtZko17pBma',
       name: 'San Joaquin Orchards',
       role: 'Grower',
       phone: '(559) 555-0177',
@@ -1162,7 +1162,7 @@ export const CANONICAL_INVOICES: InvoiceItem[] = [
     invoiceNumber: 'INV-2026-001',
     customerId: 'mock-cust-1',
     customerName: 'Sierra Orchards LLC',
-    customerEmail: 'rgundavelli@gmail.com',
+    customerEmail: 'customer@renu.com',
     deliveryId: 'DEL-103',
     invoiceDate: '2026-03-16',
     dueDate: '2026-04-15',
@@ -1196,7 +1196,7 @@ export const CANONICAL_INVOICES: InvoiceItem[] = [
     invoiceNumber: 'INV-2026-003',
     customerId: 'mock-cust-1',
     customerName: 'Sierra Orchards LLC',
-    customerEmail: 'rgundavelli@gmail.com',
+    customerEmail: 'customer@renu.com',
     deliveryId: 'DEL-102',
     invoiceDate: '2026-10-01',
     dueDate: '2026-11-01',
@@ -1751,7 +1751,6 @@ export async function createNewUser(params: {
   const newUser: AppUser = {
     id: userId,
     email: normalizedEmail,
-    password,
     passwordHash: hashedPassword,
     name,
     role,
@@ -1803,8 +1802,8 @@ export async function updateCustomerDetails(id: string, updates: {
     if (updates.approvalStatus) user.approvalStatus = updates.approvalStatus;
     if (updates.quickbooksCustomerId !== undefined) user.quickbooksCustomerId = updates.quickbooksCustomerId;
     if (updates.password) {
-      user.password = updates.password;
       user.passwordHash = await bcrypt.hash(updates.password, 10);
+      delete user.password;
     }
     saveStore();
     return user;
@@ -1900,8 +1899,8 @@ export function getRanchesForCustomer(customerIdOrEmail: string, role?: string):
           lastReportedAt: new Date().toISOString().split('T')[0],
           signalStrengthDbm: -74,
           signalDbm: -74,
-          alertThresholdPercent: t.reorderThresholdPercent || 25,
-          reorderThresholdPercent: t.reorderThresholdPercent || 25,
+          alertThresholdPercent: t.reorderThresholdPercent || 30,
+          reorderThresholdPercent: t.reorderThresholdPercent || 30,
         }
       ],
       reports: t.reports || []
