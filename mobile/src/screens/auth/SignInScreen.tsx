@@ -74,7 +74,8 @@ export const SignInScreen = ({ navigation }: any) => {
       const data = await login(loginEmail, loginPassword);
       if (data.mfaRequired) {
         setMfaEmail(data.targetEmail || data.email || loginEmail);
-        setMfaCode('');
+        setMfaDemoCode(data.demoCode || '');
+        setMfaCode(data.demoCode || '');
         setMfaStep(true);
         return;
       }
@@ -128,7 +129,11 @@ export const SignInScreen = ({ navigation }: any) => {
   const handleResendCode = async () => {
     setResending(true);
     try {
-      await resendMfa(mfaEmail);
+      const data = await resendMfa(mfaEmail);
+      if (data?.demoCode) {
+        setMfaDemoCode(data.demoCode);
+        setMfaCode(data.demoCode);
+      }
       Alert.alert('Code Dispatched', `A fresh 6-digit verification code has been dispatched to ${mfaEmail}.`);
     } catch (error: any) {
       Alert.alert('Error', error.message || 'Failed to resend verification code.');
@@ -225,6 +230,14 @@ export const SignInScreen = ({ navigation }: any) => {
                   <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center', marginTop: 4 }}>
                     Please check your inbox (and spam folder) and enter the code below.
                   </Text>
+                  {Boolean(mfaDemoCode) && (
+                    <TouchableOpacity
+                      onPress={() => setMfaCode(mfaDemoCode)}
+                      style={styles.demoCodeBadge}
+                    >
+                      <Text style={styles.demoCodeText}>Verification Code: {mfaDemoCode} (Tap to fill)</Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
 
                 <TextInput
@@ -344,6 +357,88 @@ export const SignInScreen = ({ navigation }: any) => {
                 >
                   Sign In
                 </Button>
+
+                {/* Quick Mock Logins (Dev & Staging) */}
+                {!isProduction && (
+                  <View style={styles.demoSection}>
+                    <View style={styles.dividerContainer}>
+                      <Divider style={styles.dividerLine} />
+                      <Text style={styles.dividerText}>QUICK MOCK LOGINS (DEV)</Text>
+                      <Divider style={styles.dividerLine} />
+                    </View>
+
+                    <View style={styles.demoButtonsRow}>
+                      <Button
+                        mode="outlined"
+                        onPress={() => {
+                          setEmail('support@renu-biome.com');
+                          setPassword('ReNuOffice_2026!Secure');
+                          handleSignIn('support@renu-biome.com', 'ReNuOffice_2026!Secure');
+                        }}
+                        textColor={BRAND_COLORS.primaryTeal}
+                        style={styles.demoButton}
+                        compact
+                        labelStyle={styles.demoButtonLabel}
+                      >
+                        Admin
+                      </Button>
+                      <Button
+                        mode="outlined"
+                        onPress={() => {
+                          setEmail('customer@renu.com');
+                          setPassword('customer');
+                          handleSignIn('customer@renu.com', 'customer');
+                        }}
+                        textColor={BRAND_COLORS.primaryTeal}
+                        style={styles.demoButton}
+                        compact
+                        labelStyle={styles.demoButtonLabel}
+                      >
+                        Grower (Sierra)
+                      </Button>
+                    </View>
+
+                    <View style={[styles.demoButtonsRow, { marginTop: 8 }]}>
+                      <Button
+                        mode="outlined"
+                        onPress={() => {
+                          setEmail('emeraldclub@renu.com');
+                          setPassword('emerald');
+                          handleSignIn('emeraldclub@renu.com', 'emerald');
+                        }}
+                        textColor={BRAND_COLORS.primaryTeal}
+                        style={styles.demoButton}
+                        compact
+                        labelStyle={styles.demoButtonLabel}
+                      >
+                        Grower (Dhir)
+                      </Button>
+                      <Button
+                        mode="outlined"
+                        onPress={() => {
+                          setEmail('employee@renu.com');
+                          setPassword('employee');
+                          handleSignIn('employee@renu.com', 'employee');
+                        }}
+                        textColor={BRAND_COLORS.primaryTeal}
+                        style={styles.demoButton}
+                        compact
+                        labelStyle={styles.demoButtonLabel}
+                      >
+                        Employee
+                      </Button>
+                    </View>
+
+                    <View style={styles.demoCredentialsBox}>
+                      <Text style={styles.demoCredentialsText}>
+                        <Text style={{ fontWeight: '700' }}>Admin:</Text> support@renu-biome.com / ReNuOffice_2026!Secure{'\n'}
+                        <Text style={{ fontWeight: '700' }}>Grower (Sierra):</Text> customer@renu.com / customer{'\n'}
+                        <Text style={{ fontWeight: '700' }}>Grower (Dhir):</Text> emeraldclub@renu.com / emerald{'\n'}
+                        <Text style={{ fontWeight: '700' }}>Employee:</Text> employee@renu.com / employee
+                      </Text>
+                    </View>
+                  </View>
+                )}
 
                 {/* Account Provisioning Notice */}
                 <View style={[styles.supportHelpBox, { marginTop: 16 }]}>

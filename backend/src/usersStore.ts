@@ -650,6 +650,20 @@ export const mockUsers: AppUser[] = (_persistedStore.users && _persistedStore.us
       avatarUrl: '',
       quickbooksCustomerId: 'QB-CUST-103',
       createdAt: '2026-01-05T00:00:00.000Z'
+    },
+    {
+      id: 'user-emeraldclub-dhir',
+      email: 'emeraldclub@renu.com',
+      passwordHash: '$2b$10$2Xg0fGqRYCZ.2NJ18gkP5uF5OrRtfj.Li.lhNVKINZqIvWLRqbDMK',
+      name: 'RD',
+      role: 'Grower',
+      companyName: 'Dhir Capital LLC',
+      phone: '916-407-9850',
+      approvalStatus: 'APPROVED',
+      avatarUrl: '',
+      quickbooksCustomerId: 'QB-CUST-DHIR-102',
+      mfaEnabled: false,
+      createdAt: '2026-11-29T16:41:18.926Z'
     }
   ];
 
@@ -1029,6 +1043,74 @@ export const CANONICAL_RANCHES: RanchItem[] = [
       }
     ],
     ac: 900
+  },
+  {
+    id: 'ranch-davis-102',
+    name: 'Davis 102',
+    customerId: '001cv00000i1ODSAA2',
+    customerEmail: 'emeraldclub@renu.com',
+    county: 'Yolo',
+    approvalStatus: 'APPROVED',
+    blocks: [
+      {
+        id: 'blk-davis-102-1',
+        blockId: 'D-102-N',
+        ranchId: 'ranch-davis-102',
+        crop: 'Pistachios',
+        variety: 'Kerman',
+        rootstock: 'UCB-1',
+        acreage: 51,
+        plantingYear: 2018,
+        irrigationType: 'Drip',
+        fertigationSet: 'Set 1',
+        county: 'Yolo',
+        apns: ['072-120-001'],
+        createdAt: '2026-11-29T16:41:18.937Z'
+      },
+      {
+        id: 'blk-davis-102-2',
+        blockId: 'D-102-S',
+        ranchId: 'ranch-davis-102',
+        crop: 'Pistachios',
+        variety: 'Peters',
+        rootstock: 'UCB-1',
+        acreage: 51,
+        plantingYear: 2019,
+        irrigationType: 'Drip',
+        fertigationSet: 'Set 2',
+        county: 'Yolo',
+        apns: ['072-120-002'],
+        createdAt: '2026-11-29T16:41:18.937Z'
+      }
+    ],
+    tanks: [
+      {
+        id: 'tank-davis-102-1',
+        ranchId: 'ranch-davis-102',
+        name: 'Davis 102 Fertigation Tank',
+        capacity: 5000,
+        location: 'Davis 102 Main Head',
+        approvalStatus: 'APPROVED',
+        status: 'Online',
+        levelPercent: 72,
+        levelGallons: 3600,
+        currentGallons: 3600,
+        reorderThresholdPercent: 30,
+        lastReadingTime: '2026-11-29T16:41:18.937Z',
+        daysToEmpty: 42,
+        trackers: [
+          {
+            id: 'tr-davis-1',
+            serialNumber: 'OTO-DAVIS-102',
+            status: 'Online',
+            batteryLevelPercent: 96,
+            signalStrengthDbm: -68,
+            reorderThresholdPercent: 30
+          }
+        ]
+      }
+    ],
+    ac: 102
   }
 ];
 
