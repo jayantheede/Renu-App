@@ -7568,7 +7568,8 @@
           "rate": 4.85,
           "amount": 4850
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1002",
@@ -7634,7 +7635,8 @@
           "rate": 4.85,
           "amount": 1212.5
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1005",
@@ -7678,7 +7680,8 @@
           "rate": 4.85,
           "amount": 1212.5
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1007",
@@ -7722,7 +7725,8 @@
           "rate": 4.85,
           "amount": 1746
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1009",
@@ -7744,7 +7748,8 @@
           "rate": 4.85,
           "amount": 4268
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1010",
@@ -7766,7 +7771,8 @@
           "rate": 4.85,
           "amount": 4704.5
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1011",
@@ -7810,7 +7816,8 @@
           "rate": 4.85,
           "amount": 1115.5
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1013",
@@ -7854,7 +7861,8 @@
           "rate": 4.85,
           "amount": 1212.5
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1015",
@@ -7876,7 +7884,8 @@
           "rate": 4.85,
           "amount": 8730
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1016",
@@ -8008,7 +8017,8 @@
           "rate": 4.85,
           "amount": 8730
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1022",
@@ -8030,7 +8040,8 @@
           "rate": 4.85,
           "amount": 8730
         }
-      ]
+      ],
+      "customerName": "Dhir Capital LLC"
     },
     {
       "id": "inv-1023",

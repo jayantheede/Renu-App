@@ -1267,7 +1267,7 @@ export const CANONICAL_INVOICES: InvoiceItem[] = [
     id: 'inv-1',
     invoiceNumber: 'INV-2026-001',
     customerId: 'mock-cust-1',
-    customerName: 'Sierra Orchards LLC',
+    customerName: 'Dhir Capital LLC',
     customerEmail: 'customer@renu.com',
     deliveryId: 'DEL-103',
     invoiceDate: '2026-03-16',
@@ -1301,7 +1301,7 @@ export const CANONICAL_INVOICES: InvoiceItem[] = [
     id: 'inv-3',
     invoiceNumber: 'INV-2026-003',
     customerId: 'mock-cust-1',
-    customerName: 'Sierra Orchards LLC',
+    customerName: 'Dhir Capital LLC',
     customerEmail: 'customer@renu.com',
     deliveryId: 'DEL-102',
     invoiceDate: '2026-10-01',
@@ -2438,7 +2438,7 @@ export function getInvoicesList(customerIdOrEmail?: string, role?: string): Invo
     }
     if (!inv.customerName) {
       const u = mockUsers.find(user => user.id === inv.customerId || user.email?.toLowerCase() === inv.customerEmail?.toLowerCase());
-      inv.customerName = u?.name || 'Sierra Orchards LLC';
+      inv.customerName = u?.name || 'Dhir Capital LLC';
     }
   }
 
@@ -2641,7 +2641,7 @@ export function createMessage(data: any) {
     body: data.body || '',
     fromEmail: data.fromEmail || 'customer@renu.com',
     toEmail: data.toEmail || 'support@renu-biome.com',
-    senderName: data.senderName || 'Sierra Orchards LLC',
+    senderName: data.senderName || 'Dhir Capital LLC',
     date: new Date().toISOString(),
     type: data.type || 'USER',
     photoUrl: data.photoUrl || '',
@@ -2804,7 +2804,7 @@ export function calculateComplianceReport(customerIdOrEmail?: string, season: nu
 
   return {
     season,
-    growerName: 'Sierra Orchards LLC',
+    growerName: 'Dhir Capital LLC',
     totalAcres,
     totalAppliedLbN: totalAppliedN,
     totalRemovedLbN: totalRemovedN,
@@ -3297,7 +3297,7 @@ export function getMonthlyReports(period?: string) {
   const salesByCustomerMap: Record<string, { customerName: string; totalSales: number; totalInvoiced: number; totalPaid: number; openBalance: number; totalInvoices: number; invoiceCount: number; totalGallons: number }> = {};
   mockInvoices.forEach(inv => {
     if (inv.status === 'Void') return;
-    const name = inv.customerName || inv.customerEmail || 'Sierra Orchards LLC';
+    const name = inv.customerName || inv.customerEmail || 'Dhir Capital LLC';
     if (!salesByCustomerMap[name]) {
       salesByCustomerMap[name] = {
         customerName: name,

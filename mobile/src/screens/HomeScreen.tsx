@@ -116,13 +116,13 @@ export const HomeScreen = () => {
     day: 'numeric',
   });
 
-  // Stage Meta for Nutrition Tracking with verified California crop targets
+  // Stage Meta for Nutrition Tracking (Specification from Checklist Nov 28)
   const STAGE_META = [
-    { name: 'Bloom', month: 'Feb/Mar', targetN: 25, appliedN: 25, targetK: 15, appliedK: 15 },
-    { name: 'Soil blends', month: 'Apr/May', targetN: 45, appliedN: 45, targetK: 30, appliedK: 30 },
-    { name: 'Potassium', month: 'Jun', targetN: 15, appliedN: 15, targetK: 60, appliedK: 55 },
-    { name: 'Hull split', month: 'Jul', targetN: 40, appliedN: 35, targetK: 45, appliedK: 40 },
-    { name: 'Post-harvest', month: 'Aug/Sep', targetN: 35, appliedN: 20, targetK: 25, appliedK: 15 },
+    { name: 'Bloom', month: 'March', defaultN: 52.5, defaultK: 25, targetN: 175, targetK: 140 },
+    { name: 'Soil blends', month: 'April', defaultN: 105, defaultK: 50, targetN: 175, targetK: 140 },
+    { name: 'Potassium', month: 'May', defaultN: 157.5, defaultK: 75, targetN: 175, targetK: 140 },
+    { name: 'Hull split', month: 'September', defaultN: 175, defaultK: 118, targetN: 175, targetK: 140 },
+    { name: 'Post-harvest', month: 'October', defaultN: null, defaultK: null, targetN: 175, targetK: 140 },
   ];
 
   // Active Nutrition Program for Grower's Ranch
@@ -132,9 +132,9 @@ export const HomeScreen = () => {
 
   const stageNutrientData = STAGE_META.map((stage) => {
     let targetN = stage.targetN;
-    let appliedN: number | null = stage.appliedN;
+    let appliedN: number | null = stage.defaultN;
     let targetK = stage.targetK;
-    let appliedK: number | null = stage.appliedK;
+    let appliedK: number | null = stage.defaultK;
 
     if (activeProgram && Array.isArray(activeProgram.lines) && activeProgram.lines.length > 0) {
       const line = activeProgram.lines.find(
@@ -153,7 +153,7 @@ export const HomeScreen = () => {
         if (line.appliedN != null && Number(line.appliedN) >= 0) {
           appliedN = Number(line.appliedN);
         } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetN > 0) {
-          appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN);
+          appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN * 10) / 10;
         } else if (line.status === 'Completed' && targetN > 0) {
           appliedN = targetN;
         }
@@ -161,12 +161,15 @@ export const HomeScreen = () => {
         if (line.appliedK != null && Number(line.appliedK) >= 0) {
           appliedK = Number(line.appliedK);
         } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetK > 0) {
-          appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK);
+          appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK * 10) / 10;
         } else if (line.status === 'Completed' && targetK > 0) {
           appliedK = targetK;
         }
       }
     }
+
+    const nRatio = appliedN != null && targetN > 0 ? Math.min(1, Math.max(0, appliedN / targetN)) : 0;
+    const kRatio = appliedK != null && targetK > 0 ? Math.min(1, Math.max(0, appliedK / targetK)) : 0;
 
     return {
       stage: stage.name,
@@ -175,6 +178,8 @@ export const HomeScreen = () => {
       appliedN,
       targetK,
       appliedK,
+      nRatio,
+      kRatio,
     };
   });
 
@@ -288,85 +293,72 @@ export const HomeScreen = () => {
             </Text>
           </View>
 
-          {/* ================= APPLIED NUTRITION BY STAGE (N & K2O) ================= */}
-          <View style={styles.nutritionCard}>
-            <View style={styles.nutritionHeaderRow}>
-              <View>
-                <Text style={styles.nutritionTitle}>APPLIED NUTRITION BY STAGE</Text>
-                <Text style={styles.nutritionSubtitle}>
-                  {activeProgram?.crop || 'Almond'} Nutrition · Units of N & K₂O vs. Target
-                </Text>
-              </View>
-              <View style={styles.nutritionLegend}>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: '#16A34A' }]} />
-                  <Text style={styles.legendText}>Nitrogen (N)</Text>
+          {/* ================= APPLIED NUTRITION BY STAGE (N & K2O) - EXACT CHECKLIST SPEC ================= */}
+          <View style={styles.nutritionBlockCard}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.nutritionScrollInner}
+            >
+              {/* Left Column: Row Labels */}
+              <View style={styles.nutritionRowLabelsCol}>
+                <View style={styles.nutritionLabelsTopSpacer} />
+                <View style={styles.nutritionLabelItem}>
+                  <Text style={styles.nutritionLabelTitleN}>Units of N</Text>
+                  <Text style={styles.nutritionLabelSubtitle}>lb per acre, to date</Text>
                 </View>
-                <View style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: '#F07E42' }]} />
-                  <Text style={styles.legendText}>Potassium (K₂O)</Text>
+                <View style={[styles.nutritionLabelItem, { marginTop: 14 }]}>
+                  <Text style={styles.nutritionLabelTitleK}>Units of K₂O</Text>
+                  <Text style={styles.nutritionLabelSubtitle}>lb per acre, to date</Text>
                 </View>
               </View>
-            </View>
 
-            <View style={styles.stageColumnsRow}>
-              {stageNutrientData.map((item) => {
-                const nRatio = item.appliedN != null && item.targetN > 0 ? Math.min(1, item.appliedN / item.targetN) : 0;
-                const kRatio = item.appliedK != null && item.targetK > 0 ? Math.min(1, item.appliedK / item.targetK) : 0;
-                const barMaxHeight = 72;
+              {/* 5 Stage Columns */}
+              <View style={styles.nutritionColumnsContainer}>
+                {stageNutrientData.map((item) => (
+                  <View key={item.stage} style={styles.stageCardColumn}>
+                    <Text style={styles.stageColumnTitle}>{item.stage}</Text>
+                    <Text style={styles.stageColumnMonth}>{item.month}</Text>
 
-                return (
-                  <View key={item.stage} style={styles.stageCol}>
-                    <Text style={styles.stageColMonth}>{item.month}</Text>
-                    <Text style={styles.stageColTitle} numberOfLines={1}>{item.stage}</Text>
-
-                    {/* Dual Vertical Progress Bars */}
-                    <View style={styles.dualBarsWrapper}>
-                      {/* Nitrogen Bar (Green) */}
-                      <View style={styles.barCol}>
-                        <View style={[styles.barTrack, { height: barMaxHeight }]}>
-                          <View
-                            style={[
-                              styles.barFill,
-                              {
-                                height: nRatio > 0 ? `${Math.max(12, Math.round(nRatio * 100))}%` : 0,
-                                backgroundColor: '#16A34A',
-                              },
-                            ]}
-                          />
-                        </View>
-                        <Text style={[styles.barNumber, { color: '#16A34A', fontWeight: '800' }]}>
-                          {item.appliedN != null ? item.appliedN : ''}
-                        </Text>
+                    {/* Nitrogen Progress Row */}
+                    <View style={styles.stageProgressBarGroup}>
+                      <View style={styles.stageProgressBarTrack}>
+                        <View
+                          style={[
+                            styles.stageProgressBarFill,
+                            {
+                              width: item.nRatio > 0 ? `${Math.round(item.nRatio * 100)}%` : 0,
+                              backgroundColor: '#0C6054', // Green from checklist spec
+                            },
+                          ]}
+                        />
                       </View>
+                      <Text style={[styles.stageProgressNumber, { color: '#0C6054' }]}>
+                        {item.appliedN != null ? String(item.appliedN) : ' '}
+                      </Text>
+                    </View>
 
-                      {/* Potassium Bar (Orange) */}
-                      <View style={styles.barCol}>
-                        <View style={[styles.barTrack, { height: barMaxHeight }]}>
-                          <View
-                            style={[
-                              styles.barFill,
-                              {
-                                height: kRatio > 0 ? `${Math.max(12, Math.round(kRatio * 100))}%` : 0,
-                                backgroundColor: '#F07E42',
-                              },
-                            ]}
-                          />
-                        </View>
-                        <Text style={[styles.barNumber, { color: '#F07E42', fontWeight: '800' }]}>
-                          {item.appliedK != null ? item.appliedK : ''}
-                        </Text>
+                    {/* Potassium Progress Row */}
+                    <View style={[styles.stageProgressBarGroup, { marginTop: 14 }]}>
+                      <View style={styles.stageProgressBarTrack}>
+                        <View
+                          style={[
+                            styles.stageProgressBarFill,
+                            {
+                              width: item.kRatio > 0 ? `${Math.round(item.kRatio * 100)}%` : 0,
+                              backgroundColor: '#F07E42', // Orange from checklist spec
+                            },
+                          ]}
+                        />
                       </View>
+                      <Text style={[styles.stageProgressNumber, { color: '#F07E42' }]}>
+                        {item.appliedK != null ? String(item.appliedK) : ' '}
+                      </Text>
                     </View>
                   </View>
-                );
-              })}
-            </View>
-            <View style={styles.nutritionFooterRow}>
-              <Text style={styles.nutritionFooterNote}>
-                Full grey track represents stage target. Applied units computed from verified deliveries.
-              </Text>
-            </View>
+                ))}
+              </View>
+            </ScrollView>
           </View>
 
           {/* ================= 3. THIS WEEK SECTION ================= */}
@@ -795,119 +787,104 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#0C6054',
   },
-  nutritionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 16,
+  nutritionBlockCard: {
+    backgroundColor: '#F4FBF7',
+    borderRadius: 24,
+    padding: 20,
+    marginBottom: 20,
     borderWidth: 1,
     borderColor: '#E2E8F0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
-    elevation: 2,
   },
-  nutritionHeaderRow: {
+  nutritionScrollInner: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 14,
+    minWidth: 780,
+    flexGrow: 1,
   },
-  nutritionTitle: {
-    fontSize: 12,
+  nutritionRowLabelsCol: {
+    width: 145,
+    paddingRight: 16,
+    justifyContent: 'flex-start',
+  },
+  nutritionLabelsTopSpacer: {
+    height: 57,
+  },
+  nutritionLabelItem: {
+    height: 58,
+    justifyContent: 'flex-start',
+  },
+  nutritionLabelTitleN: {
+    fontSize: 14,
     fontWeight: '800',
-    letterSpacing: 0.8,
-    color: BRAND_COLORS.primaryTeal,
+    color: '#0C6054',
+    letterSpacing: 0.1,
   },
-  nutritionSubtitle: {
+  nutritionLabelTitleK: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#F07E42',
+    letterSpacing: 0.1,
+  },
+  nutritionLabelSubtitle: {
     fontSize: 12,
     color: '#64748B',
     marginTop: 2,
+    fontWeight: '500',
   },
-  nutritionLegend: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  legendDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  legendText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#334155',
-  },
-  stageColumnsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    paddingVertical: 4,
-  },
-  stageCol: {
+  nutritionColumnsContainer: {
     flex: 1,
-    alignItems: 'center',
-    marginHorizontal: 2,
+    flexDirection: 'row',
+    gap: 12,
   },
-  stageColMonth: {
-    fontSize: 10,
-    fontWeight: '600',
-    color: '#94A3B8',
-    marginBottom: 2,
+  stageCardColumn: {
+    flex: 1,
+    minWidth: 116,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    paddingVertical: 18,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 5,
+    elevation: 1,
   },
-  stageColTitle: {
-    fontSize: 11,
+  stageColumnTitle: {
+    fontSize: 15,
     fontWeight: '700',
-    color: '#1E293B',
-    marginBottom: 8,
+    color: '#0C6054',
     textAlign: 'center',
   },
-  dualBarsWrapper: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-end',
-    gap: 4,
+  stageColumnMonth: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#64748B',
+    textAlign: 'center',
+    marginTop: 3,
+    marginBottom: 16,
   },
-  barCol: {
-    alignItems: 'center',
-    width: 14,
+  stageProgressBarGroup: {
+    height: 58,
+    justifyContent: 'flex-start',
   },
-  barTrack: {
-    width: 12,
+  stageProgressBarTrack: {
+    width: '100%',
+    height: 12,
     backgroundColor: '#E2E8F0',
     borderRadius: 6,
-    justifyContent: 'flex-end',
     overflow: 'hidden',
   },
-  barFill: {
-    width: '100%',
+  stageProgressBarFill: {
+    height: '100%',
     borderRadius: 6,
   },
-  barNumber: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: '#334155',
-    marginTop: 4,
-    height: 14,
+  stageProgressNumber: {
+    fontSize: 15,
+    fontWeight: '800',
     textAlign: 'center',
-  },
-  nutritionFooterRow: {
-    marginTop: 10,
-    paddingTop: 8,
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
-  },
-  nutritionFooterNote: {
-    fontSize: 11,
-    color: '#94A3B8',
-    fontStyle: 'italic',
-    textAlign: 'center',
+    marginTop: 6,
+    height: 20,
   },
 });

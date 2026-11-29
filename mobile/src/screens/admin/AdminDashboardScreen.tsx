@@ -531,7 +531,7 @@ export const AdminDashboardScreen = ({ navigation }: any) => {
             <View key={inv.id} style={styles.invoiceCard}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <View>
-                  <Text style={styles.customerName}>{inv.customerName || inv.customerEmail || 'Sierra Orchards LLC'}</Text>
+                  <Text style={styles.customerName}>{inv.customerName || inv.customerEmail || 'Dhir Capital LLC'}</Text>
                   <Text style={styles.invoiceNumber}>{inv.invoiceNumber} • Due: {inv.dueDate}</Text>
                   <Text style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{inv.product} ({inv.gallons} gal)</Text>
                 </View>

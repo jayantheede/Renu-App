@@ -250,7 +250,7 @@ router.get('/grower/dashboard', async (req: AuthenticatedRequest, res) => {
 
   res.json({
     role: user.role,
-    customerName: isDemoCust ? 'Sierra Orchards LLC' : (user.name || 'Grower'),
+    customerName: isDemoCust ? 'Dhir Capital LLC' : ((user as any).companyName || user.name || 'Dhir Capital LLC'),
     userFirstName: isDemoCust ? 'Maria' : (user.name?.split(' ')[0] || 'Grower'),
     mainCrop: 'almond',
     currentStage: 'Post-harvest',
@@ -1838,7 +1838,7 @@ router.get('/documents/audit-pack', async (req: AuthenticatedRequest, res) => {
   const compliance = calculateComplianceReport(user.email, 2026);
   res.json({
     title: 'ReNu-Biome Official Compliance Audit Package (2026)',
-    customer: user.name || 'Sierra Orchards LLC',
+    customer: user.name || 'Dhir Capital LLC',
     generatedAt: new Date().toISOString(),
     documents: docs,
     complianceSummary: compliance,
