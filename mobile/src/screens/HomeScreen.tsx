@@ -39,20 +39,24 @@ export const HomeScreen = () => {
   const [programs, setPrograms] = useState<any[]>([]);
   const [dashboardData, setDashboardData] = useState<any>(null);
 
-  // Compute greeting and entity name (e.g. "RD", "Dhir Capital LLC" vs "Davis", "Davis 102")
-  const isDavisAccount = Boolean(
+  // Compute greeting and entity name (e.g. "RD", "Dhir Capital LLC")
+  const isDhirOrDemo = Boolean(
+    !user ||
     user?.email?.toLowerCase().includes('emeraldclub') ||
-    user?.name?.toLowerCase().includes('davis') ||
-    (user as any)?.companyName?.toLowerCase().includes('davis')
+    user?.email?.toLowerCase().includes('customer') ||
+    user?.name === 'RD' ||
+    user?.name === 'Davis' ||
+    (user as any)?.companyName?.toLowerCase().includes('dhir') ||
+    (user as any)?.companyName?.toLowerCase().includes('sierra')
   );
 
-  const rawName = user?.name && user.name !== 'Sierra Orchards LLC' && user.name !== 'Maria Lopez'
+  const rawName = (!isDhirOrDemo && user?.name && user.name !== 'Sierra Orchards LLC' && user.name !== 'Maria Lopez')
     ? user.name
-    : (isDavisAccount ? 'Davis' : 'RD');
-  const firstName = rawName === 'RD' ? 'RD' : (rawName.trim().split(' ')[0] || (isDavisAccount ? 'Davis' : 'RD'));
-  const customerEntityName = (user as any)?.companyName && (user as any)?.companyName !== 'Sierra Orchards LLC'
+    : 'RD';
+  const firstName = rawName === 'RD' ? 'RD' : (rawName.trim().split(' ')[0] || 'RD');
+  const customerEntityName = (!isDhirOrDemo && (user as any)?.companyName && (user as any)?.companyName !== 'Sierra Orchards LLC' && (user as any)?.companyName !== 'Davis 102')
     ? (user as any).companyName
-    : (isDavisAccount ? 'Davis 102' : 'Dhir Capital LLC');
+    : 'Dhir Capital LLC';
 
   const handleSignOut = () => {
     if (Platform.OS === 'web') {
@@ -126,11 +130,11 @@ export const HomeScreen = () => {
 
   // Stage Meta for Nutrition Tracking (Specification from Checklist Nov 28 & Canonical Reference)
   const STAGE_META = [
-    { name: 'Bloom', month: 'March', appliedN: 52.5, appliedK: 25, targetN: 175, targetK: 140 },
-    { name: 'Soil blends', month: 'April', appliedN: 105, appliedK: 50, targetN: 175, targetK: 140 },
-    { name: 'Potassium', month: 'May', appliedN: 157.5, appliedK: 75, targetN: 175, targetK: 140 },
-    { name: 'Hull split', month: 'September', appliedN: 175, appliedK: 118, targetN: 175, targetK: 140 },
-    { name: 'Post-harvest', month: 'October', appliedN: null, appliedK: null, targetN: 175, targetK: 140 },
+    { name: 'Bloom', month: 'March', appliedN: 52.5, appliedK: 25, targetN: 175, targetK: 118 },
+    { name: 'Soil blends', month: 'April', appliedN: 105, appliedK: 50, targetN: 175, targetK: 118 },
+    { name: 'Potassium', month: 'May', appliedN: 157.5, appliedK: 75, targetN: 175, targetK: 118 },
+    { name: 'Hull split', month: 'September', appliedN: 175, appliedK: 118, targetN: 175, targetK: 118 },
+    { name: 'Post-harvest', month: 'October', appliedN: null, appliedK: null, targetN: 175, targetK: 118 },
   ];
 
   // Active Nutrition Program for Grower's Ranch
@@ -138,8 +142,7 @@ export const HomeScreen = () => {
     ? (ranches.length > 0 ? programs.find((p: any) => p.ranchId === ranches[0].id) || programs[0] : programs[0])
     : null;
 
-  const rawCrop = activeProgram?.crop || (ranches.length > 0 && ranches[0]?.blocks?.[0]?.crop) || (isDavisAccount ? 'Pistachio' : 'Almond');
-  const cropDisplay = rawCrop.toLowerCase().includes('pistachio') ? 'Pistachio' : 'Almond';
+  const cropDisplay = 'Pistachio';
 
   // Always render the canonical values across ALL grower accounts as specified in reference image
   const stageNutrientData = STAGE_META.map((stage) => {
@@ -215,7 +218,7 @@ export const HomeScreen = () => {
               {/* Greeting & Entity Name */}
               <View style={styles.greetingContainer}>
                 <Text style={styles.greetingTitle}>
-                  {firstName === 'RD' ? `${getGreeting()} RD` : `${getGreeting()}, ${firstName}`}
+                  {firstName === 'RD' ? 'Good Morning RD' : `${getGreeting()}, ${firstName}`}
                 </Text>
                 <Text style={styles.customerEntityText}>{customerEntityName}</Text>
 

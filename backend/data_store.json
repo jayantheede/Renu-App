@@ -571,7 +571,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-30T04:53:40.861Z",
+          "lastReadingTime": "2026-11-30T05:34:54.783Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -595,16 +595,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-29T16:38:49.412Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
-            {
-              "timestamp": "2026-11-29T16:39:58.942Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
             {
               "timestamp": "2026-11-29T16:57:16.612Z",
               "levelPercent": 15,
@@ -742,6 +732,16 @@
             },
             {
               "timestamp": "2026-11-30T04:53:40.861Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T05:23:40.871Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T05:34:54.783Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -775,7 +775,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-30T04:53:40.861Z",
+          "lastReadingTime": "2026-11-30T05:34:54.783Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -799,16 +799,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-29T16:38:49.412Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
-            {
-              "timestamp": "2026-11-29T16:39:58.942Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
             {
               "timestamp": "2026-11-29T16:57:16.612Z",
               "levelPercent": 15,
@@ -946,6 +936,16 @@
             },
             {
               "timestamp": "2026-11-30T04:53:40.861Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T05:23:40.871Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T05:34:54.783Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -2901,7 +2901,7 @@
       "pressure": "44",
       "approvalStatus": "APPROVED",
       "levelPercent": 79,
-      "lastReadingTime": "2026-11-30T04:53:40.861Z",
+      "lastReadingTime": "2026-11-30T05:34:54.783Z",
       "currentGallons": 5141,
       "levelGallons": 5141,
       "medicines": [],
@@ -2925,16 +2925,6 @@
       "reports": [],
       "noRecentReading": false,
       "readingHistory": [
-        {
-          "timestamp": "2026-11-29T16:38:49.412Z",
-          "levelPercent": 15,
-          "levelGallons": 976
-        },
-        {
-          "timestamp": "2026-11-29T16:39:58.942Z",
-          "levelPercent": 15,
-          "levelGallons": 976
-        },
         {
           "timestamp": "2026-11-29T16:57:16.612Z",
           "levelPercent": 15,
@@ -3072,6 +3062,16 @@
         },
         {
           "timestamp": "2026-11-30T04:53:40.861Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T05:23:40.871Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T05:34:54.783Z",
           "levelPercent": 79,
           "levelGallons": 5141
         }

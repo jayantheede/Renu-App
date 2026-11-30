@@ -1013,42 +1013,44 @@ const RanchesScreenContent = ({ route }: any) => {
                     </Text>
                   </View>
                   <View style={styles.blockActionsRow}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        setImportRanch(ranch);
-                        setCsvContent(
-                          'blockId,crop,variety,rootstock,acreage,plantingYear,irrigationType,fertigationSet,county,apns\n' +
-                          'Block-10,Almond,Nonpareil,Nemaguard,80,2021,Drip,Set 1,Fresno,045-120-010'
-                        );
-                        setImportErrors([]);
-                        setImportModalVisible(true);
-                      }}
-                      style={styles.actionPill}
-                    >
-                      <MaterialCommunityIcons name="file-upload-outline" size={14} color={BRAND_COLORS.primaryTeal} />
-                      <Text style={styles.actionPillText}>Import CSV</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      onPress={() => handleExportCSV(ranch)}
-                      style={styles.actionPill}
-                    >
-                      <MaterialCommunityIcons name="file-download-outline" size={14} color={BRAND_COLORS.primaryTeal} />
-                      <Text style={styles.actionPillText}>Export CSV</Text>
-                    </TouchableOpacity>
-
                     {isAdmin && (
-                      <TouchableOpacity
-                        onPress={() => {
-                          setTargetRanchForBlock(ranch);
-                          setBlkCounty(ranch.county);
-                          setAddBlockModalVisible(true);
-                        }}
-                        style={[styles.actionPill, { backgroundColor: BRAND_COLORS.primaryTeal }]}
-                      >
-                        <MaterialCommunityIcons name="plus" size={14} color="#FFFFFF" />
-                        <Text style={[styles.actionPillText, { color: '#FFFFFF' }]}>Add Block</Text>
-                      </TouchableOpacity>
+                      <>
+                        <TouchableOpacity
+                          onPress={() => {
+                            setImportRanch(ranch);
+                            setCsvContent(
+                              'blockId,crop,variety,rootstock,acreage,plantingYear,irrigationType,fertigationSet,county,apns\n' +
+                              'Block-10,Pistachio,Kerman,UCB1,80,2021,Drip,Set 1,Fresno,045-120-010'
+                            );
+                            setImportErrors([]);
+                            setImportModalVisible(true);
+                          }}
+                          style={styles.actionPill}
+                        >
+                          <MaterialCommunityIcons name="file-upload-outline" size={14} color={BRAND_COLORS.primaryTeal} />
+                          <Text style={styles.actionPillText}>Import CSV</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          onPress={() => handleExportCSV(ranch)}
+                          style={styles.actionPill}
+                        >
+                          <MaterialCommunityIcons name="file-download-outline" size={14} color={BRAND_COLORS.primaryTeal} />
+                          <Text style={styles.actionPillText}>Export CSV</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          onPress={() => {
+                            setTargetRanchForBlock(ranch);
+                            setBlkCounty(ranch.county);
+                            setAddBlockModalVisible(true);
+                          }}
+                          style={[styles.actionPill, { backgroundColor: BRAND_COLORS.primaryTeal }]}
+                        >
+                          <MaterialCommunityIcons name="plus" size={14} color="#FFFFFF" />
+                          <Text style={[styles.actionPillText, { color: '#FFFFFF' }]}>Add Block</Text>
+                        </TouchableOpacity>
+                      </>
                     )}
                   </View>
                 </View>
@@ -3164,7 +3166,10 @@ const styles = StyleSheet.create({
     gap: 8,
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
   },
   progStatsText: {
     fontSize: 11,
@@ -3176,7 +3181,7 @@ const styles = StyleSheet.create({
     gap: 3,
     backgroundColor: '#F0FDFA',
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 6,
     borderWidth: 1,
     borderColor: '#CCFBF1',
@@ -3192,8 +3197,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 8,
-    marginTop: 14,
-    marginBottom: 10,
+    marginTop: 20,
+    marginBottom: 12,
   },
   blocksSectionTitle: {
     fontSize: 15,

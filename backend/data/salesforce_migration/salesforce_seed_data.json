@@ -503,9 +503,9 @@
       "id": "user-emeraldclub-dhir",
       "email": "emeraldclub@renu.com",
       "passwordHash": "$2b$10$2Xg0fGqRYCZ.2NJ18gkP5uF5OrRtfj.Li.lhNVKINZqIvWLRqbDMK",
-      "name": "Davis",
+      "name": "RD",
       "role": "Grower",
-      "companyName": "Davis 102",
+      "companyName": "Dhir Capital LLC",
       "phone": "916-407-9850",
       "approvalStatus": "APPROVED",
       "avatarUrl": "",
@@ -3348,257 +3348,11 @@
   ],
   "orders": [
     {
-      "id": "del-1795973236557",
-      "orderId": "DEL-7502",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-35760",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 17:27",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 17:27",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 17:27",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
-      "id": "del-1795971970428",
-      "orderId": "DEL-1501",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-16213",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 17:06",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 17:06",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 17:06",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
-      "id": "del-1795965562571",
-      "orderId": "DEL-6330",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-89480",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 15:19",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 15:19",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 15:19",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
-      "id": "del-1795963567858",
-      "orderId": "DEL-8595",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-54527",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 14:46",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 14:46",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 14:46",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
-      "id": "del-1795963100679",
-      "orderId": "DEL-7022",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-23231",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 14:38",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 14:38",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 14:38",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
-      "id": "del-1795963039792",
-      "orderId": "DEL-9897",
-      "customerId": "mock-cust-1",
-      "customerEmail": "sravangaaismartsolutions.com",
-      "product": "ReNu N-32% K-28% Blend",
-      "gallons": 500,
-      "ranchId": "ranch-1",
-      "tankId": "tank-1-1",
-      "blockIds": [
-        "blk-1-1"
-      ],
-      "deliveryWindow": "Tomorrow Morning",
-      "gateCode": "#4821",
-      "contactOnArrival": "Joe Miller",
-      "notes": "",
-      "status": "Delivered",
-      "optimoRouteOrderId": "OPT-63182",
-      "date": "2026-11-29",
-      "timeline": [
-        {
-          "stage": "Scheduled",
-          "date": "2026-11-29 14:37",
-          "done": true
-        },
-        {
-          "stage": "Out for delivery",
-          "date": "2026-11-29 14:37",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-11-29 14:37",
-          "done": true
-        }
-      ],
-      "qty": "500 Gal",
-      "amt": 0,
-      "deliveredGallons": 500,
-      "deliveredDate": "2026-11-29"
-    },
-    {
       "id": "del-101",
       "orderId": "DEL-101",
       "customerId": "mock-cust-demo",
       "customerEmail": "customer@renu.com",
-      "customerName": "Sierra Orchards LLC",
+      "customerName": "Dhir Capital LLC",
       "product": "Biome-Care Biological Plant Nutrition",
       "productName": "Biome-Care Biological Plant Nutrition",
       "gallons": 500,
@@ -7371,50 +7125,6 @@
       ]
     },
     {
-      "id": "a0Acv00000A0bJCEAZ",
-      "salesforceId": "a0Acv00000A0bJCEAZ",
-      "orderId": "RBTest Order",
-      "externalKey": "RBTest Order_000000001530_1",
-      "customerId": "mock-cust-demo",
-      "customerEmail": "customer@renu.com",
-      "customerName": "Mani Test",
-      "product": "Biome-Care Biological Plant Nutrition",
-      "productName": "Biome-Care Biological Plant Nutrition",
-      "gallons": 25,
-      "deliveredGallons": 25,
-      "deliveredDate": "2026-07-13",
-      "weight": 250,
-      "driverName": "Sravani",
-      "deliveryAddress": "Mani Test",
-      "status": "Delivered",
-      "deliveryWindow": "2026-07-13 (Completed)",
-      "ranchId": "ranch-1",
-      "ranchName": "Mani Test",
-      "tankId": "tank-1",
-      "tankName": "Main Storage Tank",
-      "blockIds": [
-        "North Block"
-      ],
-      "date": "2026-07-13",
-      "timeline": [
-        {
-          "stage": "Order Placed",
-          "date": "2026-07-13",
-          "done": true
-        },
-        {
-          "stage": "Batch Dispatched",
-          "date": "2026-07-13",
-          "done": true
-        },
-        {
-          "stage": "Delivered",
-          "date": "2026-07-13",
-          "done": true
-        }
-      ]
-    },
-    {
       "id": "a0Acv00000A0bJDEAZ",
       "salesforceId": "a0Acv00000A0bJDEAZ",
       "orderId": "KAH020703",
@@ -7553,7 +7263,7 @@
       "invoiceNumber": "INV-2026-001",
       "customerId": "mock-cust-demo",
       "customerEmail": "customer@renu.com",
-      "entityName": "Sierra Orchards LLC",
+      "entityName": "Dhir Capital LLC",
       "ranchName": "Sierra Foothills Ranch",
       "issueDate": "2026-10-01",
       "dueDate": "2026-11-01",

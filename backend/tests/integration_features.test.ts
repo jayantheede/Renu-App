@@ -56,7 +56,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
     it('should generate and process low tank alert email to office and customer', async () => {
       const ranch = mockRanches[0];
       const tank = ranch.tanks[0];
-      const sent = await sendLowTankAlertEmail(tank, ranch, 'sravangaaismartsolutions.com');
+      const sent = await sendLowTankAlertEmail(tank, ranch, 'customer@renu.com');
       expect(sent).toBe(true);
     });
 
@@ -68,7 +68,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
         sampleType: 'leaf tissue',
         sampleDate: '2026-10-25',
         labName: 'Dellavalle Laboratory Inc.',
-        customerEmail: 'sravangaaismartsolutions.com',
+        customerEmail: 'customer@renu.com',
         customerNotes: 'Nitrogen levels check',
         pdfFileName: 'sample_analysis.pdf'
       };
@@ -86,7 +86,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
       const rec = {
         summary: 'Apply ReNu N-32%, K-24% Blend at 8 gal/acre to restore mid-summer vigor.'
       };
-      const sent = await sendRecommendationReadyEmailToCustomer(sample, rec, 'sravangaaismartsolutions.com');
+      const sent = await sendRecommendationReadyEmailToCustomer(sample, rec, 'customer@renu.com');
       expect(sent).toBe(true);
     });
 
@@ -99,7 +99,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
     });
 
     it('should generate and process user invitation email', async () => {
-      const user = { name: 'Demo Grower', email: 'sravangaaismartsolutions.com' };
+      const user = { name: 'Demo Grower', email: 'customer@renu.com' };
       const sent = await sendNewUserInvitationEmail(user, 'https://app.renu-biome.com/reset-password?token=demo');
       expect(sent).toBe(true);
     });
@@ -129,7 +129,7 @@ describe('Comprehensive System Integration Tests (SMTP, OptimoRoute, Otodata, Cu
     it('should transition delivery status properly without overwriting manual cancellation', () => {
       const delivery = createDeliveryOrder({
         customerId: 'mock-cust-1',
-        customerEmail: 'sravangaaismartsolutions.com',
+        customerEmail: 'customer@renu.com',
         product: 'ReNu N-32% K-28% Blend',
         gallons: 500,
         ranchId: 'ranch-1',
