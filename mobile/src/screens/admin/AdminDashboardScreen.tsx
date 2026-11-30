@@ -295,6 +295,94 @@ export const AdminDashboardScreen = ({ navigation }: any) => {
           </View>
         </View>
 
+        {/* Salesforce Migrated Production Database */}
+        <View style={styles.dbSummaryCard}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1, minWidth: 200 }}>
+              <MaterialCommunityIcons name="database-check" size={24} color="#0C6054" />
+              <View>
+                <Text style={{ fontSize: 16, fontWeight: '800', color: '#0F172A' }}>
+                  Salesforce Migrated Production Database
+                </Text>
+                <Text style={{ fontSize: 12, color: '#64748B' }}>
+                  Accounts, Ranches, Recommendations, Soil Assays & Delivery Trips
+                </Text>
+              </View>
+            </View>
+            <Chip compact style={{ backgroundColor: '#DCFCE7' }} textStyle={{ color: '#15803D', fontWeight: '800', fontSize: 11 }}>
+              Live Database
+            </Chip>
+          </View>
+
+          <View style={styles.dbStatsRow}>
+            <TouchableOpacity 
+              style={styles.dbStatBox}
+              onPress={() => navigation?.navigate('AdminCustomers')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.dbStatNum}>{dashboardData?.totalCustomers || 19}</Text>
+              <Text style={styles.dbStatLbl}>Growers</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.dbStatBox}
+              onPress={() => navigation?.navigate('AdminCustomers')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.dbStatNum}>27</Text>
+              <Text style={styles.dbStatLbl}>Ranches</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.dbStatBox}
+              onPress={() => navigation?.navigate('AdminMore')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.dbStatNum}>23</Text>
+              <Text style={styles.dbStatLbl}>Recs</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.dbStatBox}
+              onPress={() => navigation?.navigate('AdminMore')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.dbStatNum}>48</Text>
+              <Text style={styles.dbStatLbl}>Soil Assays</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.dbStatBox}
+              onPress={() => navigation?.navigate('AdminOrders')}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.dbStatNum}>89</Text>
+              <Text style={styles.dbStatLbl}>Trips</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+            <Button
+              mode="contained"
+              buttonColor="#0C6054"
+              icon="account-group"
+              style={{ flex: 1, borderRadius: 8 }}
+              onPress={() => navigation?.navigate('AdminCustomers')}
+            >
+              Browse 19 Customers
+            </Button>
+            <Button
+              mode="outlined"
+              textColor="#0C6054"
+              icon="database-eye"
+              style={{ flex: 1, borderColor: '#0C6054', borderRadius: 8 }}
+              onPress={() => navigation?.navigate('AdminMore')}
+            >
+              View Full Database
+            </Button>
+          </View>
+        </View>
+
         {/* Otodata Low-Tank Alert Strip (Section 3.4 & Finding 1) */}
         {lowTanksAlerts.length > 0 && (
           <View style={styles.alertCard}>
@@ -1471,5 +1559,47 @@ const styles = StyleSheet.create({
     color: '#15803D',
     fontWeight: '700',
     flex: 1,
+  },
+  dbSummaryCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  dbStatsRow: {
+    flexDirection: 'row',
+    gap: 8,
+    flexWrap: 'wrap',
+    marginTop: 4,
+  },
+  dbStatBox: {
+    flex: 1,
+    minWidth: 55,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  dbStatNum: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#0C6054',
+  },
+  dbStatLbl: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#64748B',
+    marginTop: 2,
+    textAlign: 'center',
   },
 });

@@ -252,7 +252,7 @@ router.get('/grower/dashboard', async (req: AuthenticatedRequest, res) => {
     role: user.role,
     customerName: isDemoCust ? 'Dhir Capital LLC' : ((user as any).companyName || user.name || (user.email?.toLowerCase().includes('emeraldclub') ? 'Davis 102' : 'Dhir Capital LLC')),
     userFirstName: isDemoCust ? 'RD' : (user.email?.toLowerCase().includes('emeraldclub') ? 'Davis' : (user.name?.split(' ')[0] || 'Grower')),
-    mainCrop: user.email?.toLowerCase().includes('emeraldclub') ? 'pistachio' : 'almond',
+    mainCrop: user.email?.toLowerCase().includes('emeraldclub') ? 'Pistachio' : 'Almond',
     currentStage: 'Post-harvest',
     stageIdx: 4,
     nextDelivery: nextDeliv ? {

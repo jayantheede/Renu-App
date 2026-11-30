@@ -877,7 +877,7 @@ const AdminCustomersScreenInner = () => {
             <Text style={styles.modalTitle}>Add Block to {targetRanchForBlock?.name}</Text>
             <ScrollView style={{ maxHeight: modalScrollMaxHeight }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <TextInput label="Block ID (e.g. N-4)" value={blockIdInput} onChangeText={setBlockIdInput} mode="outlined" style={styles.modalInput} />
-              <TextInput label="Crop (almond, pistachio, grape)" value={blockCrop} onChangeText={setBlockCrop} mode="outlined" style={styles.modalInput} />
+              <TextInput label="Crop (Almond, Pistachio, Grape)" value={blockCrop} onChangeText={setBlockCrop} mode="outlined" style={styles.modalInput} />
               <TextInput label="Variety" value={blockVariety} onChangeText={setBlockVariety} mode="outlined" placeholder="e.g. Nonpareil" style={styles.modalInput} />
               <TextInput label="Rootstock" value={blockRootstock} onChangeText={setBlockRootstock} mode="outlined" placeholder="e.g. Nemaguard" style={styles.modalInput} />
               <TextInput label="Acreage" value={blockAcreage} onChangeText={setBlockAcreage} keyboardType="numeric" mode="outlined" placeholder="e.g. 45" style={styles.modalInput} />

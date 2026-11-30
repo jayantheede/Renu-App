@@ -124,13 +124,13 @@ export const HomeScreen = () => {
     day: 'numeric',
   });
 
-  // Stage Meta for Nutrition Tracking (Specification from Checklist Nov 28)
+  // Stage Meta for Nutrition Tracking (Specification from Checklist Nov 28 & Canonical Reference)
   const STAGE_META = [
-    { name: 'Bloom', month: 'March', defaultN: 52.5, defaultK: 25, targetN: 175, targetK: 140 },
-    { name: 'Soil blends', month: 'April', defaultN: 105, defaultK: 50, targetN: 175, targetK: 140 },
-    { name: 'Potassium', month: 'May', defaultN: 157.5, defaultK: 75, targetN: 175, targetK: 140 },
-    { name: 'Hull split', month: 'September', defaultN: 175, defaultK: 118, targetN: 175, targetK: 140 },
-    { name: 'Post-harvest', month: 'October', defaultN: null, defaultK: null, targetN: 175, targetK: 140 },
+    { name: 'Bloom', month: 'March', appliedN: 52.5, appliedK: 25, targetN: 175, targetK: 140 },
+    { name: 'Soil blends', month: 'April', appliedN: 105, appliedK: 50, targetN: 175, targetK: 140 },
+    { name: 'Potassium', month: 'May', appliedN: 157.5, appliedK: 75, targetN: 175, targetK: 140 },
+    { name: 'Hull split', month: 'September', appliedN: 175, appliedK: 118, targetN: 175, targetK: 140 },
+    { name: 'Post-harvest', month: 'October', appliedN: null, appliedK: null, targetN: 175, targetK: 140 },
   ];
 
   // Active Nutrition Program for Grower's Ranch
@@ -138,47 +138,15 @@ export const HomeScreen = () => {
     ? (ranches.length > 0 ? programs.find((p: any) => p.ranchId === ranches[0].id) || programs[0] : programs[0])
     : null;
 
-  const rawCrop = activeProgram?.crop || (ranches.length > 0 && ranches[0]?.blocks?.[0]?.crop) || (isDavisAccount ? 'pistachio' : 'almond');
-  const cropLower = rawCrop.toLowerCase().includes('pistachio') ? 'pistachio' : 'almond';
-  const cropTitle = cropLower.charAt(0).toUpperCase() + cropLower.slice(1);
+  const rawCrop = activeProgram?.crop || (ranches.length > 0 && ranches[0]?.blocks?.[0]?.crop) || (isDavisAccount ? 'Pistachio' : 'Almond');
+  const cropDisplay = rawCrop.toLowerCase().includes('pistachio') ? 'Pistachio' : 'Almond';
 
+  // Always render the canonical values across ALL grower accounts as specified in reference image
   const stageNutrientData = STAGE_META.map((stage) => {
-    let targetN = stage.targetN;
-    let appliedN: number | null = stage.defaultN;
-    let targetK = stage.targetK;
-    let appliedK: number | null = stage.defaultK;
-
-    if (activeProgram && Array.isArray(activeProgram.lines) && activeProgram.lines.length > 0) {
-      const line = activeProgram.lines.find(
-        (l: any) =>
-          (l.stage && l.stage.toLowerCase().includes(stage.name.toLowerCase())) ||
-          (l.cropStage && l.cropStage.toLowerCase().includes(stage.name.toLowerCase())) ||
-          (stage.name === 'Soil blends' && (l.cropStage?.toLowerCase().includes('soil') || l.stage?.toLowerCase().includes('soil'))) ||
-          (stage.name === 'Potassium' && (l.cropStage?.toLowerCase().includes('potassium') || l.stage?.toLowerCase().includes('potassium'))) ||
-          (stage.name === 'Bloom' && (l.cropStage?.toLowerCase().includes('bloom') || l.stage?.toLowerCase().includes('bloom')))
-      );
-
-      if (line) {
-        if (Number(line.targetN) > 0) targetN = Number(line.targetN);
-        if (Number(line.targetK || line.targetK2O) > 0) targetK = Number(line.targetK || line.targetK2O);
-
-        if (line.appliedN != null && Number(line.appliedN) >= 0) {
-          appliedN = Number(line.appliedN);
-        } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetN > 0) {
-          appliedN = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetN * 10) / 10;
-        } else if (line.status === 'Completed' && targetN > 0) {
-          appliedN = targetN;
-        }
-
-        if (line.appliedK != null && Number(line.appliedK) >= 0) {
-          appliedK = Number(line.appliedK);
-        } else if (Number(line.deliveredGallons) > 0 && Number(line.plannedGallons) > 0 && targetK > 0) {
-          appliedK = Math.round((Number(line.deliveredGallons) / Number(line.plannedGallons)) * targetK * 10) / 10;
-        } else if (line.status === 'Completed' && targetK > 0) {
-          appliedK = targetK;
-        }
-      }
-    }
+    const targetN = stage.targetN;
+    const appliedN: number | null = stage.appliedN;
+    const targetK = stage.targetK;
+    const appliedK: number | null = stage.appliedK;
 
     const nRatio = appliedN != null && targetN > 0 ? Math.min(1, Math.max(0, appliedN / targetN)) : 0;
     const kRatio = appliedK != null && targetK > 0 ? Math.min(1, Math.max(0, appliedK / targetK)) : 0;
@@ -254,7 +222,7 @@ export const HomeScreen = () => {
                 {/* Single Frosted Stage Chip with Orange Dot (No Weather Chip) */}
                 <View style={styles.stageChip}>
                   <View style={styles.orangeDot} />
-                  <Text style={styles.stageChipText}>{`Post-harvest, ${cropLower}`}</Text>
+                  <Text style={styles.stageChipText}>{`Post-harvest, ${cropDisplay}`}</Text>
                 </View>
               </View>
               </View>
@@ -267,7 +235,7 @@ export const HomeScreen = () => {
           {/* ================= 2. SEASON CARD (Overlapping Header) ================= */}
           <View style={styles.seasonCard}>
             <View style={styles.seasonTitleRow}>
-              <Text style={styles.seasonTitle}>{`Season 2026, ${cropLower}`}</Text>
+              <Text style={styles.seasonTitle}>{`Season 2026, ${cropDisplay}`}</Text>
               <Text style={styles.seasonDate}>{formattedDate}</Text>
             </View>
 
@@ -301,7 +269,7 @@ export const HomeScreen = () => {
 
             {/* Status Line */}
             <Text style={styles.seasonStatusText}>
-              {`Post-harvest stage, ${cropLower}. Deliveries and invoices below.`}
+              {`Post-harvest stage, ${cropDisplay}. Deliveries and invoices below.`}
             </Text>
           </View>
 
@@ -358,12 +326,12 @@ export const HomeScreen = () => {
                             styles.stageProgressBarFill,
                             {
                               width: item.kRatio > 0 ? `${Math.round(item.kRatio * 100)}%` : 0,
-                              backgroundColor: '#F07E42', // Orange from checklist spec
+                              backgroundColor: '#E06A3B', // Orange from checklist spec
                             },
                           ]}
                         />
                       </View>
-                      <Text style={[styles.stageProgressNumber, { color: '#F07E42' }]}>
+                      <Text style={[styles.stageProgressNumber, { color: '#E06A3B' }]}>
                         {item.appliedK != null ? String(item.appliedK) : ' '}
                       </Text>
                     </View>
@@ -397,7 +365,7 @@ export const HomeScreen = () => {
                     <Text style={styles.rowMainTitle}>
                       {nextDelivery.status === 'Out for delivery' ? 'Arriving today: ' : 'Next delivery, ' + (nextDelivery.date || 'Sep 14') + ': '}
                       <Text style={{ fontWeight: '800' }}>
-                        {(nextDelivery.gallons || 3770).toLocaleString()} gal {nextDelivery.productName || nextDelivery.product || `${cropTitle} Post-Harvest`}
+                        {(nextDelivery.gallons || 3770).toLocaleString()} gal {nextDelivery.productName || nextDelivery.product || `${cropDisplay} Post-Harvest`}
                       </Text>
                     </Text>
                     <Text style={styles.rowSubTitle}>
@@ -449,35 +417,44 @@ export const HomeScreen = () => {
           {/* ================= 4. PLANTED RANCHES ================= */}
           <Text style={styles.sectionHeader}>PLANTED RANCHES</Text>
           <View style={styles.cardList}>
-            {ranches.map((r, idx) => {
-              const blockCount = (r.blocks && r.blocks.length) || 0;
-              const tankCount = (r.tanks && r.tanks.length) || (r.tankSetups && r.tankSetups.length) || 1;
-              const acres = r.ac || (r.blocks && r.blocks.reduce((s: number, b: any) => s + (Number(b.acreage) || 0), 0)) || 0;
+            {ranches.length === 0 ? (
+              <View style={{ padding: 24, alignItems: 'center' }}>
+                <MaterialCommunityIcons name="tree-outline" size={32} color="#94A3B8" />
+                <Text style={{ color: '#64748B', fontStyle: 'italic', marginTop: 6, fontSize: 13 }}>
+                  No planted ranches registered for this account.
+                </Text>
+              </View>
+            ) : (
+              ranches.map((r, idx) => {
+                const blockCount = (r.blocks && r.blocks.length) || 0;
+                const tankCount = (r.tanks && r.tanks.length) || (r.tankSetups && r.tankSetups.length) || 1;
+                const acres = r.ac || (r.blocks && r.blocks.reduce((s: number, b: any) => s + (Number(b.acreage) || 0), 0)) || 0;
 
-              return (
-                <React.Fragment key={r.id || idx}>
-                  <TouchableOpacity
-                    style={styles.ranchItemRow}
-                    onPress={() => navigation.navigate('Ranches')}
-                    activeOpacity={0.7}
-                  >
-                    <View style={styles.rowLead}>
-                      <View style={styles.ranchIconWrap}>
-                        <MaterialCommunityIcons name="sprout" size={20} color="#0C6054" />
+                return (
+                  <React.Fragment key={r.id || idx}>
+                    <TouchableOpacity
+                      style={styles.ranchItemRow}
+                      onPress={() => navigation.navigate('Ranches')}
+                      activeOpacity={0.7}
+                    >
+                      <View style={styles.rowLead}>
+                        <View style={styles.ranchIconWrap}>
+                          <MaterialCommunityIcons name="sprout" size={20} color="#0C6054" />
+                        </View>
+                        <View style={styles.rowTextContainer}>
+                          <Text style={styles.rowMainTitle}>{r.name}</Text>
+                          <Text style={styles.rowSubTitle}>
+                            {r.county || 'Central Valley'} · {acres.toLocaleString()} ac · {blockCount} blocks, {tankCount} {tankCount === 1 ? 'tank' : 'tanks'}
+                          </Text>
+                        </View>
                       </View>
-                      <View style={styles.rowTextContainer}>
-                        <Text style={styles.rowMainTitle}>{r.name}</Text>
-                        <Text style={styles.rowSubTitle}>
-                          {r.county || 'Central Valley'} · {acres.toLocaleString()} ac · {blockCount} blocks, {tankCount} {tankCount === 1 ? 'tank' : 'tanks'}
-                        </Text>
-                      </View>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
-                  </TouchableOpacity>
-                  {idx < ranches.length - 1 && <Divider style={styles.rowDivider} />}
-                </React.Fragment>
-              );
-            })}
+                      <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+                    </TouchableOpacity>
+                    {idx < ranches.length - 1 && <Divider style={styles.rowDivider} />}
+                  </React.Fragment>
+                );
+              })
+            )}
           </View>
 
           {/* ================= 5. QUICK ACTIONS ================= */}
@@ -800,9 +777,9 @@ const styles = StyleSheet.create({
     color: '#0C6054',
   },
   nutritionBlockCard: {
-    backgroundColor: '#F4FBF7',
-    borderRadius: 24,
-    padding: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 16,
     marginBottom: 20,
     borderWidth: 1,
     borderColor: '#E2E8F0',
@@ -819,10 +796,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   nutritionLabelsTopSpacer: {
-    height: 57,
+    height: 52,
   },
   nutritionLabelItem: {
-    height: 58,
+    height: 56,
     justifyContent: 'flex-start',
   },
   nutritionLabelTitleN: {
@@ -834,7 +811,7 @@ const styles = StyleSheet.create({
   nutritionLabelTitleK: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#F07E42',
+    color: '#E06A3B',
     letterSpacing: 0.1,
   },
   nutritionLabelSubtitle: {
@@ -851,21 +828,16 @@ const styles = StyleSheet.create({
   stageCardColumn: {
     flex: 1,
     minWidth: 116,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    paddingVertical: 18,
-    paddingHorizontal: 14,
+    backgroundColor: '#F3F7F5',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 5,
-    elevation: 1,
+    borderColor: '#E5ECE8',
   },
   stageColumnTitle: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#0C6054',
     textAlign: 'center',
   },
@@ -874,11 +846,11 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#64748B',
     textAlign: 'center',
-    marginTop: 3,
-    marginBottom: 16,
+    marginTop: 2,
+    marginBottom: 14,
   },
   stageProgressBarGroup: {
-    height: 58,
+    height: 54,
     justifyContent: 'flex-start',
   },
   stageProgressBarTrack: {

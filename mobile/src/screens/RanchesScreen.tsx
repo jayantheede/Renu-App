@@ -1069,7 +1069,13 @@ const RanchesScreenContent = ({ route }: any) => {
 
                     {blocks.map((b: any, idx: number) => {
                       const isLast = idx === blocks.length - 1;
-                      const hasSample = samples.some((s) => s.blockId === b.blockId);
+                      const hasSample = samples.some(
+                        (s) =>
+                          s.blockId === b.blockId ||
+                          s.blockId === b.id ||
+                          s.blockId === b.name ||
+                          (s.ranchId === ranch.id && (!s.blockId || s.blockId.includes(b.blockId) || (b.name && s.blockId.includes(b.name))))
+                      );
 
                       return (
                         <TouchableOpacity
@@ -1148,8 +1154,8 @@ const RanchesScreenContent = ({ route }: any) => {
                       const hasAlertDispatched = Boolean(tank.alertSent || tank.telemetryAlertSent || tank.alertDispatched);
 
                       return (
-                        <TouchableOpacity 
-                          key={tank.id || tIdx} 
+                        <TouchableOpacity
+                          key={tank.id || tIdx}
                           style={[styles.tankCard, isLow && on && styles.tankCardLow]}
                           activeOpacity={0.85}
                           onPress={() => handleOpenTankHub(ranch, tank)}
@@ -1302,7 +1308,13 @@ const RanchesScreenContent = ({ route }: any) => {
                     </View>
 
                     {(() => {
-                      const blockSamples = samples.filter((s) => s.blockId === selectedBlock.blockId);
+                      const blockSamples = samples.filter(
+                        (s) =>
+                          s.blockId === selectedBlock.blockId ||
+                          s.blockId === selectedBlock.id ||
+                          s.blockId === selectedBlock.name ||
+                          (s.ranchId === selectedBlockRanch?.id && (!s.blockId || s.blockId.includes(selectedBlock.blockId) || (selectedBlock.name && s.blockId.includes(selectedBlock.name))))
+                      );
                       if (blockSamples.length === 0) {
                         return (
                           <View style={styles.emptySampleBox}>
@@ -1354,8 +1366,8 @@ const RanchesScreenContent = ({ route }: any) => {
                                 <MaterialCommunityIcons
                                   name={
                                     sample.pdfFileName?.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
-                                    sample.pdfFileName?.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
-                                    sample.pdfFileName?.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-pdf-box'
+                                      sample.pdfFileName?.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
+                                        sample.pdfFileName?.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-pdf-box'
                                   }
                                   size={18}
                                   color={BRAND_COLORS.primaryTeal}
@@ -1842,9 +1854,9 @@ const RanchesScreenContent = ({ route }: any) => {
                       <MaterialCommunityIcons
                         name={
                           sampleDocument.name.endsWith('.pdf') ? 'file-pdf-box' :
-                          sampleDocument.name.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
-                          sampleDocument.name.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
-                          sampleDocument.name.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-document-outline'
+                            sampleDocument.name.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
+                              sampleDocument.name.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
+                                sampleDocument.name.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-document-outline'
                         }
                         size={28}
                         color={BRAND_COLORS.primaryTeal}
@@ -1935,34 +1947,34 @@ const RanchesScreenContent = ({ route }: any) => {
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ maxHeight: modalScrollMaxHeight }}>
-            <Text style={styles.formSubtitle}>
-              Target: <Text style={{ fontWeight: '700' }}>{importRanch?.name}</Text>. Paste CSV rows below with header:
-            </Text>
-            <Text style={styles.codeSnippet}>
-              blockId,crop,variety,rootstock,acreage,plantingYear,irrigationType,fertigationSet,county,apns
-            </Text>
+              <Text style={styles.formSubtitle}>
+                Target: <Text style={{ fontWeight: '700' }}>{importRanch?.name}</Text>. Paste CSV rows below with header:
+              </Text>
+              <Text style={styles.codeSnippet}>
+                blockId,crop,variety,rootstock,acreage,plantingYear,irrigationType,fertigationSet,county,apns
+              </Text>
 
-            <TextInput
-              value={csvContent}
-              onChangeText={setCsvContent}
-              mode="outlined"
-              multiline
-              numberOfLines={8}
-              style={[styles.input, { height: 160, fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace', fontSize: 12 }]}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
+              <TextInput
+                value={csvContent}
+                onChangeText={setCsvContent}
+                mode="outlined"
+                multiline
+                numberOfLines={8}
+                style={[styles.input, { height: 160, fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace', fontSize: 12 }]}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
 
-            {importErrors.length > 0 && (
-              <View style={styles.importErrorBox}>
-                <Text style={styles.importErrorTitle}>Validation Errors:</Text>
-                {importErrors.map((err, i) => (
-                  <Text key={i} style={styles.importErrorItem}>
-                    • {err}
-                  </Text>
-                ))}
-              </View>
-            )}
+              {importErrors.length > 0 && (
+                <View style={styles.importErrorBox}>
+                  <Text style={styles.importErrorTitle}>Validation Errors:</Text>
+                  {importErrors.map((err, i) => (
+                    <Text key={i} style={styles.importErrorItem}>
+                      • {err}
+                    </Text>
+                  ))}
+                </View>
+              )}
             </ScrollView>
 
             <View style={styles.modalButtonsRow}>
@@ -2003,29 +2015,29 @@ const RanchesScreenContent = ({ route }: any) => {
         >
           <View style={[styles.modalContent, { maxHeight: modalMaxHeight }]}>
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ maxHeight: modalScrollMaxHeight }}>
-            <Text style={styles.formTitle}>Add New Ranch</Text>
-            <Text style={styles.formSubtitle}>
-              Ranch acreage is strictly computed from its planted blocks.
-            </Text>
+              <Text style={styles.formTitle}>Add New Ranch</Text>
+              <Text style={styles.formSubtitle}>
+                Ranch acreage is strictly computed from its planted blocks.
+              </Text>
 
-            <TextInput
-              label="Ranch Name *"
-              value={newRanchName}
-              onChangeText={setNewRanchName}
-              mode="outlined"
-              style={styles.input}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
-            <TextInput
-              label="County *"
-              value={newRanchCounty}
-              onChangeText={setNewRanchCounty}
-              mode="outlined"
-              style={styles.input}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
+              <TextInput
+                label="Ranch Name *"
+                value={newRanchName}
+                onChangeText={setNewRanchName}
+                mode="outlined"
+                style={styles.input}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
+              <TextInput
+                label="County *"
+                value={newRanchCounty}
+                onChangeText={setNewRanchCounty}
+                mode="outlined"
+                style={styles.input}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
             </ScrollView>
 
             <View style={styles.modalButtonsRow}>
@@ -2192,39 +2204,39 @@ const RanchesScreenContent = ({ route }: any) => {
         >
           <View style={[styles.modalContent, { maxHeight: modalMaxHeight }]}>
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ maxHeight: modalScrollMaxHeight }}>
-            <Text style={styles.formTitle}>Register Injection Tank</Text>
-            <Text style={styles.formSubtitle}>
-              Add an Otodata monitored tank to {targetRanchForTank?.name}.
-            </Text>
+              <Text style={styles.formTitle}>Register Injection Tank</Text>
+              <Text style={styles.formSubtitle}>
+                Add an Otodata monitored tank to {targetRanchForTank?.name}.
+              </Text>
 
-            <TextInput
-              label="Tank Name (e.g. Tank T-103) *"
-              value={tankName}
-              onChangeText={setTankName}
-              mode="outlined"
-              style={styles.input}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
-            <TextInput
-              label="Capacity (Gallons) *"
-              value={tankCapacity}
-              onChangeText={setTankCapacity}
-              keyboardType="numeric"
-              mode="outlined"
-              style={styles.input}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
-            <TextInput
-              label="Location / Injection Station"
-              value={tankLocation}
-              onChangeText={setTankLocation}
-              mode="outlined"
-              style={styles.input}
-              outlineColor="#CBD5E1"
-              activeOutlineColor={BRAND_COLORS.primaryTeal}
-            />
+              <TextInput
+                label="Tank Name (e.g. Tank T-103) *"
+                value={tankName}
+                onChangeText={setTankName}
+                mode="outlined"
+                style={styles.input}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
+              <TextInput
+                label="Capacity (Gallons) *"
+                value={tankCapacity}
+                onChangeText={setTankCapacity}
+                keyboardType="numeric"
+                mode="outlined"
+                style={styles.input}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
+              <TextInput
+                label="Location / Injection Station"
+                value={tankLocation}
+                onChangeText={setTankLocation}
+                mode="outlined"
+                style={styles.input}
+                outlineColor="#CBD5E1"
+                activeOutlineColor={BRAND_COLORS.primaryTeal}
+              />
             </ScrollView>
 
             <View style={styles.modalButtonsRow}>
@@ -2804,9 +2816,9 @@ const RanchesScreenContent = ({ route }: any) => {
                                 <MaterialCommunityIcons
                                   name={
                                     rptDocument.name.endsWith('.pdf') ? 'file-pdf-box' :
-                                    rptDocument.name.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
-                                    rptDocument.name.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
-                                    rptDocument.name.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-document-outline'
+                                      rptDocument.name.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
+                                        rptDocument.name.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
+                                          rptDocument.name.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-document-outline'
                                   }
                                   size={24}
                                   color={BRAND_COLORS.primaryTeal}
@@ -2878,8 +2890,8 @@ const RanchesScreenContent = ({ route }: any) => {
                                       <MaterialCommunityIcons
                                         name={
                                           r.fileName?.match(/\.(png|jpg|jpeg|webp)$/i) ? 'file-image' :
-                                          r.fileName?.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
-                                          r.fileName?.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-pdf-box'
+                                            r.fileName?.match(/\.(xls|xlsx|csv)$/i) ? 'file-excel' :
+                                              r.fileName?.match(/\.(doc|docx)$/i) ? 'file-word' : 'file-pdf-box'
                                         }
                                         size={18}
                                         color={BRAND_COLORS.primaryTeal}

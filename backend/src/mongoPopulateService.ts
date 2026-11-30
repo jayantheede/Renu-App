@@ -188,5 +188,26 @@ export async function populateMongoDatabase() {
   }
   console.log('✔ Recommendation collection populated.');
 
+  // 7. Populate Users Collection
+  console.log(`Populating User collection (${store.users?.length || 0} records)...`);
+  for (const u of store.users || []) {
+    if (!u.email) continue;
+    await prisma.user.upsert({
+      where: { email: u.email.toLowerCase() },
+      update: {
+        name: u.name || 'Grower',
+        role: u.role || 'Grower',
+        passwordHash: u.passwordHash || '$2b$10$4QTndKIp',
+      },
+      create: {
+        email: u.email.toLowerCase(),
+        name: u.name || 'Grower',
+        role: u.role || 'Grower',
+        passwordHash: u.passwordHash || '$2b$10$4QTndKIp',
+      },
+    }).catch((err: any) => console.warn(`User ${u.email} sync error:`, err.message));
+  }
+  console.log('✔ User collection populated.');
+
   console.log('=== ALL MONGODB ATLAS COLLECTIONS POPULATED SUCCESSFULLY ===');
 }

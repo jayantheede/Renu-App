@@ -70,7 +70,7 @@ function loadStore(): Record<string, any> {
       const raw = fs.readFileSync(SEED_PATH, 'utf-8');
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.users) && parsed.users.length > 5) {
-        try { fs.writeFileSync(STORE_PATH, raw, 'utf-8'); } catch (_) {}
+        try { fs.writeFileSync(STORE_PATH, raw, 'utf-8'); } catch (_) { }
         return parsed;
       }
     }

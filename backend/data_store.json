@@ -571,7 +571,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-29T18:37:54.073Z",
+          "lastReadingTime": "2026-11-30T04:53:40.861Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -587,7 +587,7 @@
               "alertThresholdPercent": 30,
               "reorderThresholdPercent": 30,
               "updateIntervalMinutes": 60,
-              "lastPingTime": "2026-11-29T19:05:49.929Z"
+              "lastPingTime": "2026-11-30T05:19:54.397Z"
             }
           ],
           "serial": "OTO-CUSTOM-88",
@@ -595,96 +595,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-27T16:38:56.131Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T16:38:56.148Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T09:23:10.926Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-28T09:23:10.939Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T09:37:14.567Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-28T09:37:14.581Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T10:22:52.507Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T10:22:52.521Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-29T14:07:23.650Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T14:08:25.041Z",
-              "levelPercent": 79,
-              "levelGallons": 5141
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T16:36:10.471Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
-            {
-              "timestamp": "2026-11-29T16:36:10.484Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
             {
               "timestamp": "2026-11-29T16:38:49.412Z",
               "levelPercent": 15,
@@ -742,6 +652,96 @@
             },
             {
               "timestamp": "2026-11-29T18:37:54.073Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T19:13:56.021Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T20:00:15.429Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T20:34:21.352Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T21:04:24.904Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T21:37:14.825Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T22:17:04.845Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T22:53:53.797Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T23:50:54.456Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T01:00:37.824Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T01:31:31.812Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T02:05:14.106Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T03:15:29.629Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T03:49:29.243Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:19:29.174Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:29.125Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:54.144Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:54.158Z",
+              "levelPercent": 15,
+              "levelGallons": 976
+            },
+            {
+              "timestamp": "2026-11-30T04:53:40.861Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -775,7 +775,7 @@
           "pressure": "44",
           "approvalStatus": "APPROVED",
           "levelPercent": 79,
-          "lastReadingTime": "2026-11-29T18:37:54.073Z",
+          "lastReadingTime": "2026-11-30T04:53:40.861Z",
           "currentGallons": 5141,
           "levelGallons": 5141,
           "medicines": [],
@@ -791,7 +791,7 @@
               "alertThresholdPercent": 30,
               "reorderThresholdPercent": 30,
               "updateIntervalMinutes": 60,
-              "lastPingTime": "2026-11-29T19:05:49.929Z"
+              "lastPingTime": "2026-11-30T05:19:54.397Z"
             }
           ],
           "serial": "OTO-CUSTOM-88",
@@ -799,96 +799,6 @@
           "reports": [],
           "noRecentReading": false,
           "readingHistory": [
-            {
-              "timestamp": "2026-11-27T16:38:56.131Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-27T16:38:56.148Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T09:23:10.926Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-28T09:23:10.939Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T09:37:14.567Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-28T09:37:14.581Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T10:22:52.507Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-28T10:22:52.521Z",
-              "levelPercent": 15,
-              "levelGallons": 375
-            },
-            {
-              "timestamp": "2026-11-29T14:07:23.650Z",
-              "levelPercent": 79,
-              "levelGallons": 1975
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T14:08:25.041Z",
-              "levelPercent": 79,
-              "levelGallons": 5141
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T07:07:17.590Z",
-              "levelPercent": 8,
-              "levelGallons": 529
-            },
-            {
-              "timestamp": "2026-11-29T16:36:10.471Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
-            {
-              "timestamp": "2026-11-29T16:36:10.484Z",
-              "levelPercent": 15,
-              "levelGallons": 976
-            },
             {
               "timestamp": "2026-11-29T16:38:49.412Z",
               "levelPercent": 15,
@@ -946,6 +856,96 @@
             },
             {
               "timestamp": "2026-11-29T18:37:54.073Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T19:13:56.021Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T20:00:15.429Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T20:34:21.352Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T21:04:24.904Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T21:37:14.825Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T22:17:04.845Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T22:53:53.797Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-29T23:50:54.456Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T01:00:37.824Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T01:31:31.812Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T02:05:14.106Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T03:15:29.629Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T03:49:29.243Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:19:29.174Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:29.125Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:54.144Z",
+              "levelPercent": 79,
+              "levelGallons": 5141
+            },
+            {
+              "timestamp": "2026-11-30T04:49:54.158Z",
+              "levelPercent": 15,
+              "levelGallons": 976
+            },
+            {
+              "timestamp": "2026-11-30T04:53:40.861Z",
               "levelPercent": 79,
               "levelGallons": 5141
             }
@@ -2901,7 +2901,7 @@
       "pressure": "44",
       "approvalStatus": "APPROVED",
       "levelPercent": 79,
-      "lastReadingTime": "2026-11-29T18:37:54.073Z",
+      "lastReadingTime": "2026-11-30T04:53:40.861Z",
       "currentGallons": 5141,
       "levelGallons": 5141,
       "medicines": [],
@@ -2917,7 +2917,7 @@
           "alertThresholdPercent": 30,
           "reorderThresholdPercent": 30,
           "updateIntervalMinutes": 60,
-          "lastPingTime": "2026-11-29T19:05:49.929Z"
+          "lastPingTime": "2026-11-30T05:19:54.397Z"
         }
       ],
       "serial": "OTO-CUSTOM-88",
@@ -2925,96 +2925,6 @@
       "reports": [],
       "noRecentReading": false,
       "readingHistory": [
-        {
-          "timestamp": "2026-11-27T16:38:56.131Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-27T16:38:56.148Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-28T09:23:10.926Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-28T09:23:10.939Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-28T09:37:14.567Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-28T09:37:14.581Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-28T10:22:52.507Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-28T10:22:52.521Z",
-          "levelPercent": 15,
-          "levelGallons": 375
-        },
-        {
-          "timestamp": "2026-11-29T14:07:23.650Z",
-          "levelPercent": 79,
-          "levelGallons": 1975
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T14:08:25.041Z",
-          "levelPercent": 79,
-          "levelGallons": 5141
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T07:07:17.590Z",
-          "levelPercent": 8,
-          "levelGallons": 529
-        },
-        {
-          "timestamp": "2026-11-29T16:36:10.471Z",
-          "levelPercent": 15,
-          "levelGallons": 976
-        },
-        {
-          "timestamp": "2026-11-29T16:36:10.484Z",
-          "levelPercent": 15,
-          "levelGallons": 976
-        },
         {
           "timestamp": "2026-11-29T16:38:49.412Z",
           "levelPercent": 15,
@@ -3072,6 +2982,96 @@
         },
         {
           "timestamp": "2026-11-29T18:37:54.073Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T19:13:56.021Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T20:00:15.429Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T20:34:21.352Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T21:04:24.904Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T21:37:14.825Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T22:17:04.845Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T22:53:53.797Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-29T23:50:54.456Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T01:00:37.824Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T01:31:31.812Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T02:05:14.106Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T03:15:29.629Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T03:49:29.243Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T04:19:29.174Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T04:49:29.125Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T04:49:54.144Z",
+          "levelPercent": 79,
+          "levelGallons": 5141
+        },
+        {
+          "timestamp": "2026-11-30T04:49:54.158Z",
+          "levelPercent": 15,
+          "levelGallons": 976
+        },
+        {
+          "timestamp": "2026-11-30T04:53:40.861Z",
           "levelPercent": 79,
           "levelGallons": 5141
         }
@@ -3347,6 +3347,47 @@
     }
   ],
   "orders": [
+    {
+      "id": "del-1796015994105",
+      "orderId": "DEL-6106",
+      "customerId": "mock-cust-1",
+      "customerEmail": "sravangaaismartsolutions.com",
+      "product": "ReNu N-32% K-28% Blend",
+      "gallons": 500,
+      "ranchId": "ranch-1",
+      "tankId": "tank-1-1",
+      "blockIds": [
+        "blk-1-1"
+      ],
+      "deliveryWindow": "Tomorrow Morning",
+      "gateCode": "#4821",
+      "contactOnArrival": "Joe Miller",
+      "notes": "",
+      "status": "Delivered",
+      "optimoRouteOrderId": "OPT-35658",
+      "date": "2026-11-30",
+      "timeline": [
+        {
+          "stage": "Scheduled",
+          "date": "2026-11-30 05:19",
+          "done": true
+        },
+        {
+          "stage": "Out for delivery",
+          "date": "2026-11-30 05:19",
+          "done": true
+        },
+        {
+          "stage": "Delivered",
+          "date": "2026-11-30 05:19",
+          "done": true
+        }
+      ],
+      "qty": "500 Gal",
+      "amt": 0,
+      "deliveredGallons": 500,
+      "deliveredDate": "2026-11-30"
+    },
     {
       "id": "del-1795979149645",
       "orderId": "DEL-9559",
@@ -7632,7 +7673,8 @@
           "rate": 4.85,
           "amount": 4850
         }
-      ]
+      ],
+      "customerName": "Lammers Spring LLC"
     },
     {
       "id": "inv-1003",
@@ -7654,7 +7696,8 @@
           "rate": 4.85,
           "amount": 4850
         }
-      ]
+      ],
+      "customerName": "Lammers Spring LLC"
     },
     {
       "id": "inv-1004",
@@ -7699,7 +7742,8 @@
           "rate": 4.85,
           "amount": 2425
         }
-      ]
+      ],
+      "customerName": "Bloom Nut"
     },
     {
       "id": "inv-1006",
@@ -7744,7 +7788,8 @@
           "rate": 4.85,
           "amount": 6014
         }
-      ]
+      ],
+      "customerName": "Baseline 157 LLC"
     },
     {
       "id": "inv-1008",
@@ -7835,7 +7880,8 @@
           "rate": 4.85,
           "amount": 7760
         }
-      ]
+      ],
+      "customerName": "GoPure"
     },
     {
       "id": "inv-1012",
@@ -7880,7 +7926,8 @@
           "rate": 4.85,
           "amount": 7760
         }
-      ]
+      ],
+      "customerName": "Hillview Orchards Holdings LLC"
     },
     {
       "id": "inv-1014",
@@ -7948,7 +7995,8 @@
           "rate": 4.85,
           "amount": 8972.5
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1017",
@@ -7970,7 +8018,8 @@
           "rate": 4.85,
           "amount": 6402
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1018",
@@ -7992,7 +8041,8 @@
           "rate": 4.85,
           "amount": 7032.5
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1019",
@@ -8014,7 +8064,8 @@
           "rate": 4.85,
           "amount": 8730
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1020",
@@ -8036,7 +8087,8 @@
           "rate": 4.85,
           "amount": 1940
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1021",
@@ -8104,7 +8156,8 @@
           "rate": 4.85,
           "amount": 0
         }
-      ]
+      ],
+      "customerName": "Rana Family Farms"
     },
     {
       "id": "inv-1024",
@@ -8126,7 +8179,8 @@
           "rate": 4.85,
           "amount": 0
         }
-      ]
+      ],
+      "customerName": "Grow West - Maxwell"
     },
     {
       "id": "inv-1025",
@@ -8148,7 +8202,8 @@
           "rate": 4.85,
           "amount": 0
         }
-      ]
+      ],
+      "customerName": "Kalgidhar Farms"
     }
   ],
   "tasks": [],
@@ -10171,6 +10226,14 @@
   ],
   "notifications": [
     {
+      "id": "notif-1796015994158",
+      "timestamp": "2026-11-30T05:19:54.158Z",
+      "read": false,
+      "title": "⚠️ Tank Level Alert: Main Fertigation Tank (T-101) at 15%",
+      "message": "Tank Main Fertigation Tank (T-101) on Sierra Foothills Ranch dropped below 25%. Requires bulk replenishment of ~5532 Gal.",
+      "type": "DELIVERY"
+    },
+    {
       "id": "notif-1795979149702",
       "timestamp": "2026-11-29T19:05:49.702Z",
       "read": false,
@@ -10728,6 +10791,24 @@
     }
   ],
   "samples": [
+    {
+      "id": "SMP-2026-714",
+      "ranchId": "ranch-1",
+      "ranchName": "Sierra Foothills Ranch",
+      "blockId": "N-1",
+      "customerId": "mock-cust-1",
+      "customerEmail": "customer@renu.com",
+      "sampleType": "leaf tissue",
+      "sampleDate": "2026-10-25",
+      "labName": "Dellavalle Laboratory Inc.",
+      "status": "Received",
+      "customerNotes": "Attached complete soil chemistry spreadsheet and PDF summary.",
+      "pdfData": "data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,UEsDBBQAAAA...",
+      "pdfFileName": "Dellavalle_Tissue_Analysis_2026.docx",
+      "documentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "documentSize": "48.2 KB",
+      "createdAt": "2026-11-30T05:19:54.424Z"
+    },
     {
       "id": "SMP-2026-374",
       "ranchId": "ranch-1",

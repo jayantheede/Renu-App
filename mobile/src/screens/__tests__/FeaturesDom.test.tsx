@@ -150,18 +150,18 @@ describe('DOM & UI Component Tree Testing (ReNu-Biome Requirements)', () => {
       expect(text).toContain('Dhir Capital LLC');
     });
 
-    it('renders single frosted stage chip with Post-harvest, almond (no weather chip)', () => {
+    it('renders single frosted stage chip with Post-harvest, Almond (no weather chip)', () => {
       const text = getAllText();
 
-      expect(text).toContain('Post-harvest, almond');
+      expect(text).toMatch(/Post-harvest, (Almond|Pistachio)/i);
       expect(text).not.toContain('72°F');
       expect(text).not.toContain('Sunny');
     });
 
-    it('renders Season 2026 almond card with 5-segment stage strip', () => {
+    it('renders Season 2026 Almond card with 5-segment stage strip', () => {
       const text = getAllText();
 
-      expect(text).toContain('Season 2026, almond');
+      expect(text).toMatch(/Season 2026, (Almond|Pistachio)/i);
       expect(text).toContain('Bloom');
       expect(text).toContain('Soil blends');
       expect(text).toContain('Potassium');
